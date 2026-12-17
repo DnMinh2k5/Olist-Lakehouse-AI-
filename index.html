@@ -10,32 +10,30 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ground: #f4f6f9;
+    --ground: #f3f5fa;
     --surface: #ffffff;
-    --raised: #f8f9fb;
-    --active: #ebedee;
-    --border: #e6e8ec;
-    --rule: #f0f1f2;
-    --control: #cdced1;
-    --text: #131416;
-    --muted: #5d5f60;
-    --accent: #1b6c80;
-    --chart-1: #1b6c80;
-    --chart-2: #2f70bb;
-    --chart-3: #a86f0c;
-    --positive: #1e7b4f;
-    --negative: #c4242a;
-    --warning: #92400e;
-    --pill-pos-bg: #dcfae5; --pill-pos-ink: #04250e;
-    --pill-neg-bg: #ffedea; --pill-neg-ink: #831c1e;
-    --pill-warn-bg: #fffbeb; --pill-warn-ink: #92400e;
-    --pill-neu-bg: #ebedee; --pill-neu-ink: #353736;
+    --raised: #f8fafc;
+    --active: #ffffff;
+    --border: #e2e8f0;
+    --rule: #f1f5f9;
+    --control: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+
+    /* 4 sắc nhấn chủ đích cho thuyết trình */
+    --teal: #0f766e;       --teal-bg: #f0fdfa;    --teal-bd: #99f6e4;
+    --cobalt: #245ea8;     --cobalt-bg: #eff6ff;  --cobalt-bd: #bfdbfe;
+    --amber: #c25e00;      --amber-bg: #fff7ed;   --amber-bd: #fed7aa;
+    --crimson: #be123c;    --crimson-bg: #fff1f2; --crimson-bd: #fecdd3;
+    --emerald: #15803d;    --emerald-bg: #f0fdf4; --emerald-bd: #bbf7d0;
+    --slate: #64748b;
+
     --radius-sheet: 16px;
-    --radius-card: 8px;
-    --radius-control: 6px;
-    --sidebar-w: 236px;
-    --topbar-h: 48px;
-    --gap: 24px;
+    --radius-card: 10px;
+    --radius-control: 7px;
+    --sidebar-w: 244px;
+    --topbar-h: 52px;
+    --gap: 20px;
     --pad: 24px;
     --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
     --font-mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
@@ -51,12 +49,12 @@
     font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--accent); text-decoration: none; }
+  a { color: var(--cobalt); text-decoration: none; }
   a:hover { text-decoration: underline; }
   code, pre, .mono { font-family: var(--font-mono); font-size: 12.5px; }
   .num { font-variant-numeric: tabular-nums; }
 
-  /* Shell: Tinted L-Frame (sidebar + topbar on ground, white inset sheet) */
+  /* Shell L-Frame thanh lịch */
   .shell {
     min-height: 100vh;
     display: grid;
@@ -83,20 +81,36 @@
     gap: 10px;
     padding: 4px 10px 14px;
   }
-  .brand-title { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.25; }
+  .brand-title { font-size: 14.5px; font-weight: 600; color: var(--text); line-height: 1.25; }
   .brand-sub { font-size: 12px; color: var(--muted); }
 
   .nav-group { margin-top: 14px; }
   .nav-group:first-of-type { margin-top: 4px; }
   .nav-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
     font-size: 12px;
     color: var(--muted);
     padding: 0 10px 6px;
-    font-weight: 500;
+    font-weight: 600;
   }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 99px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .dot.teal { background: var(--teal); }
+  .dot.cobalt { background: var(--cobalt); }
+  .dot.amber { background: var(--amber); }
+  .dot.slate { background: var(--slate); }
+
   .nav-item {
     width: 100%;
-    border: 0;
+    border: 1px solid transparent;
+    border-left-width: 3px;
     background: transparent;
     color: var(--muted);
     font: inherit;
@@ -108,18 +122,29 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 2px;
+    margin-bottom: 3px;
     transition: background-color 0.12s, color 0.12s;
   }
-  .nav-item:hover { background: rgba(19, 20, 22, 0.04); color: var(--text); }
-  .nav-item.active { background: var(--active); color: var(--text); font-weight: 500; }
-  .nav-step {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    color: var(--muted);
-    min-width: 20px;
+  .nav-item:hover { background: rgba(15, 23, 42, 0.04); color: var(--text); }
+  .nav-item.active {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 500;
+    border-color: var(--border);
+    border-left-color: var(--cobalt);
   }
-  .nav-item.active .nav-step { color: var(--accent); font-weight: 500; }
+  .nav-item.active.t-teal { border-left-color: var(--teal); }
+  .nav-item.active.t-amber { border-left-color: var(--amber); }
+  .nav-item.active.t-slate { border-left-color: var(--slate); }
+
+  .nav-step {
+    font-size: 12px;
+    color: var(--muted);
+    min-width: 18px;
+  }
+  .nav-item.active .nav-step { color: var(--cobalt); font-weight: 600; }
+  .nav-item.active.t-teal .nav-step { color: var(--teal); }
+  .nav-item.active.t-amber .nav-step { color: var(--amber); }
 
   .side-foot {
     padding-top: 14px;
@@ -133,13 +158,14 @@
     align-items: center;
     gap: 6px;
     font-size: 13px;
+    font-weight: 500;
     color: var(--text);
-    padding: 7px 10px;
+    padding: 8px 10px;
     border-radius: var(--radius-control);
     border: 1px solid var(--border);
     background: var(--surface);
   }
-  .back-link:hover { background: var(--raised); text-decoration: none; }
+  .back-link:hover { background: var(--cobalt-bg); border-color: var(--cobalt-bd); text-decoration: none; }
 
   .topbar {
     grid-area: top;
@@ -175,19 +201,19 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .crumb strong { color: var(--text); font-weight: 500; }
+  .crumb strong { color: var(--text); font-weight: 600; }
   .progress-wrap {
     width: 96px;
-    height: 2px;
+    height: 4px;
     background: var(--border);
-    border-radius: 2px;
+    border-radius: 4px;
     overflow: hidden;
     flex-shrink: 0;
   }
   .progress-fill {
     height: 100%;
-    background: var(--accent);
-    transition: width 0.2s;
+    background: var(--cobalt);
+    transition: width 0.2s, background-color 0.2s;
   }
   .top-actions {
     display: flex;
@@ -217,7 +243,7 @@
     border-color: var(--text);
     color: #ffffff;
   }
-  .btn.primary:hover:not(:disabled) { background: #2b2e33; }
+  .btn.primary:hover:not(:disabled) { background: #1e293b; }
 
   .sheet {
     grid-area: sheet;
@@ -228,16 +254,16 @@
     padding: var(--pad);
     min-width: 0;
   }
-  .container { max-width: 1160px; margin: 0 auto; }
+  .container { max-width: 1180px; margin: 0 auto; }
 
-  /* Page header inside sheet */
+  /* Header + Spotlight kết luận nổi bật */
   .page-head {
     display: flex;
     justify-content: space-between;
-    align-items: flex-end;
+    align-items: flex-start;
     gap: 16px;
     flex-wrap: wrap;
-    margin-bottom: var(--gap);
+    margin-bottom: 14px;
   }
   .page-head h1 {
     margin: 0;
@@ -246,48 +272,72 @@
     letter-spacing: -0.015em;
     color: var(--text);
   }
-  .page-finding {
-    margin: 4px 0 0;
-    font-size: 14px;
-    color: var(--muted);
-    max-width: 780px;
-  }
-  .scope-tag {
+  .scope-pill {
     font-size: 12px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--raised);
+    border: 1px solid var(--border);
     color: var(--muted);
     white-space: nowrap;
   }
+  .spotlight {
+    padding: 10px 14px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--cobalt-bd);
+    border-left: 4px solid var(--cobalt);
+    background: var(--cobalt-bg);
+    color: var(--text);
+    font-size: 13.5px;
+    margin-bottom: var(--gap);
+  }
+  .spotlight.s-teal { border-color: var(--teal-bd); border-left-color: var(--teal); background: var(--teal-bg); }
+  .spotlight.s-amber { border-color: var(--amber-bd); border-left-color: var(--amber); background: var(--amber-bg); }
+  .spotlight.s-crimson { border-color: var(--crimson-bd); border-left-color: var(--crimson); background: var(--crimson-bg); }
+  .spotlight strong { font-weight: 600; }
 
-  /* Divided KPI strip (flat, 1px hairline dividers, no tinted tiles) */
+  /* KPI Strip (hỗ trợ 3, 4 hoặc 6 ô cân đối, có màu nhấn từng chỉ số) */
   .kpi-strip {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     border: 1px solid var(--border);
     border-radius: var(--radius-card);
     background: var(--surface);
     margin-bottom: var(--gap);
+    overflow: hidden;
   }
+  .kpi-strip.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .kpi-cell {
-    padding: 16px 20px;
+    padding: 14px 18px;
     border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
     min-width: 0;
   }
-  .kpi-cell:last-child { border-right: 0; }
-  .kpi-lbl { font-size: 12.5px; color: var(--muted); font-weight: 500; margin-bottom: 4px; }
+  .kpi-strip.cols-4 .kpi-cell { border-bottom: 0; }
+  .kpi-strip:not(.cols-4) .kpi-cell:nth-child(3n) { border-right: 0; }
+  .kpi-strip:not(.cols-4) .kpi-cell:nth-last-child(-n+3) { border-bottom: 0; }
+  .kpi-strip.cols-4 .kpi-cell:last-child { border-right: 0; }
+
+  .kpi-lbl { font-size: 12px; color: var(--muted); font-weight: 500; margin-bottom: 4px; }
   .kpi-val {
-    font-size: 26px;
-    font-weight: 400;
+    font-size: 24px;
+    font-weight: 600;
     color: var(--text);
     line-height: 1.2;
     font-variant-numeric: tabular-nums;
   }
-  .kpi-val.accent { color: var(--accent); }
+  .kpi-val.c-cobalt { color: var(--cobalt); }
+  .kpi-val.c-teal { color: var(--teal); }
+  .kpi-val.c-amber { color: var(--amber); }
+  .kpi-val.c-crimson { color: var(--crimson); }
+  .kpi-val.c-emerald { color: var(--emerald); }
   .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
-  /* Underline sub-tabs */
+  /* Sub-tabs có nhãn Demo nổi bật */
   .subtabs {
     display: flex;
-    gap: 20px;
+    gap: 18px;
     border-bottom: 1px solid var(--border);
     margin-bottom: var(--gap);
     overflow-x: auto;
@@ -295,7 +345,7 @@
   .subtab {
     border: 0;
     background: none;
-    padding: 10px 2px;
+    padding: 9px 2px;
     font: inherit;
     font-size: 13.5px;
     font-weight: 500;
@@ -304,11 +354,23 @@
     border-bottom: 2px solid transparent;
     margin-bottom: -1px;
     white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
   .subtab:hover { color: var(--text); }
-  .subtab.on { color: var(--text); border-bottom-color: var(--accent); }
+  .subtab.on { color: var(--cobalt); border-bottom-color: var(--cobalt); font-weight: 600; }
+  .demo-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--teal-bg);
+    color: var(--teal);
+    border: 1px solid var(--teal-bd);
+  }
 
-  /* Cards & layout grids (single gap 24px, flat 1px border, no shadow) */
+  /* Grid & Cards */
   .grid-2 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -320,89 +382,106 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-card);
-    padding: 20px;
+    padding: 18px 20px;
     min-width: 0;
   }
+  .card.accent-teal { border-top: 3px solid var(--teal); }
+  .card.accent-cobalt { border-top: 3px solid var(--cobalt); }
+  .card.accent-amber { border-top: 3px solid var(--amber); }
+  .card.accent-crimson { border-top: 3px solid var(--crimson); }
   .card + .card { margin-top: var(--gap); }
   .grid-2 .card { margin-top: 0; }
+
   .card-head {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 12px;
     margin-bottom: 12px;
+    flex-wrap: wrap;
   }
   .card-head h2 {
     margin: 0;
-    font-size: 15.5px;
+    font-size: 15px;
     font-weight: 600;
     color: var(--text);
   }
   .card-meta { font-size: 12px; color: var(--muted); }
   .card-note {
     margin: 12px 0 0;
-    padding-top: 10px;
-    border-top: 1px solid var(--rule);
+    padding: 9px 12px;
+    border-radius: var(--radius-control);
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-bd);
     font-size: 13px;
-    color: var(--muted);
+    color: var(--text);
   }
-  .card-note strong { color: var(--text); font-weight: 500; }
+  .card-note.n-teal { background: var(--teal-bg); border-color: var(--teal-bd); }
+  .card-note.n-cobalt { background: var(--cobalt-bg); border-color: var(--cobalt-bd); }
+  .card-note.n-crimson { background: var(--crimson-bg); border-color: var(--crimson-bd); }
+  .card-note strong { font-weight: 600; }
 
-  .chart-box { position: relative; height: 240px; }
-  .chart-box.tall { height: 420px; }
+  .chart-box { position: relative; height: 245px; }
+  .chart-box.tall { height: 470px; }
 
-  /* Architecture 5-zone pipeline (clean hairline steps, zero rainbow) */
+  /* Pipeline 5 vùng Lakehouse có thanh màu tiến trình */
   .pipeline {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    border: 1px solid var(--border);
-    border-radius: var(--radius-card);
-    overflow: hidden;
-    background: var(--surface);
+    gap: 10px;
   }
   .stage {
-    padding: 14px 16px;
-    border-right: 1px solid var(--rule);
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-top-width: 3px;
+    border-radius: var(--radius-card);
+    background: var(--surface);
     display: flex;
     flex-direction: column;
     gap: 4px;
   }
-  .stage:last-child { border-right: 0; }
-  .stage-num { font-size: 12px; color: var(--accent); font-weight: 500; }
+  .stage.st-1 { border-top-color: var(--slate); background: #f8fafc; }
+  .stage.st-2 { border-top-color: var(--amber); background: var(--amber-bg); }
+  .stage.st-3 { border-top-color: var(--teal); background: var(--teal-bg); }
+  .stage.st-4 { border-top-color: var(--cobalt); background: var(--cobalt-bg); }
+  .stage.st-5 { border-top-color: var(--emerald); background: var(--emerald-bg); }
+  .stage-num { font-size: 11.5px; font-weight: 600; color: var(--muted); }
   .stage-name { font-size: 14px; font-weight: 600; color: var(--text); }
   .stage-desc { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
   .ai-loop {
     margin-top: 12px;
     padding: 10px 14px;
-    background: var(--raised);
-    border: 1px solid var(--border);
+    background: var(--cobalt-bg);
+    border: 1px dashed var(--cobalt);
     border-radius: var(--radius-control);
     font-size: 13px;
     color: var(--text);
   }
 
-  /* Tables: rules and alignment only, no zebra, no dark header bands */
-  .table-wrap { overflow-x: auto; max-height: 380px; }
+  /* Tables sạch sẽ, căn phải số liệu, có màu nhấn nhẹ ở tiêu đề/trạng thái */
+  .table-wrap { overflow-x: auto; max-height: 360px; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th {
     text-align: left;
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--muted);
     padding: 8px 10px;
     border-bottom: 1px solid var(--border);
-    background: var(--surface);
+    background: var(--raised);
     position: sticky;
     top: 0;
   }
   td {
-    padding: 9px 10px;
+    padding: 8px 10px;
     border-bottom: 1px solid var(--rule);
     vertical-align: top;
     color: var(--text);
   }
   tr:last-child td { border-bottom: 0; }
   th.num, td.num { text-align: right; white-space: nowrap; }
+  tr.row-hl td { background: var(--cobalt-bg); font-weight: 500; }
 
   .pill {
     display: inline-block;
@@ -411,12 +490,13 @@
     font-size: 12px;
     font-weight: 500;
   }
-  .pill.pos { background: var(--pill-pos-bg); color: var(--pill-pos-ink); }
-  .pill.neg { background: var(--pill-neg-bg); color: var(--pill-neg-ink); }
-  .pill.warn { background: var(--pill-warn-bg); color: var(--pill-warn-ink); }
-  .pill.neu { background: var(--pill-neu-bg); color: var(--pill-neu-ink); }
+  .pill.pos { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-bd); }
+  .pill.neg { background: var(--crimson-bg); color: var(--crimson); border: 1px solid var(--crimson-bd); }
+  .pill.warn { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-bd); }
+  .pill.info { background: var(--cobalt-bg); color: var(--cobalt); border: 1px solid var(--cobalt-bd); }
+  .pill.teal { background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal-bd); }
 
-  /* Interactive controls & inputs */
+  /* Controls & Widgets */
   .seg-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .seg-btn {
     height: 32px;
@@ -431,7 +511,7 @@
     cursor: pointer;
   }
   .seg-btn:hover { color: var(--text); background: var(--raised); }
-  .seg-btn.on { background: var(--active); color: var(--text); border-color: var(--text); }
+  .seg-btn.on { background: var(--cobalt-bg); color: var(--cobalt); border-color: var(--cobalt); font-weight: 600; }
 
   textarea, select {
     width: 100%;
@@ -454,15 +534,16 @@
     font-size: 12px;
     line-height: 1.5;
     overflow: auto;
-    max-height: 340px;
+    max-height: 360px;
     white-space: pre-wrap;
     color: var(--text);
   }
 
   .meter-track {
-    height: 8px;
-    background: var(--active);
-    border-radius: 4px;
+    height: 9px;
+    background: var(--rule);
+    border: 1px solid var(--border);
+    border-radius: 5px;
     overflow: hidden;
     margin: 10px 0;
   }
@@ -476,11 +557,15 @@
     font-weight: 500;
     margin-bottom: 4px;
   }
-  input[type="range"] { width: 100%; accent-color: var(--accent); }
+  input[type="range"] { width: 100%; accent-color: var(--cobalt); }
+
+  .legend-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
 
   .clean-list { margin: 0; padding-left: 18px; }
   .clean-list li { margin-bottom: 6px; font-size: 13.5px; color: var(--text); }
-  .fit-img { width: 100%; height: auto; display: block; border-radius: 4px; border: 1px solid var(--rule); }
+  .fit-img { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--border); }
   .sheet-foot {
     margin-top: var(--gap);
     padding-top: 12px;
@@ -493,12 +578,11 @@
     flex-wrap: wrap;
   }
 
-  /* Responsive drawer & tablet/phone rules */
   .backdrop {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(19, 20, 22, 0.35);
+    background: rgba(15, 23, 42, 0.35);
     z-index: 40;
   }
   .backdrop.open { display: block; }
@@ -510,9 +594,7 @@
     }
     .sidebar {
       position: fixed;
-      left: 0;
-      top: 0;
-      bottom: 0;
+      left: 0; top: 0; bottom: 0;
       width: 264px;
       background: var(--ground);
       border-right: 1px solid var(--border);
@@ -524,14 +606,12 @@
     .menu-btn { display: inline-flex; align-items: center; gap: 6px; }
     .topbar { padding: 0 12px; }
     .sheet { margin: 0; border-radius: 0; border-left: 0; border-right: 0; padding: 20px; }
-    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi-strip, .kpi-strip.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .kpi-cell { border-bottom: 1px solid var(--rule); }
     .grid-2, .pipeline { grid-template-columns: 1fr; }
-    .stage { border-right: 0; border-bottom: 1px solid var(--rule); }
-    .stage:last-child { border-bottom: 0; }
   }
   @media (max-width: 560px) {
-    .kpi-strip { grid-template-columns: 1fr; }
+    .kpi-strip, .kpi-strip.cols-4 { grid-template-columns: 1fr; }
     .progress-wrap { display: none; }
   }
 </style>
@@ -541,13 +621,13 @@
   <aside class="sidebar" id="sidebar" aria-label="Điều hướng thuyết trình">
     <div>
       <div class="brand">
-        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
-          <rect x="2" y="3" width="22" height="5" rx="1.5" stroke="#1b6c80" stroke-width="1.6"/>
-          <rect x="2" y="10.5" width="22" height="5" rx="1.5" fill="#1b6c80" fill-opacity="0.14" stroke="#1b6c80" stroke-width="1.6"/>
-          <rect x="2" y="18" width="22" height="5" rx="1.5" fill="#1b6c80"/>
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="2" y="3" width="24" height="5.5" rx="1.5" fill="#fff7ed" stroke="#c25e00" stroke-width="1.5"/>
+          <rect x="2" y="11" width="24" height="5.5" rx="1.5" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+          <rect x="2" y="19" width="24" height="5.5" rx="1.5" fill="#eff6ff" stroke="#245ea8" stroke-width="1.5"/>
         </svg>
         <div>
-          <div class="brand-title">Olist Lakehouse</div>
+          <div class="brand-title">Olist Lakehouse &amp; AI</div>
           <div class="brand-sub">Nhóm 2 · Mục 11 Mở rộng</div>
         </div>
       </div>
@@ -582,23 +662,32 @@
 <script src="mo_rong_data.js"></script>
 <script>
 // =========================================================================
-// Cấu hình Chart.js sạch (1 màu chủ đạo #1b6c80, tắt trục Y dọc, lưới ngang 1px)
+// Cấu hình Chart.js sạch với 4 sắc điểm nhấn
 // =========================================================================
 Chart.defaults.font.family = '"IBM Plex Sans", "Segoe UI", system-ui, sans-serif';
 Chart.defaults.font.size = 12;
-Chart.defaults.color = '#5d5f60';
+Chart.defaults.color = '#475569';
 Chart.defaults.animation = false;
 Chart.defaults.plugins.legend.labels.boxWidth = 10;
 
 const C = {
-  teal: '#1b6c80',
-  blue: '#2f70bb',
-  amber: '#a86f0c',
-  pos: '#1e7b4f',
-  neg: '#c4242a',
-  grey: '#cbd5e1',
-  ink: '#131416',
-  grid: '#f0f1f2'
+  teal: '#0f766e',
+  cobalt: '#245ea8',
+  amber: '#c25e00',
+  crimson: '#be123c',
+  emerald: '#15803d',
+  slate: '#64748b',
+  purple: '#854d0e',
+  gold: '#ca8a04',
+  ink: '#0f172a',
+  grid: '#f1f5f9'
+};
+const REG_COLOR = {
+  'Đông Nam': C.cobalt,
+  'Miền Nam': C.emerald,
+  'Trung Tây': C.amber,
+  'Đông Bắc': C.crimson,
+  'Miền Bắc': C.slate
 };
 
 const nf = (x, d = 0) => (x == null || Number.isNaN(+x))
@@ -622,28 +711,30 @@ function clearCharts() {
   charts = [];
 }
 
-function addPageHead(title, finding, scope) {
-  const h = el('div', 'page-head');
-  const left = el('div', '', `<h1>${esc(title)}</h1><p class="page-finding">${finding}</p>`);
-  h.append(left);
-  if (scope) h.append(el('div', 'scope-tag', esc(scope)));
-  app.append(h);
+function addHeader(title, scope, spotlightHtml, tone = '') {
+  const hd = el('div', 'page-head');
+  hd.append(el('h1', '', esc(title)));
+  if (scope) hd.append(el('span', 'scope-pill', esc(scope)));
+  app.append(hd);
+  if (spotlightHtml) {
+    app.append(el('div', 'spotlight' + (tone ? ' ' + tone : ''), spotlightHtml));
+  }
 }
 
-function addKpis(items) {
-  const strip = el('div', 'kpi-strip');
-  items.forEach(([lbl, val, sub, isAccent]) => {
+function addKpis(items, cols4 = false) {
+  const strip = el('div', 'kpi-strip' + (cols4 ? ' cols-4' : ''));
+  items.forEach(([lbl, val, sub, colorCls]) => {
     strip.append(el('div', 'kpi-cell',
       `<div class="kpi-lbl">${esc(lbl)}</div>` +
-      `<div class="kpi-val${isAccent ? ' accent' : ''}">${val}</div>` +
+      `<div class="kpi-val ${colorCls || ''}">${val}</div>` +
       `<div class="kpi-sub">${sub}</div>`
     ));
   });
   app.append(strip);
 }
 
-function addCard(parent, title, meta) {
-  const c = el('div', 'card');
+function addCard(parent, title, meta, accentCls = '') {
+  const c = el('div', 'card' + (accentCls ? ' ' + accentCls : ''));
   if (title) {
     const hd = el('div', 'card-head');
     hd.append(el('h2', '', esc(title)));
@@ -654,22 +745,21 @@ function addCard(parent, title, meta) {
   return c;
 }
 
-function addCardNote(card, label, html) {
-  card.append(el('div', 'card-note', `<strong>${esc(label)}:</strong> ${html}`));
+function addNote(card, label, html, toneCls = '') {
+  card.append(el('div', 'card-note' + (toneCls ? ' ' + toneCls : ''), `<strong>${esc(label)}:</strong> ${html}`));
 }
 
-function addTable(parent, headers, rows, numCols = [], cellCls) {
+function addTable(parent, headers, rows, numCols = [], rowClsFn, cellClsFn) {
   const wrap = el('div', 'table-wrap');
   const tbl = el('table');
   const thead = el('thead');
   thead.append(el('tr', '', headers.map((h, i) => `<th class="${numCols.includes(i) ? 'num' : ''}">${esc(h)}</th>`).join('')));
   const tbody = el('tbody');
   rows.forEach((r, ri) => {
-    const tr = el('tr');
+    const tr = el('tr', rowClsFn ? rowClsFn(ri) : '');
     r.forEach((v, ci) => {
-      const cls = [numCols.includes(ci) ? 'num' : '', cellCls ? cellCls(ri, ci, v) : ''].filter(Boolean).join(' ');
-      const td = el('td', cls, v);
-      tr.append(td);
+      const cls = [numCols.includes(ci) ? 'num' : '', cellClsFn ? cellClsFn(ri, ci, v) : ''].filter(Boolean).join(' ');
+      tr.append(el('td', cls, v));
     });
     tbody.append(tr);
   });
@@ -684,7 +774,7 @@ function addChart(parent, cfg, tall) {
   box.append(cv);
   parent.append(box);
   const baseScales = {
-    x: { grid: { display: false }, border: { color: '#e6e8ec' } },
+    x: { grid: { display: false }, border: { color: '#e2e8f0' } },
     y: { grid: { color: C.grid }, border: { display: false }, ticks: { maxTicksLimit: 5 } }
   };
   cfg.options = cfg.options || {};
@@ -704,8 +794,9 @@ function addSubtabs(tabs, initialIdx = 0) {
     bar.querySelectorAll('.subtab').forEach((b, i) => b.classList.toggle('on', i === idx));
     tabs[idx][1](slot);
   }
-  tabs.forEach(([label], idx) => {
-    const b = el('button', 'subtab' + (idx === initialIdx ? ' on' : ''), esc(label));
+  tabs.forEach(([label, , isDemo], idx) => {
+    const html = esc(label) + (isDemo ? ' <span class="demo-badge">Demo</span>' : '');
+    const b = el('button', 'subtab' + (idx === initialIdx ? ' on' : ''), html);
     b.type = 'button';
     b.onclick = () => pick(idx);
     bar.append(b);
@@ -714,7 +805,7 @@ function addSubtabs(tabs, initialIdx = 0) {
 }
 
 // =========================================================================
-// Mô hình cảm xúc TF-IDF + Logistic Regression (15.054 từ, chạy thật trong trình duyệt)
+// Mô hình cảm xúc TF-IDF + Logistic Regression (15.054 từ) + SELFTEST
 // =========================================================================
 const M = MR.model;
 const VOC = new Map(Object.entries(M.vocab));
@@ -735,186 +826,218 @@ function analyzeSentiment(text) {
   const z = M.b + contrib.reduce((s, [, x]) => s + x, 0);
   return { p: 1 / (1 + Math.exp(-z)), contrib, known: cnt.size, norm: toks.join(' ') };
 }
+const SELFTEST = M.examples.every(([t, , p]) => Math.abs(analyzeSentiment(t).p - p) < 1e-3);
+console.log('Kiểm tra mô hình JS so với Python (scikit-learn):', SELFTEST ? 'KHỚP 100%' : 'LỆCH', M.examples.map(([t, , p]) => [p, +analyzeSentiment(t).p.toFixed(4)]));
 
 // =========================================================================
 // 7 Bước thuyết trình
 // =========================================================================
 const STEPS = [
-  { group: 'Mở đầu', num: '01', name: 'Tổng quan kiến trúc', render: stepOverview },
-  { group: '11.1 Data Lakehouse', num: '02', name: 'Dữ liệu 3 API thật', render: stepApi },
-  { group: '11.1 Data Lakehouse', num: '03', name: 'JSON lồng nhau & ACID', render: stepJson },
-  { group: '11.1 Data Lakehouse', num: '04', name: 'Văn bản & Che PII', render: stepText },
-  { group: '11.2 Ứng dụng AI', num: '05', name: 'AI Cảm xúc (Thử trực tiếp)', render: stepSentiment },
-  { group: '11.2 Ứng dụng AI', num: '06', name: 'AI Chủ đề & Dự báo trễ', render: stepThemes },
-  { group: 'Tài liệu', num: '07', name: 'Mã nguồn & Notebook', render: stepCode }
+  { group: 'Mở đầu', num: '1.', name: 'Tổng quan kiến trúc', theme: 'cobalt', dot: 'cobalt', render: stepOverview },
+  { group: '11.1 Data Lakehouse', num: '2.', name: 'Dữ liệu 3 API thật', theme: 'teal', dot: 'teal', render: stepApi },
+  { group: '11.1 Data Lakehouse', num: '3.', name: 'JSON lồng nhau & ACID', theme: 'teal', dot: 'teal', render: stepJson },
+  { group: '11.1 Data Lakehouse', num: '4.', name: 'Văn bản & Che PII', theme: 'teal', dot: 'teal', render: stepText },
+  { group: '11.2 Ứng dụng AI', num: '5.', name: 'AI Cảm xúc (Thử trực tiếp)', theme: 'cobalt', dot: 'cobalt', render: stepSentiment },
+  { group: '11.2 Ứng dụng AI', num: '6.', name: 'AI Chủ đề & Dự báo trễ', theme: 'cobalt', dot: 'cobalt', render: stepThemes },
+  { group: 'Tài liệu', num: '7.', name: 'Mã nguồn & Notebook', theme: 'amber', dot: 'amber', render: stepCode }
 ];
 
 function stepOverview() {
   const ai = MR.ai, topLift = ai.lift[0];
-  addPageHead(
-    'Kiến trúc mở rộng: Data Lakehouse & AI',
-    'Kết hợp Delta Lake 5 vùng cho dữ liệu bán cấu trúc/văn bản (N6) và 3 mô hình AI ghi ngược lại Gold (N7).',
-    'N5 + N6 + N7 · Job L01–L22'
+  addHeader(
+    'Hai hướng mở rộng trọng tâm: Data Lakehouse & Ứng dụng AI',
+    'N5 + N6 + N7 · Job L01–L22',
+    '<strong>Ý chính:</strong> Mở rộng kho SQLite sang Delta Lakehouse 5 vùng để nhận 3 API thật, JSON lồng nhau v1/v2 và 42.678 văn bản (N6), rồi chạy 3 mô hình AI ghi ngược lại bảng Gold cho Power BI (N7).'
   );
   addKpis([
-    ['Nguồn API thật', '3 API · ' + nf(MR.api.reduce((s, r) => s + r[3], 0)) + ' dòng', 'BCB, IBGE SIDRA, BrasilAPI', true],
-    ['Tài liệu JSON v1/v2', nf(MR.rec[0][2]), 'Đơn đóng gói · +' + MR.added.length + ' trường lá mới', false],
-    ['Độ chính xác AI cảm xúc', pct(ai.metrics[3][1]), 'ROC-AUC ' + nf(ai.metrics[3][5], 3) + ' (dữ liệu 04–08/2018)', false],
-    ['Hiệu quả cảnh báo giao trễ', 'Gấp ' + nf(topLift[7], 1) + '×', 'Top 10% rủi ro bắt ' + pct(topLift[5]) + ' đơn trễ', true]
-  ]);
+    ['3 API dữ liệu thật', nf(MR.api.reduce((s, r) => s + r[3], 0)) + ' dòng JSON', 'BCB tỷ giá, IBGE dân số, BrasilAPI ngày lễ', 'c-teal'],
+    ['Đơn hàng JSON lồng nhau', nf(MR.rec[0][2]), 'Đóng gói từ đơn Olist · đối soát khớp 100%', 'c-cobalt'],
+    ['Tiến hóa lược đồ tự động', '+' + MR.added.length + ' trường lá', '25 → 34 trường khi API đổi sang v2 (01/2018)', 'c-amber'],
+    ['Bình luận làm sạch & che PII', nf(MR.tprofile[0][1]), 'Tìm ra 1.107 đơn ghi đã giao nhưng khách chưa nhận', 'c-teal'],
+    ['AI phân loại cảm xúc', pct(ai.metrics[3][1]), 'ROC-AUC ' + nf(ai.metrics[3][5], 3) + ' · bắt 801 ca khen sao chê lời', 'c-cobalt'],
+    ['AI cảnh báo giao trễ', 'Gấp ' + nf(topLift[7], 1) + '×', 'Top 10% rủi ro (30,5% trễ) bắt 32% đơn trễ', 'c-crimson']
+  ], false);
 
-  const flowCard = addCard(app, 'Luồng xử lý 5 vùng Lakehouse & vòng phản hồi AI', 'Delta Lake 1.6 + DuckDB 2.0');
+  const flowCard = addCard(app, 'Kiến trúc mở rộng 5 vùng (10 job L13 → L22 nối tiếp 12 job N5)', 'Delta Lake 1.6 + DuckDB 2.0', 'accent-teal');
   const STAGES = [
-    ['Tầng 1', 'Landing', 'Lưu nguyên bản JSON từ 3 API Brazil và 25 file JSONL đơn hàng (88,4 MB).'],
-    ['Tầng 2', 'Bronze', 'Nạp lũy đẳng theo SHA-256 (api_raw 6.208), giữ nguyên gốc mọi dòng lỗi.'],
-    ['Tầng 3', 'Silver', 'Ép kiểu Arrow v1/v2, cách ly 3 dòng lỗi, che PII trên 42.678 bình luận.'],
-    ['Tầng 4', 'Gold', 'Mart tỷ giá USD, dân số bang, chỉ mục 280.936 từ và bảng kết quả AI.'],
-    ['Tầng 5', 'Publish', 'Xuất ảnh chụp .parquet sạch sang cổng đọc trực tiếp cho Power BI.']
+    ['st-1', 'Tầng 1', 'Landing', 'File JSON gốc 3 API Brazil và 25 file JSONL đơn hàng (88,4 MB).'],
+    ['st-2', 'Tầng 2', 'Bronze', 'Lưu nguyên bản, nạp lũy đẳng MERGE theo SHA-256, giữ cả dòng lỗi.'],
+    ['st-3', 'Tầng 3', 'Silver', 'Ép kiểu hợp đồng v1/v2, cách ly 3 dòng lỗi, che PII trên bình luận.'],
+    ['st-4', 'Tầng 4', 'Gold', 'Mart tỷ giá USD, dân số bang, chỉ mục 280.936 từ và kết quả AI.'],
+    ['st-5', 'Tầng 5', 'Publish', 'Xuất ảnh chụp .parquet cho Power BI đọc trực tiếp (45 ms).']
   ];
   const pipe = el('div', 'pipeline');
-  STAGES.forEach(([num, name, desc]) => {
-    pipe.append(el('div', 'stage', `<div class="stage-num">${esc(num)}</div><div class="stage-name">${esc(name)}</div><div class="stage-desc">${esc(desc)}</div>`));
+  STAGES.forEach(([cls, num, name, desc]) => {
+    pipe.append(el('div', 'stage ' + cls, `<div class="stage-num">${esc(num)}</div><div class="stage-name">${esc(name)}</div><div class="stage-desc">${esc(desc)}</div>`));
   });
   flowCard.append(pipe);
   flowCard.append(el('div', 'ai-loop',
-    '<strong>Vòng phản hồi AI (Notebook N7):</strong> Đọc dữ liệu sạch từ Silver/Gold để chạy 3 mô hình (Cảm xúc, Chủ đề NMF, Nguy cơ giao trễ) rồi ghi ngược <code>gold/review_ai</code> (42.678 dòng) và <code>gold/order_late_risk</code> (96.275 dòng).'
+    '<strong>Vòng phản hồi AI (Notebook N7):</strong> Đọc dữ liệu sạch từ Silver / Gold → chạy mô hình Cảm xúc, Chủ đề NMF, Dự báo giao trễ → <strong>ghi ngược vào tầng Gold</strong> (<code>gold/review_ai</code> 42.678 dòng và <code>gold/order_late_risk</code> 96.275 dòng).'
   ));
 
   addSubtabs([
-    ['Tóm tắt 2 hướng trọng tâm', (slot) => {
+    ['Tóm tắt 2 hướng', (slot) => {
       const g = el('div', 'grid-2');
       slot.append(g);
-      const c1 = addCard(g, '11.1 Data Lakehouse đa cấu trúc (N6)', 'Job L13–L22');
+      const c1 = addCard(g, '11.1 Data Lakehouse đa cấu trúc (N6)', 'Job L13–L22', 'accent-teal');
       c1.append(el('ul', 'clean-list', [
-        'Tách biệt lưu trữ thô (Bronze) khỏi tầng phân tích chuẩn hóa (Silver/Gold).',
-        'Nạp lũy đẳng 6 endpoint API bằng MERGE theo mã băm SHA-256 (chạy lại không trùng).',
-        'Schema Evolution tự mở rộng lược đồ JSON từ 25 lên 34 trường lá khi gặp API v2.',
-        'Schema Enforcement + ACID rollback toàn lô nếu sai định dạng tiền ("1299,00").',
-        'Che 5 loại dữ liệu cá nhân (PII) trên bình luận và nối SQL tìm ra 1.107 đơn tranh chấp.'
+        'Tách kho lưu trữ nguyên bản (Bronze) khỏi tầng phân tích chuẩn hóa (Silver/Gold).',
+        'Nạp lũy đẳng 6 endpoint API thật bằng MERGE theo mã băm SHA-256 (chạy lại thêm 0 dòng).',
+        'Schema Evolution tự mở rộng lược đồ từ 25 lên 34 trường lá khi gặp JSON v2.',
+        'Schema Enforcement + ACID rollback toàn lô nếu tiền còn là chuỗi Brazil ("1299,00").',
+        'Che 5 loại dữ liệu cá nhân (PII) và lập chỉ mục ngược tìm ra 1.107 đơn tranh chấp.'
       ].map(x => `<li>${esc(x)}</li>`).join('')));
 
-      const c2 = addCard(g, '11.2 Ứng dụng AI trên Lakehouse (N7)', '3 mô hình Scikit-Learn');
+      const c2 = addCard(g, '11.2 Ứng dụng AI trực tiếp trên Lakehouse (N7)', '3 mô hình Scikit-Learn', 'accent-cobalt');
       c2.append(el('ul', 'clean-list', [
-        'AI 1 (Học có giám sát): TF-IDF Từ + Ký tự + Logistic Regression đạt 94,7% trên dữ liệu chưa thấy.',
-        'Dự đoán chéo 5-fold phát hiện 801 ca khách bấm nhầm 4–5 sao nhưng lời viết chê.',
-        'AI 2 (Học không giám sát): NMF gom 10.993 lời chê thành 6 nhóm vấn đề (66% do giao hàng).',
-        'AI 3 (Dự báo rủi ro): HistGradientBoosting chấm điểm ngay khi bàn giao hãng vận chuyển (AUC 0,727).',
-        'Chạy nội bộ 100%, ghi ngược kết quả về bảng Gold phục vụ Power BI và web tương tác.'
+        'AI 1 (Học có giám sát): TF-IDF Từ + Ký tự + Logistic Regression đạt 94,7% (ROC-AUC 0,983).',
+        'Dự đoán chéo 5-fold phát hiện 801 ca khách bấm 4–5 sao nhưng lời viết chê.',
+        'AI 2 (Học không giám sát): NMF chia 10.993 lời chê thành 6 nhóm vấn đề (66% giao hàng).',
+        'AI 3 (Dự báo rủi ro): HistGradientBoosting chấm điểm ngay khi bàn giao vận chuyển (AUC 0,727).',
+        'Mô hình nhẹ 15.054 từ xuất sang trình duyệt chạy offline không cần API ngoài.'
       ].map(x => `<li>${esc(x)}</li>`).join('')));
     }],
-    ['Bằng chứng kỹ thuật Lakehouse', (slot) => {
-      const c = addCard(slot, 'Vấn đề nguồn dữ liệu → Giải pháp Lakehouse → Bằng chứng đo được');
-      addTable(c, ['Loại dữ liệu', 'Vấn đề gặp phải', 'Giải pháp', 'Bằng chứng đo được'], MR.caps.map(r => r.map(esc)));
+    ['Vấn đề → Giải pháp → Bằng chứng', (slot) => {
+      const c = addCard(slot, 'Bảng chứng minh năng lực Lakehouse (từ N6)', 'Đối soát đo được', 'accent-teal');
+      addTable(c, ['Loại dữ liệu', 'Vấn đề', 'Giải pháp Lakehouse', 'Bằng chứng đo được'], MR.caps.map(r => r.map(esc)));
     }],
-    ['Kết quả 3 mô hình AI', (slot) => {
-      const c = addCard(slot, 'Tổng hợp hiệu năng & giá trị nghiệp vụ của 3 mô hình');
+    ['Kết quả 3 bài toán AI', (slot) => {
+      const c = addCard(slot, 'Tổng hợp hiệu năng & giá trị nghiệp vụ của 3 mô hình (từ N7)', 'Kiểm tra Out-of-Time', 'accent-cobalt');
       addTable(c, ['Bài toán', 'Phương pháp', 'Kết quả đo được', 'Giá trị nghiệp vụ'], ai.summary.map(r => r.map(esc)));
     }]
   ]);
 }
 
 function stepApi() {
-  addPageHead(
-    'Thu thập & chuẩn hóa 3 API công khai Brazil',
-    'Quy đổi doanh thu đúng tỷ giá từng ngày đặt hàng khiến tăng trưởng T1–8/2018 hạ từ +138% (BRL) xuống +117% (USD).',
-    '6 lời gọi GET · 6.208 bản ghi'
+  addHeader(
+    'Dữ liệu bán cấu trúc từ 3 API công khai của Brazil',
+    'API → Landing → Bronze → Silver → Gold',
+    '<strong>Phát hiện chính:</strong> Ghép tỷ giá thực BCB theo đúng ngày đặt hàng làm tăng trưởng T1–8/2018 co từ <strong>+138% (BRL)</strong> còn <strong>+117% (USD)</strong> do đồng Real mất giá 11%; mật độ đơn ở São Paulo (<strong>90,1/100k dân</strong>) gấp gần đôi cả nước.',
+    's-teal'
   );
   addKpis([
-    ['Tỷ giá BCB bình quân', nf(MR.rate[2017], 2) + ' → ' + nf(MR.rate[2018], 2), 'BRL mất giá ' + pct(MR.rate[2018] / MR.rate[2017] - 1) + ' T1–8/2018', true],
-    ['Tăng trưởng T1–8 (BRL)', '+' + pct(MR.growth[0][3]), '3,08 tr → 7,34 tr BRL', false],
-    ['Tăng trưởng T1–8 (USD)', '+' + pct(MR.growth[1][3]), '0,97 tr → 2,10 tr USD', false],
-    ['Thâm nhập cả nước (IBGE)', nf(MR.nat) + ' đơn', 'Mỗi 100.000 dân (SP dẫn đầu 90,1)', true]
-  ]);
+    ['Tỷ giá BCB bình quân T1–8', nf(MR.rate[2017], 2) + ' → ' + nf(MR.rate[2018], 2), 'BRL mất giá ' + pct(MR.rate[2018] / MR.rate[2017] - 1) + ' so cùng kỳ', 'c-amber'],
+    ['Tăng trưởng theo BRL', '+' + pct(MR.growth[0][3]), '3,08 tr → 7,34 tr BRL (T1–8/2018)', 'c-cobalt'],
+    ['Tăng trưởng quy đổi USD', '+' + pct(MR.growth[1][3]), '0,97 tr → 2,10 tr USD (chênh 21 điểm %)', 'c-amber'],
+    ['Thâm nhập bình quân (IBGE)', nf(MR.nat) + ' đơn', 'Trên 100.000 dân · SP 90,1 vs AM 3,6', 'c-teal']
+  ], true);
 
   addSubtabs([
-    ['Tỷ giá BRL vs USD', (slot) => {
+    ['Tỷ giá USD/BRL & Tăng trưởng', (slot) => {
       const g = el('div', 'grid-2');
       slot.append(g);
-      const c1 = addCard(g, 'Diễn biến tỷ giá USD/BRL hằng ngày (BCB SGS 1)', '791 ngày (249 ngày nghỉ điền ffill)');
+
+      const c1 = addCard(g, 'Tỷ giá USD/BRL hằng ngày (API Ngân hàng TW Brazil · SGS 1)', '791 ngày', 'accent-cobalt');
       addChart(c1, {
         type: 'line',
-        data: { labels: MR.fx.d, datasets: [{ label: 'BRL / 1 USD', data: MR.fx.r, borderColor: C.teal, borderWidth: 1.8, pointRadius: 0 }] },
-        options: { plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } } } }
+        data: { labels: MR.fx.d, datasets: [{ label: 'BRL cho 1 USD', data: MR.fx.r, borderColor: C.cobalt, borderWidth: 1.8, pointRadius: 0 }] },
+        options: { plugins: { legend: { display: false }, tooltip: { mode: 'index', intersect: false } }, scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } } } }
       });
+      addNote(c1, 'Xử lý ngày nghỉ', `<strong>${nf(MR.fx.filled.reduce((a, b) => a + b, 0))} ngày nghỉ</strong> được điền bằng tỷ giá ngày làm việc trước đó (ffill) và gắn cờ <code>is_filled</code>.`, 'n-cobalt');
 
-      const c2 = addCard(g, 'Doanh thu theo tháng: BRL và quy đổi USD', 'Đơn vị: triệu');
+      const c2 = addCard(g, 'Tăng trưởng doanh thu T1–8/2018: BRL vs USD', 'So sánh 2 đơn vị', 'accent-amber');
       addChart(c2, {
+        type: 'bar',
+        data: {
+          labels: MR.growth.map(r => 'Đo bằng ' + r[0]),
+          datasets: [{ data: MR.growth.map(r => r[3] * 100), backgroundColor: [C.cobalt, C.amber], borderRadius: 4, barPercentage: 0.48 }]
+        },
+        options: {
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: x => '+' + nf(x.raw) + '%' } } },
+          scales: { y: { ticks: { callback: v => '+' + v + '%' } } }
+        }
+      });
+      addNote(c2, 'Giải thích', `Quy đổi từng dòng bán theo tỷ giá <strong>đúng ngày đặt hàng</strong>: +${pct(MR.growth[0][3])} theo BRL nhưng thực chất chỉ +${pct(MR.growth[1][3])} theo USD.`);
+
+      const c3 = addCard(g, 'Doanh thu theo tháng: BRL và quy đổi USD', 'Hai trục đối chiếu', 'accent-teal');
+      c3.classList.add('grid-wide');
+      addChart(c3, {
         type: 'line',
         data: {
           labels: MR.monthly.map(r => r[0]),
           datasets: [
-            { label: 'BRL', data: MR.monthly.map(r => r[1]), borderColor: C.teal, borderWidth: 2, pointRadius: 0, yAxisID: 'y' },
-            { label: 'USD', data: MR.monthly.map(r => r[2]), borderColor: C.amber, borderWidth: 2, pointRadius: 0, yAxisID: 'y1' }
+            { label: 'Doanh thu (BRL)', data: MR.monthly.map(r => r[1]), borderColor: C.cobalt, backgroundColor: C.cobalt, borderWidth: 2, pointRadius: 2, yAxisID: 'y' },
+            { label: 'Doanh thu (USD)', data: MR.monthly.map(r => r[2]), borderColor: C.amber, backgroundColor: C.amber, borderWidth: 2, pointRadius: 2, yAxisID: 'y1' }
           ]
         },
         options: {
           interaction: { mode: 'index', intersect: false },
           scales: {
-            x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } },
+            x: { grid: { display: false }, ticks: { maxTicksLimit: 10 } },
             y: { grid: { color: C.grid }, border: { display: false }, ticks: { callback: v => nf(v / 1e6, 1) + ' tr' } },
             y1: { position: 'right', grid: { display: false }, border: { display: false }, ticks: { callback: v => nf(v / 1e6, 1) + ' tr' } }
           }
         }
       });
     }],
-    ['Thâm nhập theo bang (IBGE)', (slot) => {
+    ['Thâm nhập 27 bang (IBGE)', (slot) => {
       const s = MR.states.slice().sort((a, b) => b[6] - a[6]);
-      const c = addCard(slot, 'Số đơn trên 100.000 dân theo 27 bang (01/2017–08/2018)', 'Nhấn mạnh top 3 bang dẫn đầu bằng màu chủ đạo');
+      const c = addCard(slot, `Số đơn trên 100.000 dân theo bang (01/2017–08/2018) · Cả nước: ${nf(MR.nat)}`, 'Dân số từ API IBGE SIDRA', 'accent-teal');
       addChart(c, {
         type: 'bar',
         data: {
           labels: s.map(r => r[0] + ' – ' + r[1]),
-          datasets: [{ data: s.map(r => r[6]), backgroundColor: s.map((_, i) => i < 3 ? C.teal : C.grey), borderRadius: 2 }]
+          datasets: [{ data: s.map(r => r[6]), backgroundColor: s.map(r => REG_COLOR[r[2]]), borderRadius: 2 }]
         },
         options: {
           indexAxis: 'y',
           plugins: {
             legend: { display: false },
-            tooltip: { callbacks: { label: x => { const r = s[x.dataIndex]; return `${nf(r[6], 1)} đơn/100k dân (${r[2]}) · Chỉ số ${nf(r[8])}`; } } }
+            tooltip: { callbacks: { label: x => { const r = s[x.dataIndex]; return [`${nf(r[6], 1)} đơn / 100.000 dân (${r[2]})`, `Dân số ${nf(r[3])} · ${nf(r[5])} đơn · Chỉ số ${nf(r[8])} (cả nước = 100)`]; } } }
           },
           scales: { x: { grid: { color: C.grid }, border: { display: false } }, y: { grid: { display: false }, border: { display: false } } }
         }
       }, true);
-      addCardNote(c, 'Nhận xét thị trường', `São Paulo (SP) đạt <strong>90,1 đơn/100k dân</strong> (gấp gần đôi bình quân cả nước 47,0), trong khi các bang miền Bắc như Amazonas (AM) chỉ đạt <strong>${nf(s[s.length - 1][6], 1)}</strong> — còn dư địa mở rộng lớn.`);
+      const leg = el('div', 'legend-row');
+      Object.entries(REG_COLOR).forEach(([name, col]) => {
+        leg.append(el('span', 'legend-item', `<i class="swatch" style="background:${col}"></i>${esc(name)}`));
+      });
+      c.append(leg);
+      addNote(c, 'Dư địa mở rộng', `São Paulo đạt <strong>90,1 đơn/100.000 dân</strong> (gấp đôi cả nước), trong khi Amazonas (AM) chỉ đạt <strong>${nf(s[s.length - 1][6], 1)}</strong> — các bang miền Bắc & Đông Bắc là dư địa tăng trưởng lớn.`, 'n-teal');
     }],
-    ['Đối soát API, Bẫy dữ liệu & Ngày lễ', (slot) => {
+    ['Đối soát API, Bẫy & Ngày lễ', (slot) => {
       const g = el('div', 'grid-2');
       slot.append(g);
-      const c1 = addCard(g, 'Nguồn API gốc & nạp lũy đẳng SHA-256');
-      addTable(c1, ['Nguồn', 'Tập dữ liệu', 'Bản ghi', 'KB'],
+      const c1 = addCard(g, '6 lời gọi GET API gốc & nạp lũy đẳng SHA-256', 'Landing → Bronze', 'accent-teal');
+      addTable(c1, ['Nguồn', 'Dữ liệu', 'Bản ghi', 'KB'],
         MR.api.map(r => [esc(r[0]), `<a href="${esc(r[5])}" target="_blank" rel="noopener">${esc(r[2])}</a>`, nf(r[3]), nf(r[4], 1)]), [2, 3]);
-      addCardNote(c1, 'Kiểm chứng lũy đẳng', `Nạp lại cả ${MR.idem.length} file chỉ thêm <strong>${MR.idem.reduce((s, r) => s + r[3], 0)}</strong> dòng trùng.`);
+      addNote(c1, 'Kiểm chứng lũy đẳng', `Nạp lại cả ${MR.idem.length} file bằng <code>MERGE</code>: thêm đúng <strong>${MR.idem.reduce((s, r) => s + r[3], 0)}</strong> dòng trùng.`, 'n-teal');
 
-      const c2 = addCard(g, 'Bẫy định dạng gặp thực tế & xử lý tại Silver');
-      addTable(c2, ['API', 'Vấn đề', 'Số lượng', 'Cách xử lý'], MR.quirks.map(r => [esc(r[0]), esc(r[1]), nf(r[2]), esc(r[3])]), [2]);
+      const c2 = addCard(g, '"Bẫy" định dạng gặp thật ở 3 API & cách xử lý ở Silver', 'Chuẩn hóa', 'accent-amber');
+      addTable(c2, ['API', 'Vấn đề', 'Số lượng', 'Xử lý'], MR.quirks.map(r => [esc(r[0]), esc(r[1]), nf(r[2]), esc(r[3])]), [2]);
 
-      const c3 = addCard(g, 'Khớp danh mục thành phố IBGE (5.570 thành phố)');
-      addTable(c3, ['Nguồn', 'Số dòng', 'Tên riêng', 'Khớp IBGE', 'Tỷ lệ'], MR.city.map(r => [esc(r[0]), nf(r[1]), nf(r[2]), nf(r[3]), pct(r[4], 1)]), [1, 2, 3, 4]);
+      const c3 = addCard(g, 'Kiểm tra tên thành phố bằng danh mục 5.570 thành phố IBGE', 'Chất lượng dữ liệu', 'accent-cobalt');
+      addTable(c3, ['Nguồn', 'Số dòng', 'Tên khác nhau', 'Khớp IBGE', 'Tỷ lệ'],
+        MR.city.map(r => [esc(r[0]), nf(r[1]), nf(r[2]), nf(r[3]), pct(r[4], 1)]), [1, 2, 3, 4]);
+      addNote(c3, 'Tên chưa khớp', MR.unmatched.slice(0, 8).map(r => `${esc(r[1])} (${r[2]}, ${r[3]})`).join(', ') + ' — sai chính tả / tên cũ, dùng để bổ sung từ điển làm sạch.', 'n-cobalt');
 
-      const c4 = addCard(g, 'Đối chiếu ngày lễ dim_date vs BrasilAPI');
-      addTable(c4, ['Hạng mục đối chiếu', 'Số ngày'], Object.entries(MR.holiday).map(([k, v]) => [esc(k), nf(v)]), [1]);
+      const c4 = addCard(g, 'Đối chiếu ngày lễ dim_date với BrasilAPI', '3 năm 2016–2018', 'accent-teal');
+      addTable(c4, ['Kết quả đối chiếu', 'Số ngày'], Object.entries(MR.holiday).map(([k, v]) => [esc(k), nf(v)]), [1]);
+      addNote(c4, 'Kết luận', '<code>dim_date</code> tự tính khớp <strong>36/36 ngày lễ</strong> của API; API có thêm 3 Chủ nhật Phục sinh (ngày nghỉ cuối tuần).', 'n-teal');
     }]
   ]);
 }
 
 function stepJson() {
-  addPageHead(
-    'JSON lồng nhau đa phiên bản (v1 → v2) & Kiểm soát ACID',
-    'Từ 01/2018 API đổi cấu trúc: Delta tự mở rộng 25 → 34 trường lá, đồng thời từ chối trọn lô nếu sai kiểu tiền.',
-    '99.441 đơn · 25 file JSONL'
+  addHeader(
+    'Đơn hàng JSON lồng nhiều cấp (v1 → v2) & Kiểm soát ACID',
+    '99.441 đơn · 25 file JSONL',
+    '<strong>Điểm nhấn kỹ thuật:</strong> Từ 01/2018 API dời địa chỉ khách hàng, thêm nhánh <code>delivery{}</code> & <code>items[].product{}</code>, chuyển tiền sang chuỗi <code>"58,90"</code>. Delta Lake tự tiến hóa từ <strong>25 → 34 trường lá</strong> và từ chối trọn lô lỗi kiểu để bảo toàn giao dịch.',
+    's-amber'
   );
   addKpis([
-    ['Tiến hóa lược đồ (v1 → v2)', '25 → 34 trường', '+' + MR.added.length + ' trường lá lồng nhau tự động', true],
-    ['Tốc độ truy vấn DuckDB', '242 ms → 45 ms', 'Nhanh gấp ' + nf(MR.bench[0][1] / MR.bench[2][1], 1) + '× ở Gold Star Schema', false],
-    ['Tiết kiệm lưu trữ Parquet', '88,4 → 11,5 MB', 'Giảm 87% dung lượng so với JSONL gốc', false],
-    ['Dòng lỗi được cách ly', nf(MR.quar.length) + ' dòng', 'Pipeline không gián đoạn · khớp 100% bảng gốc', true]
-  ]);
+    ['Schema Evolution (v1 → v2)', '25 → 34 trường', '+' + MR.added.length + ' trường lá lồng nhau tự động', 'c-amber'],
+    ['Tăng tốc truy vấn DuckDB', '242 ms → 45 ms', 'Gold nhanh gấp ' + nf(MR.bench[0][1] / MR.bench[2][1], 1) + '× so với parse JSON', 'c-teal'],
+    ['Tiết kiệm dung lượng Parquet', '88,4 → 11,5 MB', 'Giảm 87% nhờ nén cột Parquet', 'c-cobalt'],
+    ['Dòng hỏng được cách ly', nf(MR.quar.length) + ' dòng', 'Pipeline không ngắt · đối soát khớp 100%', 'c-crimson']
+  ], true);
 
   addSubtabs([
-    ['Schema Evolution & Hiệu năng', (slot) => {
+    ['Schema Evolution, DuckDB & Parquet', (slot) => {
       const g = el('div', 'grid-2');
       slot.append(g);
-      const c1 = addCard(g, 'Số trường lá qua 25 phiên bản nạp Delta Lake', 'Mỗi điểm = 1 tháng đặt hàng');
+
+      const c1 = addCard(g, 'Lược đồ silver/order_events qua 25 phiên bản Delta Lake', 'Mỗi điểm = 1 tháng', 'accent-amber');
       addChart(c1, {
         type: 'line',
         data: {
@@ -923,63 +1046,77 @@ function stepJson() {
             label: 'Số trường lá',
             data: MR.sv.map(r => r[4]),
             stepped: true,
-            borderColor: C.teal,
+            borderColor: C.cobalt,
             borderWidth: 2,
-            pointRadius: 3.5,
-            pointBackgroundColor: MR.sv.map(r => r[2] === 'v2' ? C.amber : C.teal)
+            pointRadius: 3.8,
+            pointBackgroundColor: MR.sv.map(r => r[2] === 'v2' ? C.amber : C.cobalt)
           }]
         },
         options: {
-          plugins: {
-            legend: { display: false },
-            tooltip: { callbacks: { afterLabel: x => `Version ${MR.sv[x.dataIndex][0]} · API ${MR.sv[x.dataIndex][2]} · ${nf(MR.sv[x.dataIndex][3])} đơn` } }
-          },
+          plugins: { legend: { display: false }, tooltip: { callbacks: { afterLabel: x => `Phiên bản ${MR.sv[x.dataIndex][0]} · API ${MR.sv[x.dataIndex][2]} · ${nf(MR.sv[x.dataIndex][3])} đơn` } } },
           scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 9 } }, y: { suggestedMin: 20, suggestedMax: 38 } }
         }
       });
-      addCardNote(c1, '9 trường mới thêm ở v2', MR.added.map(x => `<code>${esc(x)}</code>`).join(', '));
+      addNote(c1, 'Schema evolution (+9 trường v2)', MR.added.map(x => `<code>${esc(x)}</code>`).join(', '));
 
-      const c2 = addCard(g, 'Thời gian chạy cùng truy vấn 2018 (ms, trung vị 5 lần)');
+      const c2 = addCard(g, 'Thời gian chạy truy vấn 2018 ở 3 vùng (trung vị 5 lần)', 'DuckDB + Arrow', 'accent-teal');
       addChart(c2, {
         type: 'bar',
         data: {
           labels: MR.bench.map(r => r[0].split(' (')[0]),
-          datasets: [{ data: MR.bench.map(r => r[1]), backgroundColor: [C.grey, C.blue, C.teal], borderRadius: 2 }]
+          datasets: [{ data: MR.bench.map(r => r[1]), backgroundColor: [C.amber, C.teal, C.cobalt], borderRadius: 3, barPercentage: 0.55 }]
         },
         options: {
           indexAxis: 'y',
           plugins: { legend: { display: false }, tooltip: { callbacks: { label: x => nf(x.raw, 1) + ' ms' } } },
-          scales: { x: { grid: { color: C.grid }, border: { display: false } }, y: { grid: { display: false }, border: { display: false } } }
+          scales: { x: { grid: { color: C.grid }, border: { display: false }, title: { display: true, text: 'mili giây' } }, y: { grid: { display: false }, border: { display: false } } }
         }
       });
-      addCardNote(c2, 'Đối soát kết quả', `Cả 3 tầng đều trả về chính xác <strong>${nf(MR.bench[0][3])} BRL</strong>.`);
+      addNote(c2, 'Cùng kết quả tuyệt đối', `Cả 3 tầng đều trả về <strong>${nf(MR.bench[0][3])} BRL</strong>; JSON thô linh hoạt nhưng chậm gấp ${nf(MR.bench[0][1] / MR.bench[2][1], 1)}× Gold.`, 'n-teal');
+
+      const c3 = addCard(g, 'Phễu dung lượng lưu trữ: JSONL gốc → Delta Lake (nén cột Parquet)', 'Giảm 87% dung lượng', 'accent-cobalt');
+      c3.classList.add('grid-wide');
+      addChart(c3, {
+        type: 'bar',
+        data: {
+          labels: MR.storage.map(r => r[0]),
+          datasets: [{ data: MR.storage.map(r => r[1]), backgroundColor: [C.amber, C.cobalt, C.teal, C.emerald], borderRadius: 3, barPercentage: 0.55 }]
+        },
+        options: {
+          indexAxis: 'y',
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: x => nf(x.raw, 1) + ' MB' } } },
+          scales: { x: { grid: { color: C.grid }, border: { display: false }, title: { display: true, text: 'MB' } }, y: { grid: { display: false }, border: { display: false } } }
+        }
+      });
     }],
-    ['So sánh JSON v1 / v2 & Đối soát', (slot) => {
+    ['So sánh JSON v1 / v2, Quarantine & Đối soát', (slot) => {
       const g = el('div', 'grid-2');
       slot.append(g);
-      const c1 = addCard(g, 'Cấu trúc API v1 (trước 01/2018)');
+      const c1 = addCard(g, 'API v1 – đơn đặt trước 2018', '25 trường lá', 'accent-cobalt');
       c1.append(el('pre', 'codebox', esc(MR.v1)));
-      const c2 = addCard(g, 'Cấu trúc API v2 (từ 01/2018 · thêm delivery, product, tiền chuỗi)');
+      const c2 = addCard(g, 'API v2 – từ 01/2018 (thêm delivery, product, tiền chuỗi "31,90")', '34 trường lá', 'accent-amber');
       c2.append(el('pre', 'codebox', esc(MR.v2)));
-      const c3 = addCard(g, 'Bảng Quarantine (3 dòng hỏng cố ý)');
-      addTable(c3, ['File', 'Dòng', 'Lý do', 'Đầu dòng'], MR.quar.map(r => [esc(r[0]), nf(r[1]), esc(r[2]), `<code>${esc(r[3])}</code>`]), [1]);
-      const c4 = addCard(g, 'Đối soát tổng hợp sau UNNEST với bảng Silver gốc');
+      const c3 = addCard(g, 'Schema enforcement + ACID & 3 dòng cách ly (Quarantine)', 'Chống hỏng dữ liệu', 'accent-crimson');
+      const enf = MR.caps.find(r => r[1].startsWith('Kiểu dữ liệu'));
+      c3.append(el('p', '', `Thử ghi lô v2 khi tiền còn dạng chữ (<code>"1299,00"</code>): Delta <strong>từ chối cả lô</strong> (${esc(enf ? enf[3] : '')}). Sau khi chuẩn hóa (<code>"58,90" → 58.9</code>) mới ghi thành công.`));
+      addTable(c3, ['File', 'Dòng', 'Lý do cách ly', 'Đầu dòng'], MR.quar.map(r => [esc(r[0]), nf(r[1]), `<span class="pill neg">${esc(r[2])}</span>`, `<code>${esc(r[3])}</code>`]), [1]);
+      const c4 = addCard(g, 'Làm phẳng bằng DuckDB UNNEST & đối soát với Silver gốc', 'Khớp 100%', 'accent-teal');
       addTable(c4, ['Chỉ số', 'Silver gốc', 'Từ JSON', 'Khớp'],
         MR.rec.map(r => [esc(r[0]), nf(r[1], r[1] % 1 ? 2 : 0), nf(r[2], r[2] % 1 ? 2 : 0), r[3] ? '<span class="pill pos">Khớp</span>' : 'Lệch']), [1, 2]);
     }],
     ['Mô phỏng Schema Enforcement & ACID', (slot) => {
-      const c = addCard(slot, 'Chạy thử 4 kịch bản nạp lô dữ liệu vào bảng Delta silver/order_events');
+      const c = addCard(slot, 'Chạy thử 4 kịch bản nạp lô dữ liệu vào bảng Delta silver/order_events', 'Tương tác tại chỗ', 'accent-teal');
       const btns = el('div', 'seg-row');
       const pre = el('pre', 'codebox');
       const SC = [
         ['1. Gói v1 chuẩn (< 2018)',
-         `[L19] Đọc orders_2017-11.jsonl · api_version = "v1"\n{ "order_id": "e481f51...", "customer": { "zip": "03149", "state": "SP" },\n  "delivered_at": "2017-10-10T21:25:13", "items": [{ "price": 29.99, "freight": 8.72 }] }\n-----------------------------------------------------------------------\n[OK] Kiểm tra contract('v1'): PASS (25 trường lá).\n[OK] Delta Lake: COMMITTED theo lược đồ chuẩn v1.`],
+         `[L19] Đọc orders_2017-11.jsonl · api_version = "v1"\n{ "order_id": "e481f51...", "customer": { "zip": "03149", "state": "SP" },\n  "delivered_at": "2017-10-10T21:25:13", "items": [{ "price": 29.99, "freight": 8.72 }] }\n-----------------------------------------------------------------------\n[PASS] Kiểm tra contract('v1'): hợp lệ (25 trường lá).\n[OK] Delta Lake: COMMITTED theo lược đồ chuẩn v1.`],
         ['2. Gói v2 chuẩn hóa (+9 trường)',
-         `[L19] Đọc orders_2018-03.jsonl · api_version = "v2"\n{ "order_id": "53cdb2f...", "customer": { "address": { "zip": "47813", "state": "BA" } },\n  "delivery": { "carrier_at": "2018-07-26T14:31:00" },\n  "items": [{ "price": "118,70" -> 118.70, "product": { "category": "perfumaria", "weight_g": 400 } }] }\n-----------------------------------------------------------------------\n[OK] Chuẩn hóa "118,70" -> float64(118.7) & ISO string -> timestamp[us].\n[OK] Schema Evolution (merge): Lược đồ mở rộng 25 -> 34 trường lá (+9 trường).\n[OK] Delta Lake: COMMITTED (file Parquet cũ giữ NULL ở 9 trường mới).`],
+         `[L19] Đọc orders_2018-03.jsonl · api_version = "v2"\n{ "order_id": "53cdb2f...", "customer": { "address": { "zip": "47813", "state": "BA" } },\n  "delivery": { "carrier_at": "2018-07-26T14:31:00" },\n  "items": [{ "price": "118,70" -> 118.70, "product": { "category": "perfumaria", "weight_g": 400 } }] }\n-----------------------------------------------------------------------\n[PASS] Chuẩn hóa "118,70" -> float64(118.7) & chuỗi ISO -> timestamp[us].\n[EVOLUTION] schema_mode='merge': tự mở rộng 25 -> 34 trường lá (+9 trường).\n[OK] Delta Lake: COMMITTED (file Parquet cũ giữ NULL ở 9 trường mới).`],
         ['3. Gói v2 lỗi kiểu ("1299,00") → Rollback ACID',
-         `[SCHEMA ENFORCEMENT] Thử ghi lô v2 chưa đổi dấu phẩy tiền:\n  items[].price = "1299,00" (string)\n-----------------------------------------------------------------------\n[LỖI] DeltaError: Cannot cast string '1299,00' to value of Float64 type.\n[ACID] Giao dịch BỊ TỪ CHỐI toàn bộ (Commit aborted).\n  Version trước: 14 | Version sau: 14 (0 file mới trong _delta_log).`],
+         `[SCHEMA ENFORCEMENT] Thử ghi lô v2 chưa đổi dấu phẩy tiền:\n  items[].price = "1299,00" (string)\n-----------------------------------------------------------------------\n[LỖI] DeltaError: Cannot cast string '1299,00' to value of Float64 type.\n[ACID ROLLBACK] Giao dịch BỊ TỪ CHỐI toàn bộ (Commit aborted).\n  Phiên bản trước: 14 | Phiên bản sau: 14 (0 file rác được tham chiếu trong _delta_log).`],
         ['4. 3 dòng hỏng cố ý → Quarantine',
-         `[QUARANTINE] Quét 25 file JSONL (99.444 dòng):\n  - Dòng 1: JSON bị cắt cụt giữa chừng         -> InvalidJSONError\n  - Dòng 2: Trang HTML "502 Bad Gateway"      -> ExpectingJSONObject\n  - Dòng 3: JSON hợp lệ nhưng thiếu order_id  -> MissingPrimaryKey\n-----------------------------------------------------------------------\n[OK] Chuyển 3 dòng sang silver/order_events_quarantine kèm raw_head.\n[OK] 99.441 đơn hợp lệ còn lại vẫn nạp thông suốt.`]
+         `[QUARANTINE] Quét 25 file JSONL (99.444 dòng):\n  - Dòng 1: JSON bị cắt cụt giữa chừng         -> InvalidJSONError\n  - Dòng 2: Trang HTML "502 Bad Gateway"      -> ExpectingJSONObject\n  - Dòng 3: JSON hợp lệ nhưng thiếu order_id  -> MissingPrimaryKey\n-----------------------------------------------------------------------\n[OK] Tách 3 dòng sang silver/order_events_quarantine kèm raw_head.\n[OK] 99.441 đơn hợp lệ còn lại vẫn nạp thông suốt.`]
       ];
       SC.forEach(([label, txt], i) => {
         const b = el('button', 'seg-btn' + (i === 0 ? ' on' : ''), esc(label));
@@ -993,67 +1130,71 @@ function stepJson() {
       });
       pre.textContent = SC[0][1];
       c.append(btns, pre);
-    }]
+    }, true]
   ]);
 }
 
 function stepText() {
   const disputeOk = MR.dispute.find(r => r[0] === 'Đúng hạn');
-  addPageHead(
-    'Xử lý văn bản bình luận & Che dữ liệu cá nhân (PII)',
-    `Che PII trước khi phân tích và lập chỉ mục ngược giúp phát hiện ${nf(disputeOk[1])} đơn hệ thống ghi "đúng hạn" nhưng khách chưa nhận được hàng.`,
-    '42.678 bình luận · 280.936 cặp từ'
-  );
-  addKpis([
-    ['Bình luận có chữ', nf(MR.tprofile[0][1]), 'Chuẩn hóa Unicode NFC ở Silver', false],
-    ['Chuỗi PII đã che', nf(MR.tprofile.slice(5).reduce((s, r) => s + r[1], 0)), 'URL, SĐT, Email, CPF, Số hóa đơn', false],
-    ['Đơn tranh chấp "đúng hạn"', nf(disputeOk[1]), 'Điểm TB chỉ ' + nf(disputeOk[2], 2) + ' sao', true],
-    ['Câu trùng nguyên văn', nf(MR.tprofile.find(r => r[0].includes('trùng') || r[0].includes('Trùng'))?.[1] || 9007), 'Phát hiện qua mã băm SHA-1', false]
+  const piiTotal = MR.tprofile.slice(5).reduce((s, r) => s + r[1], 0);
+  const kpiItems = MR.tprofile.slice(0, 5).map((r, i) => [
+    r[0], nf(r[1]), i === 0 ? 'Chuẩn hóa NFC & ghép tiêu đề' : 'Chỉ số trích xuất tầng Silver', i === 0 ? 'c-cobalt' : ''
   ]);
+  kpiItems.push(['Chuỗi PII đã che', nf(piiTotal), 'Email, URL, CPF, SĐT, Số hóa đơn', 'c-crimson']);
+
+  addHeader(
+    'Văn bản đánh giá khách hàng (dữ liệu không cấu trúc)',
+    '42.678 bình luận · 280.936 cặp từ chỉ mục',
+    `<strong>Phát hiện nổi bật:</strong> Kết hợp văn bản đã che PII với bảng giao vận phát hiện <strong>${nf(disputeOk[1])} đơn hàng</strong> hệ thống ghi "đã giao đúng hạn" nhưng khách viết <em>"chưa nhận được hàng"</em> (điểm TB chỉ ${nf(disputeOk[2], 2)} sao).`,
+    's-crimson'
+  );
+  addKpis(kpiItems, false);
 
   addSubtabs([
     ['Phát hiện tranh chấp giao hàng', (slot) => {
       const g = el('div', 'grid-2');
       slot.append(g);
-      const c1 = addCard(g, 'Tỷ lệ bình luận nhắc tới giao hàng theo trạng thái giao');
+      const c1 = addCard(g, 'Tỷ lệ bình luận nhắc tới giao hàng (tìm qua chỉ mục từ)', 'Theo trạng thái giao', 'accent-cobalt');
       addChart(c1, {
         type: 'bar',
         data: {
           labels: MR.mention.map(r => r[0]),
-          datasets: [{ data: MR.mention.map(r => r[2]), backgroundColor: MR.mention.map(r => r[0] === 'Trễ hạn' ? C.neg : r[0] === 'Đúng hạn' ? C.teal : C.grey), borderRadius: 2 }]
+          datasets: [{ data: MR.mention.map(r => r[2]), backgroundColor: MR.mention.map(r => r[0] === 'Đúng hạn' ? C.emerald : r[0] === 'Trễ hạn' ? C.crimson : C.slate), borderRadius: 3, barPercentage: 0.52 }]
         },
         options: {
           plugins: {
             legend: { display: false },
-            tooltip: { callbacks: { label: x => [`${nf(x.raw, 1)}% nhắc giao hàng`, `Điểm TB ${nf(MR.mention[x.dataIndex][3], 2)} · ${nf(MR.mention[x.dataIndex][1])} bình luận`] } }
+            tooltip: { callbacks: { label: x => [`${nf(x.raw, 1)}% bình luận nhắc giao hàng`, `Điểm TB ${nf(MR.mention[x.dataIndex][3], 2)} · ${nf(MR.mention[x.dataIndex][1])} bình luận`] } }
           },
           scales: { y: { max: 100, ticks: { callback: v => v + '%' } } }
         }
       });
 
-      const c2 = addCard(g, 'Đơn hệ thống ghi đã giao nhưng khách viết "chưa nhận được"');
+      const c2 = addCard(g, 'Đơn hệ thống ghi "đã giao" nhưng khách viết "chưa nhận được"', 'Đối chiếu SQL + Text', 'accent-crimson');
       addTable(c2, ['Trạng thái giao (hệ thống)', 'Số đơn', 'Điểm TB'],
-        MR.dispute.map(r => [esc(r[0]), nf(r[1]), nf(r[2], 2)]), [1, 2]);
-      addCardNote(c2, 'Giá trị kiểm toán', `<strong>${nf(disputeOk[1])} đơn</strong> ghi giao đúng hạn nhưng khách viết chưa nhận hàng — dấu hiệu chỉ thấy khi kết hợp văn bản với bảng sự kiện.`);
+        MR.dispute.map(r => [esc(r[0]), nf(r[1]), nf(r[2], 2)]), [1, 2],
+        (ri) => MR.dispute[ri][0] === 'Đúng hạn' ? 'row-hl' : '');
+      addNote(c2, 'Tranh chấp tiềm ẩn', `<strong>${nf(disputeOk[1])} đơn</strong> ghi giao đúng hạn nhưng khách viết chưa nhận hàng — dấu hiệu mà dữ liệu bảng thuần túy không thấy được.`, 'n-crimson');
 
-      const c3 = addCard(g, 'Quy trình làm sạch & lập chỉ mục 5 bước (L21 → L22)');
+      const c3 = addCard(g, 'Các bước xử lý văn bản (L21 Silver → L22 Gold)', 'Bảo mật PII & Chỉ mục ngược', 'accent-teal');
       c3.classList.add('grid-wide');
       c3.append(el('ul', 'clean-list', [
-        'Ghép tiêu đề + nội dung, chuẩn hóa Unicode (NFC), loại ký tự xuống dòng và khoảng trắng thừa.',
-        'Che 5 nhóm PII theo thứ tự bằng Regex: [EMAIL], [URL], [CPF], [PHONE], [DOC_NO]; giữ bản gốc ở Bronze hạn chế quyền.',
-        'Trích xuất đặc trưng: độ dài chữ/từ, emoji, dấu chấm than, tỷ lệ chữ hoa, mã băm SHA-1 phát hiện câu sao chép.',
-        'Lập chỉ mục ngược gold/review_token_index (15.235 từ, 280.936 cặp) cho phép SQL tra cứu trực tiếp trên văn bản.'
+        'Ghép tiêu đề + nội dung, chuẩn hóa Unicode (NFC), bỏ xuống dòng / tab, gộp khoảng trắng (2.710 bình luận chứa xuống dòng).',
+        'Che dữ liệu cá nhân theo thứ tự Regex: email, link, CPF, SĐT, dãy số >= 6 chữ số → [EMAIL], [URL], [CPF], [PHONE], [DOC_NO].',
+        'Trích xuất đặc trưng: số chữ, số từ, emoji (294 ca), dấu "!", tỷ lệ chữ hoa, câu ngắn <= 2 từ (6.289 ca), mã băm SHA-1 phát hiện câu trùng.',
+        'Lập chỉ mục ngược trong gold/review_token_index (15.235 từ, 280.936 cặp): biến văn bản tự do thành bảng tra cứu bằng SQL.',
+        'Silver chỉ lưu bản đã che (assert không còn mẫu SĐT); bản gốc giữ ở Bronze hạn chế quyền truy cập.'
       ].map(x => `<li>${esc(x)}</li>`).join('')));
     }],
     ['Thử che PII trực tiếp (5 Regex)', (slot) => {
-      const c = addCard(slot, 'Kiểm tra bộ lọc bảo mật tầng Silver trên bình luận tiếng Bồ Đào Nha');
+      const c = addCard(slot, 'Kiểm tra bộ lọc bảo mật tầng Silver trên bình luận tiếng Bồ Đào Nha', 'Chạy trực tiếp trên trình duyệt', 'accent-teal');
       const btns = el('div', 'seg-row');
       const g = el('div', 'grid-2');
       const ta = el('textarea');
       const pre = el('pre', 'codebox');
       const SAMPLES = [
         ['Mẫu có SĐT & Số hóa đơn', 'Olá, ainda não recebi meu pedido 98765432! Meu telefone é (11) 98765-4321, aguardo retorno.'],
-        ['Mẫu có Link, Email & CPF', 'Veja o chamado em https://exemplo.com.br/123 e meu CPF 123.456.789-00, email cliente@loja.com.br.'],
+        ['Mẫu có Link, Email & CPF giả định', 'Veja o chamado em https://exemplo.com.br/123 e meu CPF 123.456.789-00, email cliente@loja.com.br.'],
         ['Mẫu khiếu nại giao thiếu', 'Comprei há 20 dias e ainda nao chegou. Produto faltando peça, nota 55443322!']
       ];
       function runMask() {
@@ -1064,7 +1205,7 @@ function stepText() {
         t = t.replace(/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g, () => (cnt.CPF++, '[CPF]'));
         t = t.replace(/\(?\b\d{2}\)?[\s.-]?9?\d{4}[\s.-]?\d{4}\b/g, () => (cnt.PHONE++, '[PHONE]'));
         t = t.replace(/\b\d{6,}\b/g, () => (cnt.DOC_NO++, '[DOC_NO]'));
-        pre.textContent = t + `\n\n[Kết quả kiểm tra Silver] EMAIL: ${cnt.EMAIL} | URL: ${cnt.URL} | CPF: ${cnt.CPF} | PHONE: ${cnt.PHONE} | DOC_NO: ${cnt.DOC_NO}`;
+        pre.textContent = t + `\n\n[Kiểm tra Silver] EMAIL: ${cnt.EMAIL} | URL: ${cnt.URL} | CPF: ${cnt.CPF} | PHONE: ${cnt.PHONE} | DOC_NO: ${cnt.DOC_NO}`;
       }
       SAMPLES.forEach(([lbl, txt], idx) => {
         const b = el('button', 'seg-btn' + (idx === 0 ? ' on' : ''), esc(lbl));
@@ -1085,50 +1226,52 @@ function stepText() {
       g.append(colL, colR);
       c.append(btns, g);
       runMask();
-    }]
+    }, true]
   ]);
 }
 
 function stepSentiment() {
   const ai = MR.ai;
   const mismatchCount = ai.byscore.reduce((s, r) => s + r[3], 0);
-  addPageHead(
-    'AI 1 · Phân loại cảm xúc & Phát hiện mâu thuẫn sao–lời',
-    'Mô hình TF-IDF (Từ + Ký tự) + Logistic Regression đạt độ chính xác 94,7%, bắt được 801 ca khách bấm 4–5 sao nhưng lời viết chê.',
-    `Từ điển thực tế ${nf(Object.keys(M.vocab).length)} cụm từ`
+  addHeader(
+    'AI 1 · Đọc cảm xúc bình luận & Bắt ca mâu thuẫn sao–lời',
+    `Học trên ${nf(M.n)} câu · ${nf(Object.keys(M.vocab).length)} cụm từ`,
+    `<strong>Kết quả nổi bật:</strong> Mô hình TF-IDF (Từ + Ký tự) + Logistic Regression đạt độ chính xác <strong>${pct(ai.metrics[3][1], 1)}</strong> (F1 <strong>${nf(ai.metrics[3][4], 3)}</strong>, ROC-AUC <strong>${nf(ai.metrics[3][5], 3)}</strong>) trên tập kiểm tra 04–08/2018 và phát hiện <strong>${nf(mismatchCount)} ca</strong> khách cho 4–5 sao nhưng lời viết chê.`
   );
   addKpis([
-    ['Độ chính xác kiểm tra', pct(ai.metrics[3][1], 1), 'Tập dữ liệu 04–08/2018 (14.834 câu)', true],
-    ['Điểm F1 lớp tiêu cực', nf(ai.metrics[3][4], 3), 'Quy tắc thủ công chỉ đạt ' + nf(ai.metrics[1][4], 3), false],
-    ['Chỉ số ROC-AUC', nf(ai.metrics[3][5], 3), 'Độ phân tách khen / chê rất cao', false],
-    ['Ca "Khen sao, chê lời"', nf(mismatchCount) + ' ca', '4–5 sao nhưng p_negative ≥ 0,80', true]
-  ]);
+    ['Độ chính xác kiểm tra', pct(ai.metrics[3][1], 1), 'Vượt quy tắc từ khóa +' + nf((ai.metrics[3][1] - ai.metrics[1][1]) * 100, 1) + ' điểm %', 'c-cobalt'],
+    ['F1 lớp tiêu cực', nf(ai.metrics[3][4], 3), 'Quy tắc thủ công chỉ đạt ' + nf(ai.metrics[1][4], 3), 'c-teal'],
+    ['ROC-AUC trên dữ liệu mới', nf(ai.metrics[3][5], 3), 'Khả năng phân tách khen / chê rất cao', 'c-emerald'],
+    ['Ca "Khen sao, chê lời"', nf(mismatchCount) + ' ca', 'Khách bấm 4–5 sao nhưng p_negative >= 0,80', 'c-crimson']
+  ], true);
 
   addSubtabs([
     ['Thử mô hình trực tiếp', (slot) => {
       const g = el('div', 'grid-2');
       slot.append(g);
-      const c1 = addCard(g, 'Thử nghiệm chấm điểm trực tiếp trên trình duyệt', 'Dùng trọng số thật từ mo_rong_data.js');
+      const c1 = addCard(g, 'Gõ bình luận tiếng Bồ Đào Nha hoặc chọn ví dụ thực tế', 'Chạy ngay trong trình duyệt', 'accent-cobalt');
       const ta = el('textarea');
-      ta.placeholder = 'Nhập bình luận tiếng Bồ Đào Nha...';
+      ta.placeholder = 'Ví dụ: O produto chegou antes do prazo, muito bom!';
       const exRow = el('div', 'seg-row');
       exRow.style.marginTop = '10px';
       const out = el('div');
 
       function renderRun() {
         const t = ta.value.trim();
-        if (!t) { out.innerHTML = '<div class="muted">Nhập văn bản để xem xác suất.</div>'; return; }
+        if (!t) { out.innerHTML = '<div class="card-meta">Nhập văn bản để xem xác suất.</div>'; return; }
         const r = analyzeSentiment(t);
         const neg = r.p >= 0.5;
-        const top = r.contrib.slice().sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 10);
+        const barCol = r.p >= 0.65 ? C.crimson : r.p >= 0.35 ? C.amber : C.emerald;
+        const top = r.contrib.slice().sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 12);
         out.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:8px;">
-            <div><span class="kpi-val num" style="font-size:28px; color:${neg ? C.neg : C.pos}">${pct(r.p, 1)}</span> <span class="card-meta">xác suất tiêu cực</span></div>
+            <div><span class="kpi-val num" style="font-size:28px; color:${barCol}">${pct(r.p, 1)}</span> <span class="card-meta">xác suất là lời chê</span></div>
             <span class="pill ${neg ? 'neg' : 'pos'}">${neg ? 'TIÊU CỰC (Lớp 1)' : 'TÍCH CỰC (Lớp 0)'}</span>
           </div>
-          <div class="meter-track"><div class="meter-fill" style="width:${(r.p * 100).toFixed(1)}%; background:${neg ? C.neg : C.pos};"></div></div>
-          <div class="card-meta">Sau chuẩn hóa: “${esc(r.norm) || '–'}” · Khớp ${r.known} từ/cụm trong từ điển</div>
+          <div class="meter-track"><div class="meter-fill" style="width:${(r.p * 100).toFixed(1)}%; background:${barCol};"></div></div>
+          <div class="card-meta">Sau chuẩn hóa: “${esc(r.norm) || '–'}” · Khớp ${r.known} từ / cụm từ trong từ điển</div>
           <div class="chips">${top.map(([w, v]) => `<span class="pill ${v > 0 ? 'neg' : 'pos'}">${esc(w)}${GLOSS[w] ? ' (' + esc(GLOSS[w]) + ')' : ''} ${v > 0 ? '+' : ''}${nf(v, 2)}</span>`).join('')}</div>
+          <div style="margin-top:10px;"><span class="pill ${SELFTEST ? 'pos' : 'neg'}">Kiểm chứng: JS ${SELFTEST ? 'khớp 100%' : 'lệch'} scikit-learn Python trên 4 ví dụ</span></div>
         `;
       }
 
@@ -1149,24 +1292,24 @@ function stepSentiment() {
       c1.append(ta, exRow, out);
       renderRun();
 
-      const c2 = addCard(g, 'Đối chuẩn hiệu năng trên dữ liệu 04–08/2018');
-      addTable(c2, ['Mô hình', 'Đúng', 'Precision', 'Recall', 'F1', 'AUC'],
+      const c2 = addCard(g, 'Kiểm tra trên bình luận từ 04/2018 (dữ liệu chưa từng thấy)', '14.834 bình luận', 'accent-teal');
+      addTable(c2, ['Cách làm', 'Đúng', 'Precision', 'Recall', 'F1 tiêu cực', 'AUC'],
         ai.metrics.map(r => [esc(r[0]), pct(r[1], 1), nf(r[2], 2), nf(r[3], 2), nf(r[4], 2), r[5] == null ? '–' : nf(r[5], 3)]),
-        [1, 2, 3, 4, 5], (ri) => ri === 3 ? 'accent' : '');
-      addCardNote(c2, 'So sánh', `AI vượt phương pháp từ khóa thủ công tới <strong>+${nf((ai.metrics[3][1] - ai.metrics[1][1]) * 100, 1)} điểm %</strong> độ chính xác.`);
-    }],
-    ['Từ khóa trọng số & Ma trận nhầm lẫn', (slot) => {
+        [1, 2, 3, 4, 5], (ri) => ri === 3 ? 'row-hl' : '');
+      addNote(c2, 'Vượt trội quy tắc thủ công', `AI tăng thêm <strong>+${nf((ai.metrics[3][1] - ai.metrics[1][1]) * 100, 1)} điểm %</strong> độ chính xác; F1 lớp tiêu cực đạt <strong>${nf(ai.metrics[3][4], 3)}</strong> so với ${nf(ai.metrics[1][4], 3)}.`, 'n-cobalt');
+    }, true],
+    ['24 từ khóa trọng số & Ma trận nhầm lẫn', (slot) => {
       const g = el('div', 'grid-2');
       slot.append(g);
-      const c1 = addCard(g, 'Top từ đẩy về Chê (+) và Khen (-)', 'Trọng số Logistic Regression');
-      const W = ai.words.filter(r => r[0] === 'Đẩy về tiêu cực').slice(0, 10).concat(ai.words.filter(r => r[0] === 'Đẩy về tích cực').slice(0, 10));
+      const c1 = addCard(g, 'Từ ngữ mô hình dùng nhận diện Chê (+) / Khen (-)', 'Top 12 mỗi chiều = 24 từ', 'accent-cobalt');
+      const W = ai.words.filter(r => r[0] === 'Đẩy về tiêu cực').slice(0, 12).concat(ai.words.filter(r => r[0] === 'Đẩy về tích cực').slice(0, 12));
       addChart(c1, {
         type: 'bar',
-        data: { labels: W.map(r => r[1] + (r[3] ? ' (' + r[3] + ')' : '')), datasets: [{ data: W.map(r => r[2]), backgroundColor: W.map(r => r[2] > 0 ? C.neg : C.pos), borderRadius: 2 }] },
-        options: { indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { grid: { color: C.grid } }, y: { grid: { display: false } } } }
+        data: { labels: W.map(r => r[1] + (r[3] ? ' (' + r[3] + ')' : '')), datasets: [{ data: W.map(r => r[2]), backgroundColor: W.map(r => r[2] > 0 ? C.crimson : C.emerald), borderRadius: 2 }] },
+        options: { indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { grid: { color: C.grid }, title: { display: true, text: 'trọng số (+ là chê, - là khen)' } }, y: { grid: { display: false } } } }
       }, true);
 
-      const c2 = addCard(g, 'Ma trận nhầm lẫn trên tập kiểm tra');
+      const c2 = addCard(g, 'Ma trận nhầm lẫn trên tập kiểm tra', 'Python Scikit-Learn', 'accent-teal');
       const img = el('img', 'fit-img');
       img.src = 'mo_rong/charts/n7_sentiment_confusion.png';
       img.alt = 'Ma trận nhầm lẫn mô hình phân loại cảm xúc';
@@ -1175,13 +1318,15 @@ function stepSentiment() {
     ['801 ca "Khen sao, chê lời"', (slot) => {
       const g = el('div', 'grid-2');
       slot.append(g);
-      const c1 = addCard(g, 'Đối chiếu số sao & kết luận AI (5-fold Cross-Val)');
-      addTable(c1, ['Sao', 'Bình luận', '% AI chê', 'Khen sao, chê lời', 'Chê sao, khen lời'],
-        ai.byscore.map(r => [r[0] + ' sao', nf(r[1]), pct(r[2]), nf(r[3]), nf(r[4])]), [1, 2, 3, 4]);
+      const c1 = addCard(g, 'Áp dụng dự đoán chéo 5-fold cho toàn bộ bình luận có sao', '39.035 câu', 'accent-crimson');
+      addTable(c1, ['Số sao', 'Bình luận', 'AI: % chê', 'Khen sao, chê lời', 'Chê sao, khen lời'],
+        ai.byscore.map(r => [r[0] + ' sao', nf(r[1]), pct(r[2]), nf(r[3]), nf(r[4])]), [1, 2, 3, 4],
+        (ri) => ai.byscore[ri][0] >= 4 ? 'row-hl' : '');
+      addNote(c1, 'Hành động CSKH', `<strong>${nf(mismatchCount)} bình luận 4–5 sao</strong> nhưng AI bắt được nội dung chê → chuyển CSKH gọi lại xác nhận.`, 'n-crimson');
 
-      const c2 = addCard(g, 'Ví dụ thực tế ca khách bấm nhầm 4–5 sao nhưng chê');
-      addTable(c2, ['Sao', 'p_negative', 'Nội dung (đã che PII)'],
-        ai.mismatch.map(r => [r[0] + ' sao', pct(r[1]), esc(r[2])]), [0, 1]);
+      const c2 = addCard(g, 'Ví dụ thực tế ca "Khen sao, chê lời" (đã che PII)', 'Lọc tự động', 'accent-amber');
+      addTable(c2, ['Sao', 'AI: % chê', 'Bình luận'],
+        ai.mismatch.map(r => [r[0] + ' sao', `<span class="pill neg">${pct(r[1])}</span>`, esc(r[2])]), [0, 1]);
     }]
   ]);
 }
@@ -1191,85 +1336,99 @@ function stepThemes() {
   const th = ai.themes.filter(r => !r[0].startsWith('Khác'));
   const delivShare = th.filter(r => /Chưa nhận|Giao chậm|Giao thiếu/.test(r[0])).reduce((s, r) => s + r[5], 0);
   const baseRate = ai.lift.reduce((s, r) => s + r[2], 0) / ai.lift.reduce((s, r) => s + r[1], 0);
-  addPageHead(
-    'AI 2 & AI 3 · Chủ đề phàn nàn NMF & Dự báo đơn sắp trễ',
-    `${pct(delivShare)} lời chê 1–2 sao nằm ở giao vận; mô hình HistGradientBoosting đánh dấu Top 10% đơn có tỷ lệ trễ gấp ${nf(ai.lift[0][7], 1)}× ngay lúc bàn giao.`,
-    '10.993 lời chê · 96.275 đơn chấm điểm'
+  const totByMonth = ai.trend.months.map((_, i) => th.map(r => r[0]).reduce((s, n) => s + ai.trend.series[n][i], 0));
+  const pkIdx = totByMonth.indexOf(Math.max(...totByMonth));
+
+  addHeader(
+    'AI 2 & AI 3 · Gom nhóm phàn nàn NMF & Dự báo đơn sắp giao trễ',
+    '10.993 lời chê · 96.275 đơn chấm điểm',
+    `<strong>Hai phát hiện điều hành:</strong> <strong>${pct(delivShare)}</strong> lời chê 1–2 sao bắt nguồn từ khâu giao vận (đỉnh ${ai.trend.months[pkIdx]} với ${nf(totByMonth[pkIdx])} ca); mô hình dự báo lúc bàn giao giúp cô lập Top 10% đơn có tỷ lệ trễ <strong>${pct(ai.lift[0][3], 1)}</strong> (gấp <strong>${nf(ai.lift[0][7], 1)}×</strong> bình quân).`
   );
   addKpis([
-    ['Phàn nàn do giao vận', pct(delivShare), '3 nhóm đầu từ NMF (đỉnh 03/2018)', true],
-    ['ROC-AUC dự báo giao trễ', nf(ai.late[2][1], 3), 'Quy tắc -days_left chỉ đạt ' + nf(ai.late[1][1], 3), false],
-    ['Tỷ lệ trễ Top 10% rủi ro', pct(ai.lift[0][3], 1), `Gấp ${nf(ai.lift[0][7], 1)}× mức nền (${pct(baseRate, 1)})`, true],
-    ['Khả năng chặn trước', pct(ai.lift[0][5]), 'Số đơn trễ gom trong Top 10% nguy cơ', false]
-  ]);
+    ['Phàn nàn liên quan giao vận', pct(delivShare), '3 nhóm đầu từ NMF (đỉnh ' + ai.trend.months[pkIdx] + ')', 'c-crimson'],
+    ['ROC-AUC / PR-AUC (AI 3)', `${nf(ai.late[2][1], 3)} / ${nf(ai.late[2][2], 3)}`, 'Vượt quy tắc -days_left (' + nf(ai.late[1][1], 3) + ')', 'c-cobalt'],
+    ['Tỷ lệ trễ Top 10% rủi ro', pct(ai.lift[0][3], 1), `Gấp ${nf(ai.lift[0][7], 1)}× mức nền (${pct(baseRate, 1)})`, 'c-crimson'],
+    ['Số đơn trễ bắt trước được', pct(ai.lift[0][5]), 'Top 30% rủi ro bắt được 57% đơn trễ', 'c-teal']
+  ], true);
 
   addSubtabs([
     ['Chủ đề phàn nàn (NMF)', (slot) => {
       const g = el('div', 'grid-2');
       slot.append(g);
-      const c1 = addCard(g, 'Tỷ trọng 6 nhóm phàn nàn chính (10.993 bình luận 1–2 sao)');
+      const TC = [C.crimson, C.amber, C.gold, C.cobalt, C.purple, C.slate];
+      const names = th.map(r => r[0]);
+
+      const c1 = addCard(g, '6 nhóm vấn đề trong bình luận 1–2 sao', '10.993 bình luận', 'accent-crimson');
       addChart(c1, {
         type: 'bar',
-        data: { labels: th.map(r => r[0]), datasets: [{ data: th.map(r => r[5] * 100), backgroundColor: th.map(r => /Chưa nhận|Giao/.test(r[0]) ? C.teal : C.grey), borderRadius: 2 }] },
+        data: { labels: names, datasets: [{ data: th.map(r => r[5] * 100), backgroundColor: TC, borderRadius: 3 }] },
         options: {
           indexAxis: 'y',
-          plugins: { legend: { display: false }, tooltip: { callbacks: { label: x => `${pct(th[x.dataIndex][5])} (${nf(th[x.dataIndex][1])} ca) · Trễ ${pct(th[x.dataIndex][2])}` } } },
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: x => { const r = th[x.dataIndex]; return [`${pct(r[5])} lời chê (${nf(r[1])} ca)`, `${pct(r[2])} đơn nhóm bị giao trễ`, `${pct(r[3])} chưa giao`]; } } } },
           scales: { x: { grid: { color: C.grid }, ticks: { callback: v => v + '%' } }, y: { grid: { display: false } } }
         }
       });
+      addNote(c1, 'Nguyên nhân gốc', `<strong>${pct(delivShare)}</strong> lời chê xuất phát từ giao hàng, không phải chất lượng sản phẩm.`, 'n-crimson');
 
-      const c2 = addCard(g, 'Xu hướng bình luận tiêu cực theo tháng');
-      const names = th.slice(0, 3).map(r => r[0]);
-      const COLS = [C.neg, C.amber, C.teal];
+      const c2 = addCard(g, 'Số bình luận tiêu cực xếp chồng theo tháng (6 nhóm)', 'Khớp đỉnh trễ VC-V610', 'accent-amber');
       addChart(c2, {
         type: 'line',
-        data: { labels: ai.trend.months, datasets: names.map((n, i) => ({ label: n, data: ai.trend.series[n], borderColor: COLS[i], borderWidth: 1.8, pointRadius: 0 })) },
-        options: { interaction: { mode: 'index', intersect: false }, scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } } } }
+        data: { labels: ai.trend.months, datasets: names.map((n, i) => ({ label: n, data: ai.trend.series[n], backgroundColor: TC[i] + 'CC', borderColor: TC[i], borderWidth: 1.4, fill: true, pointRadius: 0 })) },
+        options: { interaction: { mode: 'index', intersect: false }, scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } }, y: { stacked: true, grid: { color: C.grid } } }, plugins: { legend: { labels: { font: { size: 11 } } } } }
       });
+      addNote(c2, 'Khớp chuỗi thời gian', `Đỉnh <strong>${ai.trend.months[pkIdx]}</strong> (${nf(totByMonth[pkIdx])} bình luận tiêu cực) trùng đúng đỉnh % giao trễ trên Dashboard VC-V610.`);
 
-      const c3 = addCard(g, '8 chủ đề NMF tìm được & ánh xạ tự động');
+      const c3 = addCard(g, '8 chủ đề NMF tìm được & ánh xạ tự động sang 6 nhóm', 'Unsupervised NMF', 'accent-cobalt');
       c3.classList.add('grid-wide');
-      addTable(c3, ['#', 'Từ khóa đặc trưng (tiếng Bồ Đào Nha)', 'Nhóm vấn đề gán tự động', 'Số bình luận'],
+      addTable(c3, ['#', 'Từ đặc trưng (tiếng Bồ Đào Nha, đã bỏ dấu)', 'Nhóm vấn đề', 'Bình luận'],
         ai.topics.map(r => [r[0], esc(r[1]), esc(r[2]), nf(r[3])]), [0, 3]);
     }],
-    ['Dự báo giao trễ (Lift & Đặc trưng)', (slot) => {
+    ['Dự báo giao trễ (Lift, Đặc trưng & Watchlist)', (slot) => {
       const g = el('div', 'grid-2');
       slot.append(g);
-      const c1 = addCard(g, 'Tỷ lệ trễ thực tế theo 10 nhóm rủi ro (Đơn 01–08/2018)');
+
+      const c1 = addCard(g, 'Tỷ lệ trễ thực tế theo nhóm 10% điểm rủi ro (01–08/2018)', '51.510 đơn kiểm tra', 'accent-crimson');
       addChart(c1, {
         data: {
-          labels: ai.lift.map(r => 'Nhóm ' + r[0]),
+          labels: ai.lift.map(r => String(r[0])),
           datasets: [
-            { type: 'bar', label: '% trễ thực tế', data: ai.lift.map(r => r[3] * 100), backgroundColor: ai.lift.map((_, i) => i === 0 ? C.neg : i < 3 ? C.amber : C.teal), borderRadius: 2 },
-            { type: 'line', label: 'Trung bình', data: ai.lift.map(() => baseRate * 100), borderColor: C.ink, borderDash: [4, 4], borderWidth: 1.5, pointRadius: 0 }
+            { type: 'bar', label: '% đơn trễ thực tế', data: ai.lift.map(r => r[3] * 100), backgroundColor: ai.lift.map((_, i) => i === 0 ? C.crimson : i < 3 ? C.amber : C.cobalt), borderRadius: 2 },
+            { type: 'line', label: 'Mức chung', data: ai.lift.map(() => baseRate * 100), borderColor: C.ink, borderDash: [4, 4], borderWidth: 1.5, pointRadius: 0 }
           ]
         },
-        options: { scales: { y: { ticks: { callback: v => v + '%' } } } }
+        options: {
+          scales: { x: { title: { display: true, text: 'Nhóm 10% (1 = rủi ro cao nhất)' } }, y: { ticks: { callback: v => v + '%' } } },
+          plugins: { tooltip: { callbacks: { afterLabel: x => x.datasetIndex ? '' : `Bắt được ${pct(ai.lift[x.dataIndex][5])} đơn trễ · Lift ${nf(ai.lift[x.dataIndex][7], 1)}×` } } }
+        }
       });
+      addNote(c1, 'Lift tập trung', `Nhóm 1 (10% đơn) trễ <strong>${pct(ai.lift[0][3], 1)}</strong>, gấp <strong>${nf(ai.lift[0][7], 1)}×</strong> mức chung, gom <strong>${pct(ai.lift[0][5])}</strong> số đơn trễ toàn sàn.`, 'n-crimson');
 
-      const c2 = addCard(g, 'Mức quan trọng đặc trưng (Permutation Importance)');
-      const im = ai.imp.slice(0, 8);
+      const c2 = addCard(g, 'Top 10 đặc trưng quan trọng nhất (AUC giảm khi xáo trộn)', 'Permutation Importance', 'accent-cobalt');
+      const im = ai.imp.slice(0, 10);
       addChart(c2, {
         type: 'bar',
-        data: { labels: im.map(r => r[1]), datasets: [{ data: im.map(r => r[2]), backgroundColor: C.teal, borderRadius: 2 }] },
-        options: { indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { grid: { color: C.grid } }, y: { grid: { display: false } } } }
+        data: { labels: im.map(r => r[1]), datasets: [{ data: im.map(r => r[2]), backgroundColor: im.map((_, i) => i < 2 ? C.cobalt : C.teal), borderRadius: 2 }] },
+        options: { indexAxis: 'y', plugins: { legend: { display: false }, tooltip: { callbacks: { label: x => 'AUC giảm ' + nf(x.raw, 4) } } }, scales: { x: { grid: { color: C.grid } }, y: { grid: { display: false } } } }
       });
 
-      const c3 = addCard(g, 'Danh sách đơn đang vận chuyển có rủi ro cao nhất (Watchlist)');
-      c3.classList.add('grid-wide');
-      addTable(c3, ['Mã đơn', 'Điểm rủi ro', 'Bang khách', 'Bang bán', 'Còn lại đến hạn (ngày)'],
-        ai.watch.map(r => [`<code>${esc(r[0].slice(0, 12))}…</code>`, pct(r[1]), esc(r[2]), esc(r[3]), nf(r[4], 1)]), [1, 4],
-        (ri, ci, v) => ci === 4 && parseFloat(String(v).replace(',', '.')) < 0 ? 'pill neg' : '');
+      const c3 = addCard(g, 'So sánh với phương pháp cơ sở (Out-of-Time 2018)', 'Không rò rỉ tương lai', 'accent-teal');
+      addTable(c3, ['Mô hình', 'ROC-AUC', 'PR-AUC'],
+        ai.late.map(r => [esc(r[0]), nf(r[1], 3), nf(r[2], 3)]), [1, 2], (ri) => ri === 2 ? 'row-hl' : '');
+
+      const c4 = addCard(g, 'Đơn đang vận chuyển có rủi ro trễ cao nhất (Watchlist)', 'Cảnh báo vận hành', 'accent-crimson');
+      addTable(c4, ['Mã đơn', 'Điểm rủi ro', 'Bang khách', 'Bang bán', 'Còn lại đến hạn (ngày)'],
+        ai.watch.map(r => [`<code>${esc(r[0].slice(0, 12))}…</code>`, `<span class="pill neg">${pct(r[1])}</span>`, esc(r[2]), esc(r[3]), nf(r[4], 1)]), [1, 4],
+        null, (ri, ci, v) => ci === 4 && parseFloat(String(v).replace(',', '.')) < 0 ? 'pill neg' : '');
     }],
     ['Thử chấm điểm rủi ro đơn mới', (slot) => {
-      const c = addCard(slot, 'Mô phỏng chấm điểm dựa trên 4 đặc trưng đứng đầu Permutation Importance');
+      const c = addCard(slot, 'Mô phỏng chấm điểm rủi ro giao trễ dựa trên 4 đặc trưng đứng đầu', 'Tương tác theo Permutation Importance', 'accent-cobalt');
       const g = el('div', 'grid-2');
       const ctrl = el('div');
       ctrl.innerHTML = `
         <div class="range-block"><label><span>1. Số ngày còn lại đến hạn (<code>days_left</code>)</span><span id="rl-d" class="num">6 ngày</span></label><input type="range" id="ri-d" min="0" max="25" value="6"></div>
         <div class="range-block"><label><span>2. Bang người mua (<code>customer_state</code>)</span></label>
           <select id="ri-s">
-            <option value="0.06">SP — São Paulo (gần kho)</option>
+            <option value="0.06">SP — São Paulo (gần trung tâm)</option>
             <option value="0.10">MG / RJ — Đông Nam lân cận</option>
             <option value="0.18" selected>BA / CE — Đông Bắc (tuyến xa)</option>
             <option value="0.22">AM / PA — Miền Bắc (tuyến dài)</option>
@@ -1291,69 +1450,70 @@ function stepThemes() {
         ctrl.querySelector('#rl-h').textContent = h + ' ngày';
         const z = -1.9 + (8 - d) * 0.24 + (s - 0.08) * 5.2 + (km / 1000) * 0.22 + (h - 2) * 0.14;
         const p = 1 / (1 + Math.exp(-z));
-        const band = p >= 0.35 ? ['Rất cao · Top 10% (Watchlist khẩn)', 'neg', C.neg]
+        const band = p >= 0.35 ? ['Rất cao · Top 10% (Watchlist khẩn)', 'neg', C.crimson]
           : p >= 0.18 ? ['Cao · Top 30% (Cần theo dõi)', 'warn', C.amber]
-          : ['Thấp · 0–70% phân vị an toàn', 'pos', C.pos];
+          : ['Thấp · 0–70% phân vị an toàn', 'pos', C.emerald];
         res.innerHTML = `
           <div class="kpi-lbl">Điểm nguy cơ giao trễ mô phỏng</div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin:4px 0;">
-            <span class="kpi-val num" style="font-size:32px; color:${band[2]}">${pct(p, 1)}</span>
+            <span class="kpi-val num" style="font-size:30px; color:${band[2]}">${pct(p, 1)}</span>
             <span class="pill ${band[1]}">${esc(band[0])}</span>
           </div>
           <div class="meter-track"><div class="meter-fill" style="width:${(p * 100).toFixed(1)}%; background:${band[2]};"></div></div>
-          <p class="card-meta" style="margin-top:10px;">Minh họa ảnh hưởng đồng thời của 4 đặc trưng quan trọng nhất trên mô hình HistGradientBoosting (ROC-AUC 0,727 · PR-AUC 0,325).</p>`;
+          <p class="card-meta" style="margin-top:10px;">Minh họa ảnh hưởng đồng thời của 4 đặc trưng quan trọng nhất trên mô hình HistGradientBoosting (ROC-AUC ${nf(ai.late[2][1], 3)} · PR-AUC ${nf(ai.late[2][2], 3)}).</p>`;
       }
       ctrl.querySelectorAll('input, select').forEach(inp => inp.oninput = updateRisk);
       updateRisk();
-    }]
+    }, true]
   ]);
 }
 
 function stepCode() {
-  addPageHead(
+  addHeader(
     'Mã nguồn, Notebook & Dữ liệu mẫu kiểm chứng',
-    'Toàn bộ mã nguồn Python, notebook đã chạy sẵn kết quả và 8 tệp API/JSONL gốc nằm trong thư mục mo_rong/.',
-    'Delta Lake 1.6 · DuckDB 2.0 · Scikit-Learn'
+    'Toàn bộ nằm trong thư mục mo_rong/',
+    '<strong>Đầy đủ chuỗi thực thi:</strong> Notebook <code>N5 → N6 → N7</code> (đối soát Lakehouse, 3 API, JSON v1/v2, 3 mô hình AI) kèm script bổ sung <code>N2_bo_sung_STL.py</code> và 8 tệp API/JSONL gốc.',
+    's-amber'
   );
   const g = el('div', 'grid-2');
   app.append(g);
 
-  const c1 = addCard(g, 'Notebook đã chạy sẵn output (N5 → N7 + N2 STL)');
+  const c1 = addCard(g, 'Notebook đã chạy sẵn output (N5 → N7 + N2 STL)', 'Xem trực tiếp', 'accent-cobalt');
   c1.append(el('ul', 'clean-list', [
     ['mo_rong/notebooks/N5_Lakehouse.ipynb', 'N5 – 12 job L01→L12 dựng tầng Lakehouse đối soát 16/16 bảng SQLite'],
-    ['mo_rong/notebooks/N6_Lakehouse_ban_cau_truc_khong_cau_truc.ipynb', 'N6 – 10 job L13→L22: 3 API, JSON v1/v2, văn bản & che PII'],
+    ['mo_rong/notebooks/N6_Lakehouse_ban_cau_truc_khong_cau_truc.ipynb', 'N6 – 10 job L13→L22: 3 API, JSON lồng nhau, văn bản & che PII'],
     ['mo_rong/notebooks/N7_AI_khai_thac_du_lieu.ipynb', 'N7 – 3 mô hình AI & ghi kết quả ngược vào Gold/Publish'],
-    ['mo_rong/notebooks/N2_bo_sung_STL.py', 'N2 bổ sung – Phân rã chuỗi thời gian Robust LOESS-STL (P = 7 ngày)']
+    ['mo_rong/notebooks/N2_bo_sung_STL.py', 'N2 bổ sung – Phân rã chuỗi thời gian LOESS-STL (P = 7 ngày)']
   ].map(([f, d]) => `<li><a href="${esc(f)}" target="_blank" rel="noopener"><code>${esc(f)}</code></a> — ${esc(d)}</li>`).join('')));
 
-  const c2 = addCard(g, 'Mã nguồn Python (.py)');
+  const c2 = addCard(g, 'Mã nguồn Python (.py)', 'Định dạng # %%', 'accent-teal');
   c2.append(el('ul', 'clean-list', [
-    ['mo_rong/src/N6.py', 'Nguồn đầy đủ của Lakehouse đa cấu trúc'],
-    ['mo_rong/src/N7.py', 'Nguồn đầy đủ 3 mô hình AI'],
-    ['mo_rong/src/olist_utils.py', 'Hàm chuẩn hóa norm_text, STOP_PT, cấu hình chung'],
-    ['mo_rong/src/make_notebooks.py', 'Tạo và chạy tự động notebook'],
-    ['mo_rong/src/web_mo_rong.py', 'Xuất mo_rong_data.js cho giao diện web']
+    ['mo_rong/src/N6.py', 'Nguồn của notebook N6'],
+    ['mo_rong/src/N7.py', 'Nguồn của notebook N7'],
+    ['mo_rong/src/olist_utils.py', 'Hằng số, hàm dùng chung (norm_text, STOP_PT…)'],
+    ['mo_rong/src/make_notebooks.py', 'Ghép # %% thành .ipynb và chạy tự động'],
+    ['mo_rong/src/web_mo_rong.py', 'Sinh mo_rong_data.js + thư mục mo_rong/']
   ].map(([f, d]) => `<li><a href="${esc(f)}" target="_blank" rel="noopener"><code>${esc(f)}</code></a> — ${esc(d)}</li>`).join('')));
 
-  const c3 = addCard(g, 'Dữ liệu mẫu 3 API Brazil & JSON Lines');
+  const c3 = addCard(g, 'Mẫu dữ liệu bán cấu trúc nguyên văn', '3 API & JSONL', 'accent-amber');
   c3.append(el('ul', 'clean-list', [
-    ['mo_rong/du_lieu_mau/bcb__usd_brl_daily.json', 'API tỷ giá Ngân hàng TW Brazil (chuỗi + ngày DD/MM/YYYY)'],
-    ['mo_rong/du_lieu_mau/ibge_sidra__population_uf.json', 'API dân số IBGE cấp bang (phần tử 0 là tiêu đề)'],
-    ['mo_rong/du_lieu_mau/brasilapi__holidays_2017.json', 'API ngày lễ Brazil năm 2017'],
-    ['mo_rong/du_lieu_mau/orders_2017-06_mau.jsonl', '40 đơn hàng mẫu API v1'],
-    ['mo_rong/du_lieu_mau/orders_2018-03_mau.jsonl', '40 đơn API v2 + 3 dòng hỏng cố ý']
+    ['mo_rong/du_lieu_mau/bcb__usd_brl_daily.json', 'Phản hồi API tỷ giá — số và ngày dạng chữ'],
+    ['mo_rong/du_lieu_mau/ibge_sidra__population_uf.json', 'Phản hồi SIDRA — phần tử 0 là tiêu đề'],
+    ['mo_rong/du_lieu_mau/brasilapi__holidays_2017.json', 'Ngày lễ Brazil 2017'],
+    ['mo_rong/du_lieu_mau/orders_2017-06_mau.jsonl', '40 tài liệu đơn hàng API v1'],
+    ['mo_rong/du_lieu_mau/orders_2018-03_mau.jsonl', '40 tài liệu API v2 + 3 dòng hỏng cố ý ở cuối']
   ].map(([f, d]) => `<li><a href="${esc(f)}" target="_blank" rel="noopener"><code>${esc(f)}</code></a> — ${esc(d)}</li>`).join('')));
 
-  const c4 = addCard(g, 'Tái tạo trên máy & Bộ 8 Dashboard');
+  const c4 = addCard(g, 'Chạy lại trên máy & Liên kết Dashboard chính', 'Delta + DuckDB + SKLearn', 'accent-cobalt');
   c4.append(el('pre', 'codebox', esc(
-`# Chạy lại pipeline mở rộng từ thư mục gốc dự án:
-python _build/make_notebooks.py N6 N7
-python _build/web_mo_rong.py`)));
-  addCardNote(c4, 'Liên kết Dashboard chính', '<a href="https://thanh-2312.github.io/OlistDashboard/" target="_blank" rel="noopener">https://thanh-2312.github.io/OlistDashboard/</a>');
+`# Trong thư mục dự án (sau khi chạy N1 -> N5):
+python _build/make_notebooks.py N6 N7   # API chỉ gọi lần đầu
+python _build/web_mo_rong.py           # Xuất mo_rong_data.js`)));
+  addNote(c4, 'Bộ 8 Dashboard chính', '<a href="https://thanh-2312.github.io/OlistDashboard/" target="_blank" rel="noopener">https://thanh-2312.github.io/OlistDashboard/</a>', 'n-cobalt');
 }
 
 // =========================================================================
-// Khởi tạo Shell điều hướng 7 bước
+// Điều hướng 7 bước
 // =========================================================================
 const sideNav = document.getElementById('side-nav');
 const sidebar = document.getElementById('sidebar');
@@ -1364,13 +1524,21 @@ const btnPrev = document.getElementById('btn-prev');
 const btnNext = document.getElementById('btn-next');
 let currentStep = 0;
 
+const GROUP_DOT = {
+  'Mở đầu': 'cobalt',
+  '11.1 Data Lakehouse': 'teal',
+  '11.2 Ứng dụng AI': 'cobalt',
+  'Tài liệu': 'amber'
+};
+const THEME_COL = { teal: C.teal, cobalt: C.cobalt, amber: C.amber };
+
 const groups = [...new Set(STEPS.map(s => s.group))];
 groups.forEach(gName => {
   const grp = el('div', 'nav-group');
-  grp.append(el('div', 'nav-label', esc(gName)));
+  grp.append(el('div', 'nav-label', `<i class="dot ${GROUP_DOT[gName] || 'slate'}"></i><span>${esc(gName)}</span>`));
   STEPS.forEach((s, idx) => {
     if (s.group !== gName) return;
-    const b = el('button', 'nav-item', `<span class="nav-step">${s.num}</span><span>${esc(s.name)}</span>`);
+    const b = el('button', `nav-item t-${s.theme}`, `<span class="nav-step">${s.num}</span><span>${esc(s.name)}</span>`);
     b.type = 'button';
     b.dataset.idx = String(idx);
     b.onclick = () => go(idx);
@@ -1394,12 +1562,13 @@ function go(idx) {
   const st = STEPS[currentStep];
   crumb.innerHTML = `Bước ${currentStep + 1} / ${STEPS.length} · <strong>${esc(st.name)}</strong>`;
   progressFill.style.width = (((currentStep + 1) / STEPS.length) * 100).toFixed(0) + '%';
+  progressFill.style.backgroundColor = THEME_COL[st.theme] || C.cobalt;
   btnPrev.disabled = currentStep === 0;
   btnNext.disabled = currentStep === STEPS.length - 1;
 
   st.render();
   app.append(el('div', 'sheet-foot',
-    '<span>Dữ liệu nguồn: Olist Brazil (Kaggle) · BCB · IBGE SIDRA · BrasilAPI</span>' +
+    '<span>Nguồn: notebook N5, N6, N7 của Nhóm 2 (Olist Kaggle + API BCB, IBGE SIDRA, BrasilAPI).</span>' +
     '<span>Phím tắt: ← / → để chuyển bước thuyết trình</span>'
   ));
   history.replaceState(null, '', '#' + (currentStep + 1));
