@@ -1,6 +1,8 @@
 # Olist Brazil · Phần Mở rộng: Data Lakehouse & Ứng dụng AI (Nhóm 2)
 
-Kho lưu trữ độc lập dành cho **Mục 11 – Hướng mở rộng** (tập trung 2 hướng trọng tâm theo góp ý giảng viên), liên kết hai chiều với bộ 8 Dashboard chính của nhóm tại:
+Kho lưu trữ độc lập dành cho **Mục 11 – Hướng mở rộng** (tập trung 2 hướng trọng tâm theo góp ý giảng viên), liên kết hai chiều với bộ 8 Dashboard chính của nhóm:
+- **Web Sản phẩm Mở rộng (Minh):** https://dnminh2k5.github.io/Olist-Lakehouse-AI-/
+- **Mã nguồn & Notebook (Minh):** https://github.com/DnMinh2k5/Olist-Lakehouse-AI-
 - **Dashboard chính (Thành):** https://thanh-2312.github.io/OlistDashboard/
 
 ## Hai hướng mở rộng triển khai
