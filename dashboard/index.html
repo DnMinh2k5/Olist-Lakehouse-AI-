@@ -490,6 +490,20 @@
   .dr-btn:hover { background: var(--theme-soft); border-color: var(--theme-main); }
   .dr-btn.on { background: var(--theme-main); border-color: var(--theme-main); color: #FFFFFF; }
   .dr-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+  .drill-hint {
+    flex: none;
+    margin-bottom: 4px;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--theme-main);
+    background: var(--theme-soft);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .pv-sel {
     height: 20px;
     font-size: 10.5px;
@@ -2588,22 +2602,69 @@ function refresh() {
       );
     }
 
-    // Hierarchy Drill buttons
+    // Hierarchy Drill buttons (3 chuẩn Power BI: ↑ Lên cấp, ↓↓ Xuống cấp ngay, ↓ Chọn mục khoan sâu)
     let activeField = vis.key, ds = null;
     if (vis.hierarchy) {
       ds = drillStates[vis.id] || (drillStates[vis.id] = { level: vis.defaultLevel || 0, filters: [], mode: 'cross' });
       activeField = vis.hierarchy[ds.level].field;
-      const up = el('button', 'dr-btn', '↑'); up.title = 'Roll-up lên cấp cha'; up.disabled = ds.level === 0;
-      up.onclick = () => { if (ds.level > 0) { ds.level--; ds.filters.pop(); refresh(); } };
-      const dn = el('button', 'dr-btn' + (ds.mode === 'drill' ? ' on' : ''), `↓ ${vis.hierarchy[ds.level].label}`);
-      dn.title = 'Bật chế độ bấm cột để khoan sâu (Drill-down)';
-      dn.disabled = ds.level >= vis.hierarchy.length - 1;
-      dn.onclick = () => { ds.mode = ds.mode === 'drill' ? 'cross' : 'drill'; refresh(); };
-      ctrls.append(up, dn);
+      const lvlInfo = vis.hierarchy[ds.level];
+      const nextInfo = vis.hierarchy[ds.level + 1];
+      const prevInfo = vis.hierarchy[ds.level - 1];
+      const crumbParts = [];
+      if (ds.filters.length) crumbParts.push(`${ds.filters.map(f => f.label).join(' › ')} › ${lvlInfo.label}`);
+      else crumbParts.push(`Cấp: ${lvlInfo.label}`);
+      if (prevInfo && nextInfo) crumbParts.push(`↑ ${prevInfo.label} · ↓↓ ${nextInfo.label}`);
+      else if (nextInfo) crumbParts.push(`Bấm ↓↓ để xem theo ${nextInfo.label}`);
+      else if (prevInfo) crumbParts.push(`Bấm ↑ để về ${prevInfo.label}`);
+      const subEl = tw.querySelector('.vc-sub');
+      if (subEl) subEl.textContent = crumbParts.join(' · ');
+
+      const up = el('button', 'dr-btn', '↑');
+      up.title = prevInfo ? `Lên cấp: ${prevInfo.label}` : 'Đang ở cấp cao nhất';
+      up.setAttribute('aria-label', prevInfo ? `Lên cấp ${prevInfo.label}` : 'Đang ở cấp cao nhất');
+      up.disabled = ds.level === 0;
+      up.onclick = () => {
+        if (ds.level > 0) {
+          ds.level--;
+          ds.filters.pop();
+          ds.mode = 'cross';
+          refresh();
+        }
+      };
+
+      const dnAll = el('button', 'dr-btn', nextInfo ? `↓↓ ${nextInfo.label}` : '↓↓');
+      dnAll.title = nextInfo ? `Xuống cấp ngay: ${nextInfo.label}` : 'Đang ở cấp sâu nhất';
+      dnAll.setAttribute('aria-label', nextInfo ? `Xuống cấp ${nextInfo.label}` : 'Đang ở cấp sâu nhất');
+      dnAll.disabled = ds.level >= vis.hierarchy.length - 1;
+      dnAll.onclick = () => {
+        if (ds.level < vis.hierarchy.length - 1) {
+          ds.level++;
+          ds.mode = 'cross';
+          refresh();
+        }
+      };
+
+      const dnPick = el('button', 'dr-btn' + (ds.mode === 'drill' ? ' on' : ''), '↓ Chọn');
+      dnPick.title = 'Bật/tắt chế độ bấm 1 cột/lát để khoan sâu riêng mục đó';
+      dnPick.setAttribute('aria-pressed', String(ds.mode === 'drill'));
+      dnPick.disabled = ds.level >= vis.hierarchy.length - 1;
+      dnPick.onclick = () => {
+        if (ds.level < vis.hierarchy.length - 1) {
+          ds.mode = ds.mode === 'drill' ? 'cross' : 'drill';
+          refresh();
+        }
+      };
+
+      ctrls.append(up, dnAll, dnPick);
     }
 
     hd.append(tw, ctrls);
     card.append(hd);
+
+    if (ds && ds.mode === 'drill' && ds.level < vis.hierarchy.length - 1) {
+      const nextLbl = vis.hierarchy[ds.level + 1].label;
+      card.append(el('div', 'drill-hint', `Đang bật khoan sâu: bấm 1 cột/lát trên biểu đồ để xem ${nextLbl} bên trong mục đó`));
+    }
 
     const body = el('div', 'vc-body');
     if (vis.id === 'ce_rev_combo' && activeForecastMode === 'forecast') {
@@ -2687,6 +2748,7 @@ function buildForecastChart(fc) {
 
 function clickOn(j, vis, key, disp, activeField, ds) {
   if (key === undefined) { if (st.click && st.click.src === j) { st.click = null; setTimeout(refresh); } return; }
+  if (key === 'Khác') return;
   if (ds && ds.mode === 'drill' && ds.level < vis.hierarchy.length - 1) {
     ds.filters.push({ field: activeField, value: key, label: disp || key });
     ds.level++;
