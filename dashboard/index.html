@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -10,42 +10,50 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ground: #F4F6F9;
+    --ground: #EDF2F7;
     --surface: #FFFFFF;
-    --raised: #F8FAFC;
-    --active: #EBF2FA;
-    --border: #E2E8F0;
-    --rule: #EEF2F6;
-    --control: #CBD5E1;
+    --raised: #F7FAFC;
+    --active: #EBF3FC;
+    --border: #D8E1EC;
+    --rule: #E8EEF5;
+    --control: #C5D1DF;
     --text: #0F172A;
     --muted: #475569;
     --faint: #526074;
-    --navy: #0F2A4A;
+    --navy: #163A70;
     --accent: #1D5FA8;
-    --accent-soft: #E8F1FA;
+    --accent-soft: #EBF3FC;
     --accent-mid: #3B82C4;
-    --amber: #A86F0C;
-    --amber-soft: #FEF3C7;
-    --amber-ink: #78350F;
+    --amber: #B45309;
+    --amber-soft: #FFF4EC;
+    --amber-ink: #7C2D12;
     --positive: #15803D;
     --pill-pos-bg: #DCFCE7;
     --pill-pos-ink: #14532D;
     --negative: #C4242A;
-    --pill-neg-bg: #FEE2E2;
+    --pill-neg-bg: #FEF2F2;
     --pill-neg-ink: #7F1D1D;
     --warning: #92400E;
     --pill-warn-bg: #FEF3C7;
     --pill-warn-ink: #78350F;
-    --grid: #E8ECEF;
-    --radius-sheet: 12px;
+    --grid: #E6ECF2;
+    --theme-main: #163A70;
+    --theme-accent: #1D5FA8;
+    --theme-soft: #EBF3FC;
+    --theme-chart: #1D5FA8;
+    --theme-chart2: #D97706;
+    --radius-sheet: 10px;
     --radius-card: 8px;
     --radius-control: 6px;
     --radius-chip: 4px;
-    --gap: 16px;
-    --sidebar-w: 238px;
+    --gap: 14px;
     --font: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
   }
+  body[data-role="ce"] { --theme-main: #163A70; --theme-accent: #1D5FA8; --theme-soft: #EBF3FC; --theme-chart: #1D5FA8; --theme-chart2: #D97706; }
+  body[data-role="bh"] { --theme-main: #B45309; --theme-accent: #C2410C; --theme-soft: #FFF4EC; --theme-chart: #C2410C; --theme-chart2: #1D5FA8; }
+  body[data-role="vc"] { --theme-main: #0F5E5B; --theme-accent: #0F766E; --theme-soft: #E6F6F4; --theme-chart: #0F766E; --theme-chart2: #D97706; }
+  body[data-role="kt"] { --theme-main: #165B43; --theme-accent: #15803D; --theme-soft: #ECFDF5; --theme-chart: #15803D; --theme-chart2: #1D5FA8; }
 
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
@@ -174,19 +182,19 @@
   .topnav button svg { color: var(--faint); flex: none; }
   .topnav button:hover { color: var(--navy); background: var(--raised); }
   .topnav button.on {
-    color: var(--navy);
+    color: var(--theme-main);
     font-weight: 600;
-    border-bottom-color: var(--accent);
-    background: transparent;
+    border-bottom-color: var(--theme-main);
+    background: var(--theme-soft);
   }
-  .topnav button.on svg { color: var(--accent); }
+  .topnav button.on svg { color: var(--theme-main); }
   .nav-code {
     font-family: var(--mono);
     font-size: 11.5px;
     color: var(--faint);
     font-weight: 500;
   }
-  .topnav button.on .nav-code { color: var(--accent); }
+  .topnav button.on .nav-code { color: var(--theme-main); }
 
   /* ===== Main Workspace Layout ===== */
   #loading {
@@ -209,44 +217,47 @@
     background: var(--accent);
   }
   .workspace {
-    display: grid;
-    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
-    gap: 0;
-    min-height: calc(100vh - 98px);
-    padding: 8px 8px 16px 8px;
-    align-items: start;
-  }
-  .workspace.no-side {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .workspace.no-side aside.filters-pane {
-    display: none;
-  }
-
-  /* ===== Left Slicer / Filters Pane (Power BI style, light chrome) ===== */
-  aside.filters-pane {
-    position: sticky;
-    top: 52px;
-    padding: 12px 12px 16px 8px;
     display: flex;
     flex-direction: column;
     gap: 10px;
-    max-height: calc(100vh - 60px);
-    overflow-y: auto;
+    min-height: calc(100vh - 98px);
+    padding: 10px 14px 20px;
+    max-width: 1520px;
+    margin: 0 auto;
+  }
+  .workspace.no-side aside.filters-pane { display: none !important; }
+
+  /* ===== Horizontal Power BI Slicer Bar (Full-Width Canvas) ===== */
+  aside.filters-pane {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--theme-main);
+    border-radius: var(--radius-card);
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    z-index: 20;
   }
   .pane-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 2px 4px;
+    gap: 10px;
   }
   .pane-title {
     font-size: 12px;
     font-weight: 600;
-    color: var(--navy);
+    color: var(--theme-main);
     display: inline-flex;
     align-items: center;
     gap: 6px;
+  }
+  .pane-hint {
+    font-size: 11.5px;
+    color: var(--faint);
+    margin-left: auto;
   }
   .pane-close {
     display: none;
@@ -259,37 +270,46 @@
     font-size: 12px;
     cursor: pointer;
   }
+  .slicers-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+    align-items: stretch;
+  }
   .slicer {
-    background: var(--surface);
+    background: var(--raised);
     border: 1px solid var(--border);
-    border-radius: var(--radius-card);
-    padding: 10px;
+    border-radius: var(--radius-control);
+    padding: 7px 9px 8px;
     position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
   .slicer .h {
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
     color: var(--muted);
-    margin-bottom: 6px;
+    margin-bottom: 4px;
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
   .sl-count {
-    font-size: 11.5px;
-    font-weight: 500;
-    color: var(--accent);
-    background: var(--accent-soft);
-    padding: 1px 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--theme-main);
+    background: var(--theme-soft);
+    padding: 0 6px;
     border-radius: var(--radius-chip);
   }
   .sl-btn {
     width: 100%;
     text-align: left;
     height: 32px;
-    background: var(--raised);
+    background: var(--surface);
     border: 1px solid var(--control);
-    border-radius: var(--radius-control);
+    border-radius: var(--radius-chip);
     padding: 0 26px 0 9px;
     font-size: 12.5px;
     color: var(--text);
@@ -299,7 +319,7 @@
     text-overflow: ellipsis;
     position: relative;
   }
-  .sl-btn:hover { border-color: #94A3B8; background: var(--surface); }
+  .sl-btn:hover { border-color: var(--theme-accent); }
   .sl-btn::after {
     content: "";
     position: absolute;
@@ -312,13 +332,14 @@
   .sl-pop {
     display: none;
     position: absolute;
-    left: 10px;
-    right: 10px;
-    top: calc(100% - 4px);
+    left: 0;
+    right: 0;
+    min-width: 220px;
+    top: calc(100% + 2px);
     background: var(--surface);
     border: 1px solid var(--control);
     border-radius: var(--radius-card);
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
     max-height: 290px;
     overflow: auto;
     z-index: 45;
@@ -350,92 +371,92 @@
     color: var(--text);
     cursor: pointer;
   }
-  .sl-pop label:hover { background: var(--active); }
-  .sl-pop label.all { border-bottom: 1px solid var(--rule); font-weight: 600; color: var(--navy); }
-  .range { display: grid; gap: 6px; }
-  .range-lbl { font-size: 11.5px; color: var(--faint); display: block; margin-bottom: 2px; }
+  .sl-pop label:hover { background: var(--theme-soft); }
+  .sl-pop label.all { border-bottom: 1px solid var(--rule); font-weight: 600; color: var(--theme-main); }
+  .range { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .range-lbl { font-size: 11px; color: var(--faint); display: block; margin-bottom: 2px; }
   .range input {
     width: 100%;
     height: 32px;
-    font-size: 12.5px;
-    padding: 0 8px;
+    font-size: 12px;
+    padding: 0 6px;
     border: 1px solid var(--control);
-    border-radius: var(--radius-control);
-    background: var(--raised);
+    border-radius: var(--radius-chip);
+    background: var(--surface);
     color: var(--text);
   }
   .reset-btn {
-    width: 100%;
-    height: 34px;
+    height: 32px;
+    padding: 0 12px;
     background: var(--surface);
     border: 1px solid var(--control);
-    border-radius: var(--radius-control);
-    color: var(--navy);
-    font-size: 12.5px;
-    font-weight: 500;
+    border-radius: var(--radius-chip);
+    color: var(--theme-main);
+    font-size: 12px;
+    font-weight: 600;
     cursor: pointer;
+    white-space: nowrap;
   }
-  .reset-btn:hover { background: var(--active); border-color: var(--accent); }
-  .pane-meta {
-    font-size: 11.5px;
-    color: var(--faint);
-    line-height: 1.45;
-    padding: 6px 4px 0;
-    border-top: 1px solid var(--border);
-  }
+  .reset-btn:hover { background: var(--theme-soft); border-color: var(--theme-accent); }
+  .pane-meta { display: none; }
 
   /* ===== White Content Sheet ===== */
   main.sheet {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sheet);
-    padding: 20px 22px 24px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
     min-width: 0;
   }
 
-  /* ===== Page Title Row ===== */
+  /* ===== Power BI Role-Colored Banner Header ===== */
   .page-head {
+    background: var(--theme-main);
+    color: #FFFFFF;
+    border-radius: var(--radius-card);
+    padding: 15px 20px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px 16px;
-    margin-bottom: 14px;
+    align-items: center;
+    gap: 10px 18px;
+    margin-bottom: var(--gap);
   }
-  .page-title-group { min-width: 0; }
+  .page-title-group { min-width: 0; flex: 1 1 360px; }
   .page-code-row {
     display: flex;
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
   }
   .code-tag {
+    display: inline-block;
     font-family: var(--mono);
     font-size: 11.5px;
-    font-weight: 500;
-    color: var(--accent);
-    background: var(--accent-soft);
-    padding: 2px 7px;
+    font-weight: 600;
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2px 8px;
     border-radius: var(--radius-chip);
   }
   .role-meta {
-    font-size: 12px;
-    color: var(--faint);
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.88);
   }
   .page-head h2 {
     margin: 0;
-    font-size: 22px;
+    font-size: 21px;
     font-weight: 600;
-    color: var(--navy);
+    color: #FFFFFF;
     letter-spacing: -0.015em;
     line-height: 1.25;
   }
   .page-finding {
     margin: 4px 0 0;
-    font-size: 13.5px;
-    color: var(--muted);
-    max-width: 820px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 860px;
   }
   .page-head-right {
     display: flex;
@@ -444,21 +465,45 @@
     flex-wrap: wrap;
   }
   .btn-next-story {
-    height: 32px;
-    padding: 0 12px;
+    height: 34px;
+    padding: 0 13px;
     border-radius: var(--radius-control);
-    border: 1px solid var(--accent);
-    background: var(--accent-soft);
-    color: var(--navy);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: #FFFFFF;
+    color: var(--theme-main);
     font-size: 12.5px;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 6px;
     white-space: nowrap;
   }
-  .btn-next-story:hover { background: var(--accent); color: #fff; }
+  .btn-next-story:hover { background: var(--theme-soft); }
+  .key-takeaway {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--theme-soft);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--theme-main);
+    border-radius: var(--radius-card);
+    margin-bottom: var(--gap);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .kt-pill {
+    flex: none;
+    background: var(--theme-main);
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+  }
 
   /* ===== Active Cross-filter Chip ===== */
   .cross-bar {
@@ -499,25 +544,30 @@
   }
   .btn-chip-action.solid:hover { background: #173B66; }
 
-  /* ===== Power BI Clean KPI Strip (1 divided container) ===== */
+  /* ===== Power BI KPI Cards (4px Left Accent Bar + Alert Tint) ===== */
   .kpi-strip {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-card);
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    background: transparent;
+    border: 0;
     margin-bottom: var(--gap);
-    overflow: hidden;
   }
   .kpi-cell {
-    padding: 13px 16px;
-    border-right: 1px solid var(--rule);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--theme-main);
+    border-radius: var(--radius-card);
+    padding: 12px 14px;
     min-width: 0;
   }
-  .kpi-cell:last-child { border-right: 0; }
+  .kpi-cell:nth-child(3n+2) { border-left-color: var(--theme-chart2); }
+  .kpi-cell:nth-child(3n) { border-left-color: #0F766E; }
+  .kpi-cell.is-bad { border-left-color: var(--negative); background: #FEF2F2; border-color: #FECACA; }
+  .kpi-cell.is-good { border-left-color: var(--positive); background: #F0FDF4; border-color: #BBF7D0; }
   .kpi-lbl {
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--muted);
     margin-bottom: 4px;
     white-space: nowrap;
@@ -526,8 +576,8 @@
   }
   .kpi-val {
     font-size: 24px;
-    font-weight: 600;
-    color: var(--navy);
+    font-weight: 700;
+    color: var(--theme-main);
     line-height: 1.2;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.02em;
@@ -550,53 +600,54 @@
     height: 6px;
     border-radius: 50%;
     flex: none;
-    background: var(--control);
+    background: var(--theme-accent);
   }
   .kpi-dot.good { background: var(--positive); }
   .kpi-dot.bad { background: var(--negative); }
   .kpi-dot.warn { background: var(--amber); }
 
-  /* ===== Data Storytelling 4-Step Panel ===== */
+  /* ===== Data Storytelling 4-Color Panel ===== */
   .story-box {
-    background: var(--raised);
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-card);
     margin-bottom: var(--gap);
     overflow: hidden;
   }
   .story-head {
-    padding: 10px 14px;
+    padding: 9px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
     border-bottom: 1px solid var(--border);
-    background: var(--surface);
+    background: var(--raised);
   }
   .story-head-title {
     font-size: 13px;
     font-weight: 600;
-    color: var(--navy);
+    color: var(--theme-main);
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
   }
   .story-badge {
     font-size: 11.5px;
     font-weight: 500;
-    color: var(--accent);
-    background: var(--accent-soft);
-    padding: 1px 7px;
-    border-radius: var(--radius-chip);
+    color: var(--theme-main);
+    background: var(--theme-soft);
+    padding: 1px 8px;
+    border-radius: 999px;
   }
   .story-toggle {
-    border: 0;
-    background: none;
-    color: var(--accent);
+    border: 1px solid var(--control);
+    border-radius: var(--radius-chip);
+    background: var(--surface);
+    color: var(--theme-main);
     font-size: 12px;
     font-weight: 500;
     cursor: pointer;
-    padding: 2px 6px;
+    padding: 2px 9px;
   }
   .story-grid {
     display: grid;
@@ -608,21 +659,24 @@
   .story-col {
     padding: 12px 14px;
     border-right: 1px solid var(--border);
+    border-top: 3px solid #163A70;
     min-width: 0;
   }
-  .story-col:last-child { border-right: 0; }
+  .story-col:nth-child(2) { border-top-color: #0F766E; }
+  .story-col:nth-child(3) { border-top-color: #C2410C; }
+  .story-col:nth-child(4) { border-top-color: #15803D; border-right: 0; }
   .story-k {
     font-size: 12px;
-    font-weight: 600;
-    color: var(--navy);
+    font-weight: 700;
+    color: #163A70;
     margin-bottom: 6px;
     display: flex;
     align-items: center;
     gap: 6px;
   }
-  .story-k.warn { color: var(--amber-ink); }
-  .story-k.act { color: var(--positive); }
-  .story-k.why { color: var(--accent); }
+  .story-k.why { color: #0F766E; }
+  .story-k.warn { color: #C2410C; }
+  .story-k.act { color: #15803D; }
   .story-text {
     font-size: 13px;
     line-height: 1.5;
@@ -948,6 +1002,7 @@
   }
   .dash-card {
     border: 1px solid var(--border);
+    border-top: 4px solid #163A70;
     border-radius: var(--radius-card);
     background: var(--surface);
     padding: 14px;
@@ -957,7 +1012,13 @@
     cursor: pointer;
     text-align: left;
   }
-  .dash-card:hover { border-color: var(--accent); background: #FAFDFE; }
+  .dash-card[data-role="bh"] { border-top-color: #B45309; }
+  .dash-card[data-role="vc"] { border-top-color: #0F5E5B; }
+  .dash-card[data-role="kt"] { border-top-color: #165B43; }
+  .dash-card[data-role="bh"] .dc-code { background: #FFF4EC; color: #B45309; }
+  .dash-card[data-role="vc"] .dc-code { background: #E6F6F4; color: #0F5E5B; }
+  .dash-card[data-role="kt"] .dc-code { background: #ECFDF5; color: #165B43; }
+  .dash-card:hover { border-color: var(--theme-accent); background: #FAFDFE; }
   .dc-top {
     display: flex;
     align-items: center;
@@ -1099,17 +1160,19 @@
   }
   .drawer-body .kpi-strip {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
   }
   .drawer-body .kpi-strip .kpi-cell:nth-child(-n+3) {
-    border-bottom: 1px solid var(--rule);
+    border-bottom: 1px solid var(--border);
   }
   .drawer-body .kpi-strip .kpi-cell:nth-child(3n) {
-    border-right: 0;
+    border-right: 1px solid var(--border);
   }
   .drawer-head {
-    padding: 14px 20px;
-    border-bottom: 1px solid var(--border);
-    background: var(--raised);
+    padding: 16px 20px;
+    border-bottom: 1px solid #0F2A4A;
+    background: #163A70;
+    color: #FFFFFF;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -1119,13 +1182,22 @@
     margin: 2px 0 0;
     font-size: 19px;
     font-weight: 600;
-    color: var(--navy);
+    color: #FFFFFF;
   }
   .drawer-sub {
     font-size: 12px;
-    color: var(--faint);
+    color: rgba(255, 255, 255, 0.85);
     margin-top: 2px;
   }
+  .drawer-head .btn-ghost {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #FFFFFF;
+  }
+  .drawer-head .btn-ghost:hover { background: rgba(255, 255, 255, 0.24); }
+  .drawer-body .card:nth-child(1) { border-top: 3px solid #163A70; }
+  .drawer-body .card:nth-child(2) { border-top: 3px solid #0F766E; }
+  .drawer-body .card:nth-child(3) { border-top: 3px solid #C2410C; }
   .drawer-body {
     padding: 18px 20px 28px;
     overflow-y: auto;
@@ -1155,22 +1227,26 @@
   @media (max-width: 900px) {
     .brand-scope { display: none; }
     .btn-filter-mobile { display: inline-flex; }
-    .workspace { grid-template-columns: minmax(0, 1fr); padding: 6px; }
-    aside.filters-pane {
-      display: none;
+    .workspace { padding: 8px; }
+    .pane-hint { display: none; }
+    aside.filters-pane { display: none; }
+    aside.filters-pane.mobile-open {
+      display: flex;
       position: fixed;
       inset: 0 auto 0 0;
-      width: min(300px, 88vw);
+      width: min(320px, 90vw);
       max-height: 100vh;
+      overflow-y: auto;
       background: var(--ground);
       border-right: 1px solid var(--control);
-      box-shadow: 8px 0 28px rgba(15, 23, 42, 0.2);
+      box-shadow: 8px 0 28px rgba(15, 23, 42, 0.22);
       z-index: 70;
       padding: 14px;
+      border-radius: 0;
     }
-    aside.filters-pane.mobile-open { display: flex; }
+    aside.filters-pane.mobile-open .slicers-row { grid-template-columns: 1fr; }
     .pane-close { display: inline-flex; align-items: center; }
-    main.sheet { padding: 14px; border-radius: 10px; }
+    main.sheet { padding: 0; }
     .grid { grid-template-columns: minmax(0, 1fr); }
     .chart-box { height: 240px; min-height: 220px; }
     .storyline-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1178,12 +1254,14 @@
     .index-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .kpi-cell { border-bottom: 1px solid var(--rule); }
+    .drawer-body .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .topbar { height: auto; min-height: 50px; padding: 8px 12px; flex-wrap: wrap; }
     .brand-title { font-size: 14.5px; }
     .btn-ghost span.lbl-hide-sm { display: none; }
     .topnav { flex-wrap: wrap; padding: 4px 12px; gap: 2px 4px; overflow-x: visible; }
     .topnav button { height: 34px; padding: 0 8px; font-size: 12.5px; }
+    .page-head { padding: 14px; }
+    .key-takeaway { flex-direction: column; align-items: flex-start; gap: 6px; }
   }
   @media (max-width: 620px) {
     .storyline-strip { grid-template-columns: minmax(0, 1fr); }
@@ -1222,7 +1300,7 @@
     </button>
     <a class="btn-primary-link" href="../index.html">
       <span>Mục 11: Lakehouse &amp; AI</span>
-      <span aria-hidden="true">→</span>
+      <span aria-hidden="true">↗</span>
     </a>
   </div>
 </header>
@@ -1260,17 +1338,32 @@
 <script>
 // ======================================================================= 0. NỀN TẢNG, MÀU SẮC, ICON
 const C_BLUE = '#1D5FA8';
-const C_NAVY = '#0F2A4A';
-const C_BLUE_MID = '#4A89C7';
+const C_NAVY = '#163A70';
+const C_BLUE_MID = '#3B82C4';
 const C_BLUE_LIGHT = '#93BFE5';
-const C_AMBER = '#A86F0C';
+const C_AMBER = '#D97706';
 const C_GREEN = '#15803D';
 const C_RED = '#C4242A';
-const C_SLATE = '#64748B';
-const PALETTE = [C_BLUE, C_AMBER, '#3B82C4', '#64748B', '#0F766E', '#7FB0DC', C_NAVY, '#B45309', '#94A3B8', '#15803D'];
+const C_SLATE = '#475569';
+const PALETTE = ['#1D5FA8', '#0F766E', '#D97706', '#2563EB', '#DC2626', '#475569', '#0284C7', '#15803D', '#B45309', '#64748B'];
+const ROLE_THEME = {
+  ce: { main: '#163A70', chart: '#1D5FA8', chart2: '#D97706', light: '#93BFE5', rgb: '22,58,112' },
+  bh: { main: '#B45309', chart: '#C2410C', chart2: '#1D5FA8', light: '#FDBA74', rgb: '180,83,9' },
+  vc: { main: '#0F5E5B', chart: '#0F766E', chart2: '#D97706', light: '#5EEAD4', rgb: '15,94,91' },
+  kt: { main: '#165B43', chart: '#15803D', chart2: '#1D5FA8', light: '#86EFAC', rgb: '22,91,67' }
+};
+const pageRole = idx => {
+  if (idx < 0) return 'ce';
+  const c = PAGES[idx].code;
+  if (c.startsWith('BH')) return 'bh';
+  if (c.startsWith('VC') || c.startsWith('CS')) return 'vc';
+  if (c.startsWith('KT')) return 'kt';
+  return 'ce';
+};
+const curTheme = () => ROLE_THEME[pageRole(activePage)];
 const NAMED = {
-  'Đúng hạn': C_BLUE,
-  'Trễ hạn': C_RED,
+  'Đúng hạn': '#0F766E',
+  'Trễ hạn': '#C4242A',
   'Chưa giao / không giao': '#94A3B8'
 };
 
@@ -1889,8 +1982,8 @@ const PAGES = [
       {
         id: 'p230_time_grp',
         title: 'Doanh thu theo phân cấp thời gian & nhóm ngành',
-        sub: 'Hỗ trợ Drill-down Năm → Quý → Tháng → Ngày',
-        type: 'stack', key: 'yq',
+        sub: 'Mặc định theo Quý giống bản gốc · Hỗ trợ Roll-up lên Năm hoặc Drill-down xuống Tháng',
+        type: 'stack', key: 'yq', defaultLevel: 1,
         hierarchy: [
           { field: 'year', label: 'Năm' },
           { field: 'yq', label: 'Quý' },
@@ -2167,9 +2260,9 @@ const PAGES = [
       },
       {
         id: 'v610_delay',
-        title: 'Số ngày trễ TB theo vùng / bang (âm = giao sớm hơn hẹn)',
-        sub: 'Hỗ trợ Drill-down Vùng → Bang',
-        type: 'hbar', key: 'region', fmt: 'd',
+        title: 'Số ngày trễ TB theo bang / vùng (âm = giao sớm hơn hẹn)',
+        sub: 'Mặc định 27 bang giống bản gốc · Hỗ trợ Roll-up lên Vùng hoặc Drill-down lại Bang',
+        type: 'hbar', key: 'state_name', fmt: 'd', defaultLevel: 1,
         hierarchy: [
           { field: 'region', label: 'Vùng' },
           { field: 'state_name', label: 'Bang' }
@@ -2597,12 +2690,18 @@ function renderSide() {
   if (activePage < 0) return;
   const p = PAGES[activePage];
 
-  const head = el('div', 'pane-head', `<span class="pane-title">${ICONS.filter}<span>Bộ lọc (${p.slicers.length})</span></span>`);
+  const head = el('div', 'pane-head', `<span class="pane-title">${ICONS.filter}<span>Bộ lọc (${p.slicers.length})</span></span><span class="pane-hint">Lọc đồng bộ mọi biểu đồ, KPI và câu chuyện dữ liệu</span>`);
+  const reset = el('button', 'reset-btn', 'Đặt lại bộ lọc');
+  reset.onclick = () => {
+    st = states[activePage] = defaults(p);
+    renderSide(); refresh();
+  };
   const closeBtn = el('button', 'pane-close', 'Đóng');
   closeBtn.onclick = () => side.classList.remove('mobile-open');
-  head.append(closeBtn);
+  head.append(reset, closeBtn);
   side.append(head);
 
+  const row = el('div', 'slicers-row');
   p.slicers.forEach(([field, label, , kind]) => {
     const box = el('div', 'slicer');
     if (kind === 'range') {
@@ -2674,16 +2773,9 @@ function renderSide() {
       pop.onclick = e => e.stopPropagation();
       box.append(h, btn, pop);
     }
-    side.append(box);
+    row.append(box);
   });
-
-  const reset = el('button', 'reset-btn', 'Đặt lại bộ lọc mặc định');
-  reset.onclick = () => {
-    st = states[activePage] = defaults(p);
-    renderSide(); refresh();
-  };
-  side.append(reset);
-  side.append(el('div', 'pane-meta', 'Mẹo: Bấm vào cột biểu đồ hoặc dòng bảng để lọc chéo. Bấm đúp hoặc nhấn nút ↗ để mở Drill-through chi tiết.'));
+  side.append(row);
 }
 
 // ======================================================================= 7. TRANG INDEX (TỔNG QUAN 8 DASHBOARD & MẠCH CÂU CHUYỆN)
@@ -2770,6 +2862,7 @@ function renderIndex() {
       <div class="dc-story">${esc(p.headline)}</div>
       <span class="dc-open">Mở dashboard →</span>
     `);
+    dc.dataset.role = pageRole(i);
     dc.onclick = () => go(i);
     gridEl.append(dc);
   });
@@ -2850,7 +2943,6 @@ function refresh() {
         <span class="role-meta">Dành cho: ${esc(p.who)} · ${esc(p.kind)}${p.note ? ' · ' + esc(p.note) : ''}</span>
       </div>
       <h2>${esc(p.name)}</h2>
-      <p class="page-finding">${esc(p.headline)}</p>
     </div>
     <div class="page-head-right">
       <button type="button" class="btn-next-story" id="btnNextStory">${esc(nextLabel)}</button>
@@ -2875,17 +2967,21 @@ function refresh() {
     main.append(bar);
   }
 
-  // KPI Strip (Clean divided strip)
+  // KPI Cards (Power BI left-accent cards)
   const kStrip = el('div', 'kpi-strip');
   p.kpis().forEach(x => {
     const cls = x.bad === true ? 'bad' : x.bad === false ? 'good' : '';
-    kStrip.append(el('div', 'kpi-cell', `
+    const cardCls = x.bad === true ? ' is-bad' : x.bad === false ? ' is-good' : '';
+    kStrip.append(el('div', 'kpi-cell' + cardCls, `
       <div class="kpi-lbl">${esc(x.label)}</div>
       <div class="kpi-val ${cls}">${fmt(x.value, x.fmt)}</div>
       <div class="kpi-sub"><span class="kpi-dot ${cls}"></span><span>${esc(x.note)}</span></div>
     `));
   });
   main.append(kStrip);
+
+  // Key Takeaway Banner
+  main.append(el('div', 'key-takeaway', `<span class="kt-pill">ĐIỂM CHÍNH</span><span>${esc(p.headline)}</span>`));
 
   // Data Storytelling 4-Step Dynamic Panel
   if (p.story) {
@@ -2967,7 +3063,7 @@ function refresh() {
     let activeField = vis.key;
     let ds = null;
     if (vis.hierarchy) {
-      ds = drillStates[vis.id] || (drillStates[vis.id] = { level: 0, filters: [], mode: 'cross' });
+      ds = drillStates[vis.id] || (drillStates[vis.id] = { level: vis.defaultLevel || 0, filters: [], mode: 'cross' });
       activeField = vis.hierarchy[ds.level].field;
       const dBar = el('div', 'drill-bar');
       const upBtn = el('button', 'mini-btn', '↑ Lên cấp');
@@ -3151,7 +3247,7 @@ function tableOf(vis, d, j) {
         : fmt(v, f));
       if (vis.type === 'heat' && typeof v === 'number' && !(vis.skip0 && c === 0)) {
         const a = Math.min(Math.max(v, 0) / (max || 1), 1);
-        td.style.background = `rgba(29, 95, 168, ${(a * 0.78).toFixed(2)})`;
+        td.style.background = `rgba(${curTheme().rgb}, ${(a * 0.78).toFixed(2)})`;
         if (a > 0.52) td.style.color = '#FFFFFF';
       }
       if (vis.warn && typeof v === 'number' && f.startsWith && f.startsWith('p') && (vis.warnCol === undefined || c === vis.warnCol)) {
@@ -3257,15 +3353,16 @@ function chartOf(vis, d, j, activeField, ds) {
 
   if (vis.type === 'bar' || vis.type === 'hbar' || vis.type === 'line') {
     const horiz = vis.type === 'hbar', line = vis.type === 'line';
+    const th = curTheme();
     const dsList = d.series
-      ? d.series.map((s, k) => ({ label: s.name, data: s.values, backgroundColor: k === 0 ? C_BLUE_LIGHT : C_BLUE, borderRadius: 2 }))
+      ? d.series.map((s, k) => ({ label: s.name, data: s.values, backgroundColor: k === 0 ? th.light : th.chart, borderRadius: 2 }))
       : [{
           label: '',
           data: d.values,
-          backgroundColor: line ? C_BLUE : d.labels.map((l, k) => fadeHex(d.values[k] < 0 ? C_GREEN : C_BLUE, selOf(j, l))),
-          borderColor: C_BLUE,
+          backgroundColor: line ? th.chart : d.labels.map((l, k) => fadeHex(d.values[k] < 0 ? C_GREEN : th.chart, selOf(j, l))),
+          borderColor: th.chart,
           borderWidth: line ? 2 : 0,
-          pointRadius: line ? 2 : 0,
+          pointRadius: line ? 2.5 : 0,
           borderRadius: line ? 0 : 2
         }];
     return {
@@ -3305,9 +3402,10 @@ function chartOf(vis, d, j, activeField, ds) {
   }
 
   // combo / pareto / line2
+  const th = curTheme();
   const right = vis.dual || vis.type === 'pareto' || vis.type === 'line2';
   const s0 = d.series[0], s1 = d.series[1];
-  const line2Color = vis.type === 'line2' && fs[0] === 'p1' ? C_GREEN : C_AMBER;
+  const line2Color = vis.type === 'line2' && fs[0] === 'p1' ? C_GREEN : (vis.type === 'line2' ? C_RED : th.chart2);
   return {
     type: 'bar',
     data: {
@@ -3316,8 +3414,8 @@ function chartOf(vis, d, j, activeField, ds) {
         {
           type: vis.type === 'line2' ? 'line' : 'bar',
           label: s0.name, data: s0.values,
-          backgroundColor: vis.type === 'line2' ? C_BLUE : shade(C_BLUE),
-          borderColor: C_BLUE,
+          backgroundColor: vis.type === 'line2' ? th.chart : shade(th.chart),
+          borderColor: th.chart,
           borderWidth: vis.type === 'line2' ? 2 : 0,
           pointRadius: vis.type === 'line2' ? 2 : 0,
           borderRadius: vis.type === 'line2' ? 0 : 2,
@@ -3351,6 +3449,7 @@ function chartOf(vis, d, j, activeField, ds) {
 function go(i) {
   hideTooltip();
   activePage = i;
+  document.body.dataset.role = pageRole(i);
   const wrap = document.getElementById('wrap');
   const side = document.getElementById('side');
   side.classList.remove('mobile-open');
@@ -3413,3 +3512,4 @@ go(start);
 </script>
 </body>
 </html>
+
