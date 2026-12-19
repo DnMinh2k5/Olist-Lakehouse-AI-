@@ -3,1354 +3,1018 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Olist BI · Bộ 8 Dashboard Kho dữ liệu &amp; Kinh doanh thông minh</title>
+<title>Power BI · Olist Brazil DWH (Nhóm 2)</title>
 <link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ground: #EDF2F7;
-    --surface: #FFFFFF;
-    --raised: #F7FAFC;
-    --active: #EBF3FC;
-    --border: #D8E1EC;
-    --rule: #E8EEF5;
-    --control: #C5D1DF;
-    --text: #0F172A;
-    --muted: #475569;
-    --faint: #526074;
-    --navy: #163A70;
-    --accent: #1D5FA8;
-    --accent-soft: #EBF3FC;
-    --accent-mid: #3B82C4;
-    --amber: #B45309;
-    --amber-soft: #FFF4EC;
-    --amber-ink: #7C2D12;
-    --positive: #15803D;
-    --pill-pos-bg: #DCFCE7;
-    --pill-pos-ink: #14532D;
-    --negative: #C4242A;
-    --pill-neg-bg: #FEF2F2;
-    --pill-neg-ink: #7F1D1D;
-    --warning: #92400E;
-    --pill-warn-bg: #FEF3C7;
-    --pill-warn-ink: #78350F;
-    --grid: #E6ECF2;
-    --theme-main: #163A70;
-    --theme-accent: #1D5FA8;
-    --theme-soft: #EBF3FC;
+    --shell-bg: #F3F2F1;
+    --desk-bg: #E6E6E6;
+    --canvas-bg: #F4F6F9;
+    --card-bg: #FFFFFF;
+    --border: #D6DCE5;
+    --border-soft: #E5E9F0;
+    --text: #201F1E;
+    --muted: #605E5C;
+    --faint: #797775;
+    --pbi-gold: #F2C811;
+    --pbi-gold-d: #D4A900;
+    --pos: #107C10;
+    --pos-bg: #DFF6DD;
+    --neg: #D13438;
+    --neg-bg: #FDE7E9;
+    --warn: #CA5010;
+    --warn-bg: #FFF4CE;
+    --theme-main: #1D3B78;
     --theme-chart: #1D5FA8;
     --theme-chart2: #D97706;
-    --radius-sheet: 10px;
-    --radius-card: 8px;
-    --radius-control: 6px;
-    --radius-chip: 4px;
-    --gap: 14px;
-    --font: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+    --theme-light: #93BFE5;
+    --theme-soft: #EBF3FC;
+    --theme-rgb: 29, 59, 120;
+    --font: "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
   }
-  body[data-role="ce"] { --theme-main: #163A70; --theme-accent: #1D5FA8; --theme-soft: #EBF3FC; --theme-chart: #1D5FA8; --theme-chart2: #D97706; }
-  body[data-role="bh"] { --theme-main: #B45309; --theme-accent: #C2410C; --theme-soft: #FFF4EC; --theme-chart: #C2410C; --theme-chart2: #1D5FA8; }
-  body[data-role="vc"] { --theme-main: #0F5E5B; --theme-accent: #0F766E; --theme-soft: #E6F6F4; --theme-chart: #0F766E; --theme-chart2: #D97706; }
-  body[data-role="kt"] { --theme-main: #165B43; --theme-accent: #15803D; --theme-soft: #ECFDF5; --theme-chart: #15803D; --theme-chart2: #1D5FA8; }
+  body[data-role="ce"] { --theme-main: #1D3B78; --theme-chart: #1D5FA8; --theme-chart2: #E66C37; --theme-light: #8AB4E8; --theme-soft: #EAF1FB; --theme-rgb: 29, 59, 120; }
+  body[data-role="bh"] { --theme-main: #B4430E; --theme-chart: #C2410C; --theme-chart2: #118DFF; --theme-light: #F7B78A; --theme-soft: #FFF1E8; --theme-rgb: 180, 67, 14; }
+  body[data-role="vc"] { --theme-main: #0F6B68; --theme-chart: #0F766E; --theme-chart2: #E66C37; --theme-light: #7FD4CF; --theme-soft: #E6F5F4; --theme-rgb: 15, 107, 104; }
+  body[data-role="kt"] { --theme-main: #165B43; --theme-chart: #15803D; --theme-chart2: #118DFF; --theme-light: #86D9A5; --theme-soft: #EAF7EF; --theme-rgb: 22, 91, 67; }
 
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
+  html, body { margin: 0; padding: 0; height: 100%; }
   body {
-    background: var(--ground);
+    background: var(--desk-bg);
     color: var(--text);
-    font: 14px/1.48 var(--font);
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  button, input, select { font-family: inherit; }
-  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-  .num { font-variant-numeric: tabular-nums; }
-  .mono { font-family: var(--mono); }
-
-  /* ===== Top Brand Bar (Framed Sheet L-chrome, no dark banner) ===== */
-  .topbar {
-    background: var(--ground);
-    height: 54px;
-    padding: 0 20px;
+    font: 12px/1.38 var(--font);
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
-  .brand-mark {
-    width: 28px;
-    height: 28px;
-    flex: none;
-    display: grid;
-    place-items: center;
-    border-radius: 6px;
-    background: var(--accent);
-    color: #fff;
-  }
-  .brand-title {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--navy);
-    letter-spacing: -0.01em;
-    white-space: nowrap;
+    flex-direction: column;
     overflow: hidden;
-    text-overflow: ellipsis;
   }
-  .brand-scope {
-    font-size: 12px;
-    color: var(--faint);
-    white-space: nowrap;
-    padding-left: 10px;
-    border-left: 1px solid var(--control);
-  }
-  .topbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex: none;
-  }
-  .btn-ghost, .btn-primary-link, .btn-filter-mobile {
-    height: 32px;
-    padding: 0 11px;
-    border-radius: var(--radius-control);
-    font-size: 12.5px;
-    font-weight: 500;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-    white-space: nowrap;
-    border: 1px solid var(--control);
-    background: var(--surface);
-    color: var(--text);
-  }
-  .btn-ghost:hover, .btn-filter-mobile:hover { background: var(--raised); border-color: #94A3B8; }
-  .btn-ghost.on { background: var(--accent-soft); border-color: var(--accent); color: var(--navy); }
-  .btn-primary-link {
-    background: var(--navy);
-    border-color: var(--navy);
-    color: #FFFFFF;
-  }
-  .btn-primary-link:hover { background: #173B66; border-color: #173B66; text-decoration: none; }
-  .btn-filter-mobile { display: none; }
+  a { color: var(--theme-main); text-decoration: none; }
+  button, input, select { font-family: inherit; }
+  .num { font-variant-numeric: tabular-nums; }
 
-  /* ===== Top Horizontal Menu (UI/UX teacher suggestion) ===== */
-  .topnav {
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 30;
+  /* ===== 1. Power BI Service Top Chrome (36px) ===== */
+  .pbi-top {
+    height: 36px;
+    flex: none;
+    background: #FFFFFF;
+    border-bottom: 1px solid #D1D1D1;
     padding: 0 12px;
     display: flex;
     align-items: center;
-    gap: 2px;
-    overflow-x: auto;
-    scrollbar-width: thin;
+    justify-content: space-between;
+    gap: 10px;
+    z-index: 40;
   }
-  .topnav button {
-    border: 0;
-    border-bottom: 2px solid transparent;
-    background: none;
-    height: 44px;
+  .pbi-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .pbi-logo {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    flex: none;
+  }
+  .pbi-logo i { display: block; width: 5px; border-radius: 1.5px; background: var(--pbi-gold); }
+  .pbi-logo i:nth-child(1) { height: 9px; background: #C89B00; }
+  .pbi-logo i:nth-child(2) { height: 14px; background: #E3B505; }
+  .pbi-logo i:nth-child(3) { height: 19px; background: #F2C811; }
+  .pbi-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #201F1E;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0;
+  }
+  .pbi-sep { color: #C8C6C4; }
+  .pbi-scope { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .pbi-top-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+  .pbi-btn {
+    height: 24px;
     padding: 0 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+    border-radius: 2px;
+    border: 1px solid #C8C6C4;
+    background: #FFFFFF;
+    color: #201F1E;
+    cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--muted);
-    cursor: pointer;
     white-space: nowrap;
-    flex: none;
   }
-  .topnav button svg { color: var(--faint); flex: none; }
-  .topnav button:hover { color: var(--navy); background: var(--raised); }
-  .topnav button.on {
-    color: var(--theme-main);
-    font-weight: 600;
-    border-bottom-color: var(--theme-main);
-    background: var(--theme-soft);
+  .pbi-btn:hover { background: #F3F2F1; }
+  .pbi-btn.on { background: #FFF8D6; border-color: #D4A900; color: #3B3000; }
+  .pbi-btn.primary {
+    background: #1D3B78;
+    border-color: #1D3B78;
+    color: #FFFFFF;
   }
-  .topnav button.on svg { color: var(--theme-main); }
-  .nav-code {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    color: var(--faint);
-    font-weight: 500;
-  }
-  .topnav button.on .nav-code { color: var(--theme-main); }
+  .pbi-btn.primary:hover { background: #142B59; text-decoration: none; }
+  .pbi-filter-mob { display: none; }
 
-  /* ===== Main Workspace Layout ===== */
-  #loading {
-    padding: 80px 24px;
-    text-align: center;
-    color: var(--muted);
-    font-size: 14px;
-  }
-  .loading-bar {
-    width: 220px;
-    height: 4px;
-    background: var(--border);
-    border-radius: 4px;
-    margin: 14px auto 0;
+  /* ===== 2. Workspace (Canvas + Right Smart Narrative Pane) ===== */
+  .pbi-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
     overflow: hidden;
   }
-  .loading-fill {
-    width: 45%;
-    height: 100%;
-    background: var(--accent);
-  }
-  .workspace {
+  .pbi-desk {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    padding: 8px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    min-height: calc(100vh - 98px);
-    padding: 10px 14px 20px;
-    max-width: 1520px;
-    margin: 0 auto;
+    overflow: auto;
   }
-  .workspace.no-side aside.filters-pane { display: none !important; }
-
-  /* ===== Horizontal Power BI Slicer Bar (Full-Width Canvas) ===== */
-  aside.filters-pane {
-    background: var(--surface);
-    border: 1px solid var(--border);
+  .pbi-canvas {
+    flex: 1 1 auto;
+    min-height: 0;
+    background: var(--canvas-bg);
+    border: 1px solid #C8C6C4;
     border-top: 3px solid var(--theme-main);
-    border-radius: var(--radius-card);
-    padding: 10px 14px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    padding: 8px 10px 7px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    position: relative;
-    z-index: 20;
+    gap: 7px;
   }
-  .pane-head {
+
+  /* ===== Canvas Header Banner (Nhóm 17 Power BI style) ===== */
+  .cv-head {
+    flex: none;
+    height: 44px;
+    background: var(--theme-main);
+    color: #FFFFFF;
+    border-radius: 3px;
+    padding: 0 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
   }
-  .pane-title {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--theme-main);
-    display: inline-flex;
+  .cv-head-left {
+    display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
+    min-width: 0;
   }
-  .pane-hint {
-    font-size: 11.5px;
-    color: var(--faint);
-    margin-left: auto;
-  }
-  .pane-close {
-    display: none;
-    border: 1px solid var(--control);
-    background: var(--surface);
-    color: var(--text);
-    border-radius: var(--radius-control);
+  .cv-ico {
+    width: 28px;
     height: 28px;
-    padding: 0 10px;
-    font-size: 12px;
-    cursor: pointer;
-  }
-  .slicers-row {
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: var(--theme-main);
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-    gap: 10px;
-    align-items: stretch;
+    place-items: center;
+    flex: none;
+  }
+  .cv-title-wrap { min-width: 0; }
+  .cv-title {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #FFFFFF;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+  }
+  .cv-sub {
+    font-size: 10.5px;
+    color: rgba(255, 255, 255, 0.86);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+  }
+  .cv-pills {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex: none;
+  }
+  .cv-pill {
+    height: 23px;
+    padding: 0 6px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 2px;
+    background: rgba(0, 0, 0, 0.2);
+    color: #FFFFFF;
+    font-size: 10.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cv-pill:hover { background: rgba(255, 255, 255, 0.22); }
+  .cv-pill.on { background: #FFFFFF; color: var(--theme-main); border-color: #FFFFFF; }
+  .cv-reset {
+    height: 23px;
+    padding: 0 7px;
+    margin-left: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--theme-main);
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cv-reset:hover { background: #FFFFFF; }
+
+  /* ===== Power BI Slicer Strip ===== */
+  .sl-row {
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 7px;
   }
   .slicer {
-    background: var(--raised);
+    background: #FFFFFF;
     border: 1px solid var(--border);
-    border-radius: var(--radius-control);
-    padding: 7px 9px 8px;
+    border-radius: 3px;
+    padding: 3px 7px 5px;
     position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    min-width: 0;
   }
   .slicer .h {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--muted);
-    margin-bottom: 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #323130;
+    margin-bottom: 2px;
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
-  .sl-count {
-    font-size: 11px;
-    font-weight: 600;
+  .sl-badge {
+    font-size: 10px;
+    font-weight: 700;
     color: var(--theme-main);
     background: var(--theme-soft);
-    padding: 0 6px;
-    border-radius: var(--radius-chip);
+    padding: 0 4px;
+    border-radius: 2px;
   }
   .sl-btn {
     width: 100%;
+    height: 22px;
     text-align: left;
-    height: 32px;
-    background: var(--surface);
-    border: 1px solid var(--control);
-    border-radius: var(--radius-chip);
-    padding: 0 26px 0 9px;
-    font-size: 12.5px;
-    color: var(--text);
+    background: #FFFFFF;
+    border: 1px solid #C8C6C4;
+    border-radius: 2px;
+    padding: 0 20px 0 6px;
+    font-size: 11px;
+    color: #201F1E;
     cursor: pointer;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     position: relative;
   }
-  .sl-btn:hover { border-color: var(--theme-accent); }
+  .sl-btn:hover { border-color: var(--theme-main); }
   .sl-btn::after {
     content: "";
     position: absolute;
-    right: 9px;
+    right: 6px;
     top: 50%;
     margin-top: -2px;
     border: 4px solid transparent;
-    border-top-color: var(--faint);
+    border-top-color: #605E5C;
   }
   .sl-pop {
     display: none;
     position: absolute;
     left: 0;
-    right: 0;
-    min-width: 220px;
-    top: calc(100% + 2px);
-    background: var(--surface);
-    border: 1px solid var(--control);
-    border-radius: var(--radius-card);
-    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
-    max-height: 290px;
+    min-width: 210px;
+    top: calc(100% + 1px);
+    background: #FFFFFF;
+    border: 1px solid #8A8886;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+    max-height: 260px;
     overflow: auto;
-    z-index: 45;
-    padding: 6px 0;
+    z-index: 60;
+    padding: 4px 0;
   }
   .slicer.open .sl-pop { display: block; }
-  .sl-search-wrap {
-    padding: 4px 8px 6px;
-    border-bottom: 1px solid var(--rule);
-    position: sticky;
-    top: 0;
-    background: var(--surface);
-  }
-  .sl-search {
-    width: 100%;
-    height: 28px;
-    padding: 0 8px;
-    border: 1px solid var(--control);
-    border-radius: var(--radius-chip);
-    font-size: 12px;
-    color: var(--text);
-  }
-  .sl-pop label {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    padding: 5px 10px;
-    font-size: 12.5px;
-    color: var(--text);
-    cursor: pointer;
-  }
+  .sl-search-wrap { padding: 3px 6px 5px; border-bottom: 1px solid #EDEBE9; position: sticky; top: 0; background: #FFF; }
+  .sl-search { width: 100%; height: 22px; padding: 0 6px; border: 1px solid #C8C6C4; font-size: 11px; }
+  .sl-pop label { display: flex; gap: 6px; align-items: center; padding: 3px 8px; font-size: 11.5px; cursor: pointer; }
   .sl-pop label:hover { background: var(--theme-soft); }
-  .sl-pop label.all { border-bottom: 1px solid var(--rule); font-weight: 600; color: var(--theme-main); }
-  .range { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .range-lbl { font-size: 11px; color: var(--faint); display: block; margin-bottom: 2px; }
-  .range input {
-    width: 100%;
-    height: 32px;
-    font-size: 12px;
-    padding: 0 6px;
-    border: 1px solid var(--control);
-    border-radius: var(--radius-chip);
-    background: var(--surface);
-    color: var(--text);
-  }
-  .reset-btn {
-    height: 32px;
-    padding: 0 12px;
-    background: var(--surface);
-    border: 1px solid var(--control);
-    border-radius: var(--radius-chip);
-    color: var(--theme-main);
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .reset-btn:hover { background: var(--theme-soft); border-color: var(--theme-accent); }
-  .pane-meta { display: none; }
+  .sl-pop label.all { border-bottom: 1px solid #EDEBE9; font-weight: 700; color: var(--theme-main); }
+  .range { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .range input { width: 100%; height: 22px; font-size: 11px; padding: 0 4px; border: 1px solid #C8C6C4; border-radius: 2px; }
 
-  /* ===== White Content Sheet ===== */
-  main.sheet {
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    padding: 0;
-    min-width: 0;
-  }
-
-  /* ===== Power BI Role-Colored Banner Header ===== */
-  .page-head {
-    background: var(--theme-main);
-    color: #FFFFFF;
-    border-radius: var(--radius-card);
-    padding: 15px 20px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px 18px;
-    margin-bottom: var(--gap);
-  }
-  .page-title-group { min-width: 0; flex: 1 1 360px; }
-  .page-code-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 4px;
-  }
-  .code-tag {
-    display: inline-block;
-    font-family: var(--mono);
-    font-size: 11.5px;
-    font-weight: 600;
-    color: #FFFFFF;
-    background: rgba(255, 255, 255, 0.2);
-    padding: 2px 8px;
-    border-radius: var(--radius-chip);
-  }
-  .role-meta {
-    font-size: 12.5px;
-    color: rgba(255, 255, 255, 0.88);
-  }
-  .page-head h2 {
-    margin: 0;
-    font-size: 21px;
-    font-weight: 600;
-    color: #FFFFFF;
-    letter-spacing: -0.015em;
-    line-height: 1.25;
-  }
-  .page-finding {
-    margin: 4px 0 0;
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.9);
-    max-width: 860px;
-  }
-  .page-head-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .btn-next-story {
-    height: 34px;
-    padding: 0 13px;
-    border-radius: var(--radius-control);
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    background: #FFFFFF;
-    color: var(--theme-main);
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    white-space: nowrap;
-  }
-  .btn-next-story:hover { background: var(--theme-soft); }
-  .key-takeaway {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 14px;
-    background: var(--theme-soft);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--theme-main);
-    border-radius: var(--radius-card);
-    margin-bottom: var(--gap);
-    font-size: 13.5px;
-    font-weight: 500;
-    color: var(--text);
-  }
-  .kt-pill {
-    flex: none;
-    background: var(--theme-main);
-    color: #FFFFFF;
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 3px 10px;
-    border-radius: 999px;
-    letter-spacing: 0.02em;
-  }
-
-  /* ===== Active Cross-filter Chip ===== */
+  /* ===== Power BI Active Cross-filter Chip ===== */
   .cross-bar {
+    flex: none;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 8px 12px;
-    padding: 8px 12px;
-    margin-bottom: 14px;
-    background: var(--amber-soft);
-    border: 1px solid #F3D08A;
-    border-radius: var(--radius-card);
-    font-size: 13px;
-    color: var(--amber-ink);
-  }
-  .cross-actions {
-    margin-left: auto;
-    display: flex;
     gap: 8px;
-    flex-wrap: wrap;
-  }
-  .btn-chip-action {
-    height: 28px;
-    padding: 0 10px;
-    border-radius: var(--radius-chip);
-    font-size: 12px;
-    font-weight: 500;
-    cursor: pointer;
-    border: 1px solid #D97706;
-    background: #FFFFFF;
-    color: var(--amber-ink);
-  }
-  .btn-chip-action:hover { background: #FFFBEB; }
-  .btn-chip-action.solid {
-    background: var(--navy);
-    border-color: var(--navy);
-    color: #FFFFFF;
-  }
-  .btn-chip-action.solid:hover { background: #173B66; }
-
-  /* ===== Power BI KPI Cards (4px Left Accent Bar + Alert Tint) ===== */
-  .kpi-strip {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-    gap: 10px;
-    background: transparent;
-    border: 0;
-    margin-bottom: var(--gap);
-  }
-  .kpi-cell {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--theme-main);
-    border-radius: var(--radius-card);
-    padding: 12px 14px;
-    min-width: 0;
-  }
-  .kpi-cell:nth-child(3n+2) { border-left-color: var(--theme-chart2); }
-  .kpi-cell:nth-child(3n) { border-left-color: #0F766E; }
-  .kpi-cell.is-bad { border-left-color: var(--negative); background: #FEF2F2; border-color: #FECACA; }
-  .kpi-cell.is-good { border-left-color: var(--positive); background: #F0FDF4; border-color: #BBF7D0; }
-  .kpi-lbl {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--muted);
-    margin-bottom: 4px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .kpi-val {
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--theme-main);
-    line-height: 1.2;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.02em;
-  }
-  .kpi-val.good { color: var(--positive); }
-  .kpi-val.bad { color: var(--negative); }
-  .kpi-sub {
+    padding: 4px 8px;
+    background: #FFF4CE;
+    border: 1px solid #E3B505;
+    border-radius: 2px;
     font-size: 11.5px;
-    color: var(--faint);
-    margin-top: 3px;
+    color: #3B3000;
+  }
+  .cross-bar .cb-acts { margin-left: auto; display: flex; gap: 5px; }
+  .cb-btn {
+    height: 20px;
+    padding: 0 7px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 2px;
+    border: 1px solid #A17A00;
+    background: #FFFFFF;
+    color: #3B3000;
+    cursor: pointer;
+  }
+  .cb-btn.solid { background: var(--theme-main); border-color: var(--theme-main); color: #FFFFFF; }
+
+  /* ===== Power BI KPI Cards Row ===== */
+  .kpi-row {
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 7px;
+  }
+  .kpi-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    padding: 6px 9px 6px;
+    min-width: 0;
+    position: relative;
+  }
+  .kpi-top {
     display: flex;
     align-items: center;
-    gap: 5px;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .kpi-lbl {
+    font-size: 11px;
+    font-weight: 600;
+    color: #323130;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .kpi-dot {
-    width: 6px;
-    height: 6px;
+  .kpi-ind {
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     flex: none;
-    background: var(--theme-accent);
+    background: var(--theme-chart);
   }
-  .kpi-dot.good { background: var(--positive); }
-  .kpi-dot.bad { background: var(--negative); }
-  .kpi-dot.warn { background: var(--amber); }
-
-  /* ===== Data Storytelling 4-Color Panel ===== */
-  .story-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-card);
-    margin-bottom: var(--gap);
-    overflow: hidden;
-  }
-  .story-head {
-    padding: 9px 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    border-bottom: 1px solid var(--border);
-    background: var(--raised);
-  }
-  .story-head-title {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--theme-main);
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .story-badge {
-    font-size: 11.5px;
-    font-weight: 500;
-    color: var(--theme-main);
-    background: var(--theme-soft);
-    padding: 1px 8px;
-    border-radius: 999px;
-  }
-  .story-toggle {
-    border: 1px solid var(--control);
-    border-radius: var(--radius-chip);
-    background: var(--surface);
-    color: var(--theme-main);
-    font-size: 12px;
-    font-weight: 500;
-    cursor: pointer;
-    padding: 2px 9px;
-  }
-  .story-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0;
-  }
-  .story-box.collapsed .story-grid { display: none; }
-  .story-box.collapsed .story-head { border-bottom: 0; }
-  .story-col {
-    padding: 12px 14px;
-    border-right: 1px solid var(--border);
-    border-top: 3px solid #163A70;
-    min-width: 0;
-  }
-  .story-col:nth-child(2) { border-top-color: #0F766E; }
-  .story-col:nth-child(3) { border-top-color: #C2410C; }
-  .story-col:nth-child(4) { border-top-color: #15803D; border-right: 0; }
-  .story-k {
-    font-size: 12px;
+  .kpi-ind.bad { background: var(--neg); }
+  .kpi-ind.good { background: var(--pos); }
+  .kpi-val {
+    font-size: 21px;
     font-weight: 700;
-    color: #163A70;
-    margin-bottom: 6px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    line-height: 1.15;
+    color: var(--theme-main);
+    font-variant-numeric: tabular-nums;
+    margin: 2px 0 1px;
+    letter-spacing: -0.02em;
   }
-  .story-k.why { color: #0F766E; }
-  .story-k.warn { color: #C2410C; }
-  .story-k.act { color: #15803D; }
-  .story-text {
-    font-size: 13px;
-    line-height: 1.5;
-    color: var(--muted);
-    margin: 0;
+  .kpi-val.bad { color: var(--neg); }
+  .kpi-val.good { color: var(--pos); }
+  .kpi-sub {
+    font-size: 10.5px;
+    color: var(--faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .story-text strong { color: var(--text); font-weight: 600; }
-  .story-list {
-    margin: 0;
-    padding-left: 15px;
-    font-size: 13px;
-    line-height: 1.5;
-    color: var(--muted);
-  }
-  .story-list li { margin-bottom: 3px; }
-  .story-list li:last-child { margin-bottom: 0; }
-  .story-list strong { color: var(--text); font-weight: 600; }
 
-  /* ===== Chart & Table Grid ===== */
-  .grid {
+  /* ===== Power BI Single-Screen Visual Grid ===== */
+  .vis-grid {
+    flex: 1 1 auto;
+    min-height: 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--gap);
-    align-items: stretch;
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 7px;
   }
-  .card {
-    background: var(--surface);
+  .vis-grid.cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .vis-card {
+    background: #FFFFFF;
     border: 1px solid var(--border);
-    border-radius: var(--radius-card);
-    padding: 14px 16px 14px;
+    border-radius: 3px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    padding: 7px 9px 6px;
     min-width: 0;
+    min-height: 0;
     display: flex;
     flex-direction: column;
   }
-  .card.wide { grid-column: 1 / -1; }
-  .card-head {
+  .vc-head {
+    flex: none;
     display: flex;
-    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 8px 12px;
-    margin-bottom: 10px;
+    gap: 6px;
+    margin-bottom: 4px;
   }
-  .card-title-wrap { min-width: 0; flex: 1 1 200px; }
-  .card h3 {
+  .vc-tw { min-width: 0; flex: 1 1 auto; }
+  .vc-title {
     margin: 0;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--navy);
-    line-height: 1.3;
-  }
-  .card-sub {
-    margin: 2px 0 0;
-    font-size: 12px;
-    color: var(--faint);
-  }
-  .card-controls {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .drill-bar {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-bottom: 8px;
-    padding: 5px 8px;
-    background: var(--raised);
-    border: 1px solid var(--rule);
-    border-radius: var(--radius-chip);
-    font-size: 12px;
-  }
-  .crumb {
-    color: var(--muted);
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    flex-wrap: wrap;
-  }
-  .crumb b { color: var(--navy); font-weight: 600; }
-  .mini-btn {
-    height: 24px;
-    padding: 0 8px;
-    border-radius: var(--radius-chip);
-    border: 1px solid var(--control);
-    background: var(--surface);
-    color: var(--text);
     font-size: 11.5px;
-    font-weight: 500;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
+    font-weight: 700;
+    color: #201F1E;
+    line-height: 1.25;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .mini-btn:hover { background: var(--active); border-color: var(--accent); }
-  .mini-btn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .mini-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-  .seg {
+  .vc-sub {
+    font-size: 10.5px;
+    color: var(--faint);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .vc-ctrls {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex: none;
+  }
+  .bm-group {
     display: inline-flex;
-    background: var(--raised);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-control);
-    padding: 2px;
-    gap: 2px;
+    background: #F3F2F1;
+    border: 1px solid #D1D1D1;
+    border-radius: 2px;
+    padding: 1px;
+    gap: 1px;
   }
-  .seg button {
+  .bm-btn {
     border: 0;
     background: transparent;
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 500;
-    height: 24px;
-    padding: 0 9px;
-    border-radius: var(--radius-chip);
+    color: #323130;
+    font-size: 10px;
+    font-weight: 600;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 1px;
     cursor: pointer;
     white-space: nowrap;
   }
-  .seg button.on { background: var(--surface); color: var(--navy); font-weight: 600; border: 1px solid var(--border); }
-  .pivot-selects {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .pivot-selects select {
-    height: 28px;
-    border: 1px solid var(--control);
-    border-radius: var(--radius-chip);
-    background: var(--surface);
-    color: var(--text);
-    font-size: 12px;
-    padding: 0 6px;
-  }
-
-  .chart-box {
-    position: relative;
-    height: 270px;
-    width: 100%;
-    flex: 1 1 auto;
-    min-height: 230px;
-  }
-  .chart-box.short { height: 225px; min-height: 210px; }
-  .chart-box.tall { height: 300px; min-height: 260px; }
-
-  /* ===== Forecast Summary Band ===== */
-  .section-divider {
-    margin: 22px 0 12px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 6px 16px;
-  }
-  .section-divider h3 {
-    margin: 0;
-    font-size: 16px;
+  .bm-btn.on { background: var(--theme-main); color: #FFFFFF; }
+  .dr-btn {
+    height: 20px;
+    padding: 0 5px;
+    font-size: 10px;
     font-weight: 600;
-    color: var(--navy);
+    border: 1px solid #C8C6C4;
+    border-radius: 2px;
+    background: #FFFFFF;
+    color: #323130;
+    cursor: pointer;
+    white-space: nowrap;
   }
-  .section-divider span {
-    font-size: 12.5px;
+  .dr-btn:hover { background: var(--theme-soft); border-color: var(--theme-main); }
+  .dr-btn.on { background: var(--theme-main); border-color: var(--theme-main); color: #FFFFFF; }
+  .dr-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+  .pv-sel {
+    height: 20px;
+    font-size: 10.5px;
+    border: 1px solid #C8C6C4;
+    border-radius: 2px;
+    background: #FFFFFF;
+    color: #201F1E;
+    padding: 0 3px;
+  }
+  .vc-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .vc-body.scroll { overflow: auto; }
+  .vc-body canvas { width: 100% !important; height: 100% !important; }
+  .vc-empty {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-size: 11.5px;
     color: var(--faint);
+    border: 1px dashed #C8C6C4;
   }
-  .anomaly-strip {
-    margin-top: 10px;
-    padding: 9px 12px;
-    background: var(--raised);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-control);
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.5;
+  .anom-note {
+    flex: none;
+    margin-top: 3px;
+    font-size: 10.5px;
+    color: #A4262C;
+    background: #FDE7E9;
+    padding: 2px 6px;
+    border-radius: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .anomaly-strip strong { color: var(--navy); }
 
-  /* ===== Clean Rules-Only Tables (No Zebra, No Header Band) ===== */
-  .tbl-wrap {
-    overflow: auto;
-    max-height: 330px;
-    width: 100%;
-  }
-  table {
-    border-collapse: collapse;
-    width: 100%;
-    font-size: 13px;
-  }
-  th {
+  /* ===== Power BI Clean Table ===== */
+  .vis-grid.cols-3 table.pbi-tbl, .vis-card table.pbi-tbl { font-size: 10.2px; }
+  .vis-grid.cols-3 table.pbi-tbl th, .vis-grid.cols-3 table.pbi-tbl td { padding: 3px 3.5px; font-size: 9.8px; }
+  .vis-grid.cols-3 table.pbi-tbl td:first-child { max-width: 78px; }
+  table.pbi-tbl { border-collapse: collapse; width: 100%; font-size: 10.5px; }
+  table.pbi-tbl th {
     position: sticky;
     top: 0;
     z-index: 2;
-    background: var(--surface);
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 600;
-    padding: 8px 9px;
-    border-bottom: 1px solid var(--control);
+    background: #FFFFFF;
+    color: #323130;
+    font-weight: 700;
+    font-size: 10px;
+    padding: 3.5px 4.5px;
+    border-bottom: 2px solid var(--theme-main);
     text-align: right;
     white-space: nowrap;
   }
-  th:first-child, td:first-child { text-align: left; }
-  th.center, td.center { text-align: center; }
-  td {
-    padding: 8px 9px;
-    border-bottom: 1px solid var(--rule);
+  table.pbi-tbl th:first-child, table.pbi-tbl td:first-child { text-align: left; }
+  table.pbi-tbl th.c, table.pbi-tbl td.c { text-align: center; }
+  table.pbi-tbl td {
+    padding: 3px 4.5px;
+    border-bottom: 1px solid #EDEBE9;
     text-align: right;
-    white-space: nowrap;
     font-variant-numeric: tabular-nums;
-    color: var(--text);
+    white-space: nowrap;
+    color: #201F1E;
   }
-  td:first-child { font-weight: 500; color: var(--navy); max-width: 240px; overflow: hidden; text-overflow: ellipsis; }
-  tr.click { cursor: pointer; }
-  tr.click:hover td { background: #F4F8FD; }
-  tr.dim td { opacity: 0.35; }
-  tr.sel td { background: var(--active); font-weight: 600; }
-  td.bad { color: var(--negative); font-weight: 600; }
-  td.good { color: var(--positive); font-weight: 600; }
+  table.pbi-tbl td:first-child {
+    max-width: 170px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 600;
+    color: #323130;
+  }
+  table.pbi-tbl tr.click { cursor: pointer; }
+  table.pbi-tbl tr.click:hover td { background: var(--theme-soft); }
+  table.pbi-tbl tr.sel td { background: var(--theme-soft); font-weight: 700; }
+  table.pbi-tbl tr.dim td { opacity: 0.35; }
+  table.pbi-tbl td.bad { color: var(--neg); font-weight: 700; }
+  table.pbi-tbl td.good { color: var(--pos); font-weight: 700; }
   .pill {
     display: inline-block;
-    padding: 2px 8px;
+    padding: 1px 6px;
     border-radius: 999px;
-    font-size: 11.5px;
-    font-weight: 500;
-    white-space: nowrap;
+    font-size: 10px;
+    font-weight: 700;
   }
-  .pill.pos { background: var(--pill-pos-bg); color: var(--pill-pos-ink); }
-  .pill.neg { background: var(--pill-neg-bg); color: var(--pill-neg-ink); }
-  .pill.warn { background: var(--pill-warn-bg); color: var(--pill-warn-ink); }
-  .dt-btn {
-    border: 1px solid var(--control);
-    background: var(--surface);
-    color: var(--accent);
-    border-radius: var(--radius-chip);
-    width: 24px;
-    height: 24px;
+  .pill.pos { background: var(--pos-bg); color: var(--pos); }
+  .pill.neg { background: var(--neg-bg); color: var(--neg); }
+  .pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .dt-ic {
+    width: 19px;
+    height: 19px;
     padding: 0;
+    font-size: 10.5px;
+    border: 1px solid #C8C6C4;
+    border-radius: 2px;
+    background: #FFFFFF;
+    color: var(--theme-main);
+    cursor: pointer;
     display: inline-grid;
     place-items: center;
-    cursor: pointer;
-    font-size: 12px;
   }
-  .dt-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .dt-ic:hover { background: var(--theme-main); color: #FFFFFF; border-color: var(--theme-main); }
 
-  .empty {
-    color: var(--faint);
-    text-align: center;
-    padding: 36px 12px;
-    border: 1px dashed var(--control);
-    border-radius: var(--radius-control);
-    font-size: 13px;
-  }
-  .foot-note {
-    margin-top: 16px;
-    padding-top: 10px;
-    border-top: 1px solid var(--rule);
-    font-size: 12px;
-    color: var(--faint);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 6px 16px;
-  }
-
-  /* ===== Index / Executive Overview Page ===== */
-  .storyline-strip {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+  /* ===== Bottom ĐIỂM CHÍNH Bar inside Canvas ===== */
+  .cv-foot {
+    flex: none;
+    height: 29px;
+    background: var(--theme-soft);
     border: 1px solid var(--border);
-    border-radius: var(--radius-card);
-    background: var(--surface);
-    margin-bottom: 18px;
-    overflow: hidden;
-  }
-  .sl-step {
-    padding: 13px 14px;
-    border-right: 1px solid var(--rule);
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    cursor: pointer;
-    background: var(--surface);
-    text-align: left;
-    border-top: 0;
-    border-left: 0;
-    border-bottom: 0;
-  }
-  .sl-step:last-child { border-right: 0; }
-  .sl-step:hover { background: var(--raised); }
-  .sl-step-num {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    font-weight: 500;
-    color: var(--accent);
-  }
-  .sl-step-title {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--navy);
-  }
-  .sl-step-val {
-    font-size: 19px;
-    font-weight: 600;
-    color: var(--text);
-    font-variant-numeric: tabular-nums;
-  }
-  .sl-step-val.bad { color: var(--negative); }
-  .sl-step-val.good { color: var(--positive); }
-  .sl-step-desc {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.42;
-  }
-
-  .index-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-    margin-bottom: 20px;
-  }
-  .dash-card {
-    border: 1px solid var(--border);
-    border-top: 4px solid #163A70;
-    border-radius: var(--radius-card);
-    background: var(--surface);
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    cursor: pointer;
-    text-align: left;
-  }
-  .dash-card[data-role="bh"] { border-top-color: #B45309; }
-  .dash-card[data-role="vc"] { border-top-color: #0F5E5B; }
-  .dash-card[data-role="kt"] { border-top-color: #165B43; }
-  .dash-card[data-role="bh"] .dc-code { background: #FFF4EC; color: #B45309; }
-  .dash-card[data-role="vc"] .dc-code { background: #E6F6F4; color: #0F5E5B; }
-  .dash-card[data-role="kt"] .dc-code { background: #ECFDF5; color: #165B43; }
-  .dash-card:hover { border-color: var(--theme-accent); background: #FAFDFE; }
-  .dc-top {
+    border-radius: 3px;
+    padding: 0 10px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 8px;
-  }
-  .dc-code {
-    font-family: var(--mono);
     font-size: 11.5px;
-    font-weight: 500;
-    color: var(--accent);
-    background: var(--accent-soft);
-    padding: 2px 7px;
-    border-radius: var(--radius-chip);
+    color: #201F1E;
+    min-width: 0;
   }
-  .dc-role { font-size: 11.5px; color: var(--faint); }
-  .dc-title {
-    font-size: 14.5px;
+  .cv-foot-pill {
+    flex: none;
+    background: var(--theme-main);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+  }
+  .cv-foot-txt {
     font-weight: 600;
-    color: var(--navy);
-    line-height: 1.3;
-  }
-  .dc-kpi {
-    font-size: 20px;
-    font-weight: 600;
-    color: var(--text);
-    font-variant-numeric: tabular-nums;
-  }
-  .dc-kpi small {
-    display: block;
-    font-size: 11.5px;
-    font-weight: 400;
-    color: var(--faint);
-    margin-top: 1px;
-  }
-  .dc-story {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.45;
-    flex: 1 1 auto;
-  }
-  .dc-open {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--accent);
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-  }
-
-  .matrix-box {
-    border: 1px solid var(--border);
-    border-radius: var(--radius-card);
-    padding: 14px 16px;
-    background: var(--surface);
-  }
-  .matrix-btn {
-    border: 1px solid var(--border);
-    background: var(--raised);
-    color: var(--navy);
-    font-family: var(--mono);
-    font-size: 11.5px;
-    font-weight: 500;
-    padding: 3px 8px;
-    border-radius: var(--radius-chip);
-    cursor: pointer;
-    margin: 2px;
-  }
-  .matrix-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-  /* ===== Rich Power BI Report-Page Tooltip ===== */
-  #bi-tooltip {
-    position: fixed;
-    pointer-events: none;
-    z-index: 90;
-    background: var(--surface);
-    border: 1px solid var(--control);
-    border-radius: var(--radius-card);
-    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
-    padding: 10px 12px;
-    width: 248px;
-    opacity: 0;
-    transition: opacity 0.08s ease;
-  }
-  #bi-tooltip.show { opacity: 1; }
-  .tt-head {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--navy);
-    margin-bottom: 2px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .tt-dim {
-    font-size: 11.5px;
-    color: var(--faint);
-    margin-bottom: 7px;
-    padding-bottom: 5px;
-    border-bottom: 1px solid var(--rule);
-  }
-  .tt-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 12px;
-    padding: 2px 0;
+  .cv-foot-tip {
+    margin-left: auto;
+    font-size: 10.5px;
     color: var(--muted);
-  }
-  .tt-row b { color: var(--text); font-variant-numeric: tabular-nums; font-weight: 600; }
-  .tt-row b.bad { color: var(--negative); }
-  .tt-row b.good { color: var(--positive); }
-  .tt-hint {
-    margin-top: 6px;
-    padding-top: 5px;
-    border-top: 1px solid var(--rule);
-    font-size: 11.5px;
-    color: var(--accent);
+    white-space: nowrap;
+    flex: none;
   }
 
-  /* ===== Drill-Through Slide-Over Drawer ===== */
-  .drawer-backdrop {
+  /* ===== Right Docked Power BI Smart Narrative (Storytelling Pane) ===== */
+  .pbi-story-pane {
+    width: 274px;
+    flex: none;
+    background: #FFFFFF;
+    border-left: 1px solid #C8C6C4;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 10px;
+    gap: 8px;
+  }
+  .pbi-story-pane.hidden { display: none; }
+  .sp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #EDEBE9;
+  }
+  .sp-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #201F1E;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sp-live {
+    font-size: 10px;
+    font-weight: 700;
+    color: #107C10;
+    background: #DFF6DD;
+    padding: 1px 5px;
+    border-radius: 2px;
+  }
+  .sp-close {
+    border: 0;
+    background: none;
+    font-size: 15px;
+    line-height: 1;
+    color: #605E5C;
+    cursor: pointer;
+    padding: 2px 5px;
+  }
+  .sp-card {
+    background: #FAF9F8;
+    border: 1px solid #E1DFDD;
+    border-left: 3.5px solid #1D3B78;
+    border-radius: 3px;
+    padding: 8px 10px;
+  }
+  .sp-card.c2 { border-left-color: #0F6B68; }
+  .sp-card.c3 { border-left-color: #B4430E; }
+  .sp-card.c4 { border-left-color: #15803D; }
+  .sp-k {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #1D3B78;
+    margin-bottom: 4px;
+  }
+  .sp-card.c2 .sp-k { color: #0F6B68; }
+  .sp-card.c3 .sp-k { color: #B4430E; }
+  .sp-card.c4 .sp-k { color: #15803D; }
+  .sp-p { margin: 0; font-size: 12px; line-height: 1.45; color: #323130; }
+  .sp-ul { margin: 0; padding-left: 14px; font-size: 12px; line-height: 1.45; color: #323130; }
+  .sp-ul li { margin-bottom: 4px; }
+  .sp-ul li:last-child { margin-bottom: 0; }
+  .sp-next {
+    margin-top: auto;
+    width: 100%;
+    height: 30px;
+    border: 1px solid var(--theme-main);
+    border-radius: 2px;
+    background: var(--theme-main);
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .sp-next:hover { opacity: 0.92; }
+
+  /* ===== 3. Power BI Bottom Page Tabs Bar (34px) ===== */
+  .pbi-tabs {
+    height: 34px;
+    flex: none;
+    background: #F3F2F1;
+    border-top: 1px solid #C8C6C4;
+    padding: 0 8px;
+    display: flex;
+    align-items: stretch;
+    gap: 1px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .pbi-tab {
+    border: 0;
+    border-right: 1px solid #E1DFDD;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    padding: 0 10px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #323130;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex: none;
+  }
+  .pbi-tab:hover { background: #EDEBE9; }
+  .pbi-tab.on {
+    background: #FFFFFF;
+    color: var(--theme-main);
+    font-weight: 700;
+    border-bottom-color: var(--theme-main);
+  }
+  .tab-dot { width: 6px; height: 6px; border-radius: 50%; flex: none; }
+  .pbi-page-num {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    font-size: 11px;
+    color: #605E5C;
+    white-space: nowrap;
+    flex: none;
+  }
+
+  /* ===== Index Overview Cover (fits 1 screen) ===== */
+  .idx-story {
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .idx-st {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-top: 3px solid #1D3B78;
+    border-radius: 3px;
+    padding: 7px 9px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .idx-st:nth-child(2) { border-top-color: #B4430E; }
+  .idx-st:nth-child(3) { border-top-color: #D13438; }
+  .idx-st:nth-child(4) { border-top-color: #0F6B68; }
+  .idx-st:nth-child(5) { border-top-color: #165B43; }
+  .idx-st:hover { background: #F8FAFC; }
+  .idx-st small { display: block; font-size: 10px; font-weight: 700; color: var(--muted); }
+  .idx-st strong { display: block; font-size: 17px; color: #201F1E; font-variant-numeric: tabular-nums; margin: 1px 0; }
+  .idx-st strong.bad { color: var(--neg); }
+  .idx-st strong.good { color: var(--pos); }
+  .idx-st span { display: block; font-size: 10.5px; color: var(--muted); line-height: 1.3; }
+
+  .idx-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .idx-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-left: 4px solid #1D3B78;
+    border-radius: 3px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    cursor: pointer;
+    min-width: 0;
+  }
+  .idx-card[data-role="bh"] { border-left-color: #B4430E; }
+  .idx-card[data-role="vc"] { border-left-color: #0F6B68; }
+  .idx-card[data-role="kt"] { border-left-color: #165B43; }
+  .idx-card:hover { background: #F8FAFC; border-color: #8A8886; }
+  .idx-c-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+  .idx-code { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 2px; background: #EAF1FB; color: #1D3B78; }
+  .idx-card[data-role="bh"] .idx-code { background: #FFF1E8; color: #B4430E; }
+  .idx-card[data-role="vc"] .idx-code { background: #E6F5F4; color: #0F6B68; }
+  .idx-card[data-role="kt"] .idx-code { background: #EAF7EF; color: #165B43; }
+  .idx-role { font-size: 10.5px; color: var(--faint); }
+  .idx-name { font-size: 13px; font-weight: 700; color: #201F1E; margin: 4px 0 2px; }
+  .idx-kpi { font-size: 19px; font-weight: 700; color: #1D3B78; font-variant-numeric: tabular-nums; }
+  .idx-card[data-role="bh"] .idx-kpi { color: #B4430E; }
+  .idx-card[data-role="vc"] .idx-kpi { color: #0F6B68; }
+  .idx-card[data-role="kt"] .idx-kpi { color: #165B43; }
+  .idx-kpi small { display: block; font-size: 10.5px; font-weight: 400; color: var(--faint); }
+  .idx-desc { font-size: 11px; color: var(--muted); line-height: 1.35; margin: 4px 0; }
+  .idx-open { font-size: 11px; font-weight: 700; color: var(--theme-main); }
+
+  .idx-matrix {
+    flex: none;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 6px 10px;
+  }
+  .mx-btn {
+    border: 1px solid #C8C6C4;
+    background: #F3F2F1;
+    color: #201F1E;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 2px;
+    cursor: pointer;
+    margin: 0 2px;
+  }
+  .mx-btn:hover { background: var(--theme-main); color: #FFFFFF; border-color: var(--theme-main); }
+
+  /* ===== Power BI Report-Page Tooltip ===== */
+  #bi-tooltip {
+    position: fixed;
+    pointer-events: none;
+    z-index: 95;
+    background: #252423;
+    color: #FFFFFF;
+    border-radius: 3px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    padding: 8px 10px;
+    width: 232px;
+    opacity: 0;
+    transition: opacity 0.06s;
+  }
+  #bi-tooltip.show { opacity: 1; }
+  .tt-head { font-size: 12px; font-weight: 700; color: #FFFFFF; }
+  .tt-dim { font-size: 10px; color: #C8C6C4; margin-bottom: 5px; padding-bottom: 4px; border-bottom: 1px solid #484644; }
+  .tt-row { display: flex; justify-content: space-between; font-size: 11px; padding: 1.5px 0; color: #E1DFDD; }
+  .tt-row b { color: #FFFFFF; font-variant-numeric: tabular-nums; }
+  .tt-row b.bad { color: #F79A9E; }
+  .tt-row b.good { color: #9FD89F; }
+  .tt-hint { margin-top: 4px; padding-top: 4px; border-top: 1px solid #484644; font-size: 10px; color: #F2C811; }
+
+  /* ===== Power BI Drill-Through Modal Page ===== */
+  .dt-backdrop {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.36);
-    z-index: 80;
+    background: rgba(0, 0, 0, 0.42);
+    z-index: 85;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
   }
-  .drawer-backdrop.open { display: flex; justify-content: flex-end; }
-  .drawer-panel {
-    width: min(920px, 100vw);
-    height: 100%;
-    background: var(--surface);
-    border-left: 1px solid var(--border);
-    box-shadow: -8px 0 32px rgba(15, 23, 42, 0.14);
+  .dt-backdrop.open { display: flex; }
+  .dt-sheet {
+    width: min(1040px, 100%);
+    max-height: 92vh;
+    background: var(--canvas-bg);
+    border: 1px solid #8A8886;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
     display: flex;
     flex-direction: column;
     overflow: hidden;
   }
-  .drawer-body .kpi-strip {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .dt-head {
+    background: #1D3B78;
+    color: #FFFFFF;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: 10px;
   }
-  .drawer-body .kpi-strip .kpi-cell:nth-child(-n+3) {
-    border-bottom: 1px solid var(--border);
-  }
-  .drawer-body .kpi-strip .kpi-cell:nth-child(3n) {
-    border-right: 1px solid var(--border);
-  }
-  .drawer-head {
-    padding: 16px 20px;
-    border-bottom: 1px solid #0F2A4A;
-    background: #163A70;
-    color: #FFFFFF;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .drawer-head h3 {
-    margin: 2px 0 0;
-    font-size: 19px;
-    font-weight: 600;
-    color: #FFFFFF;
-  }
-  .drawer-sub {
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.85);
-    margin-top: 2px;
-  }
-  .drawer-head .btn-ghost {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: rgba(255, 255, 255, 0.4);
-    color: #FFFFFF;
-  }
-  .drawer-head .btn-ghost:hover { background: rgba(255, 255, 255, 0.24); }
-  .drawer-body .card:nth-child(1) { border-top: 3px solid #163A70; }
-  .drawer-body .card:nth-child(2) { border-top: 3px solid #0F766E; }
-  .drawer-body .card:nth-child(3) { border-top: 3px solid #C2410C; }
-  .drawer-body {
-    padding: 18px 20px 28px;
-    overflow-y: auto;
-    flex: 1 1 auto;
-  }
-  .drawer-insight {
-    margin-top: 14px;
-    padding: 12px 14px;
-    background: var(--accent-soft);
-    border: 1px solid #C6DCF2;
-    border-radius: var(--radius-card);
-    font-size: 13px;
-    color: var(--navy);
-    line-height: 1.5;
-  }
+  .dt-head h3 { margin: 1px 0 0; font-size: 16px; font-weight: 700; color: #FFFFFF; }
+  .dt-head small { font-size: 11px; color: rgba(255, 255, 255, 0.85); }
+  .dt-tag { display: inline-block; font-size: 10px; font-weight: 700; background: rgba(255, 255, 255, 0.2); padding: 1px 6px; border-radius: 2px; }
+  .dt-body { padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  .dt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .dt-chart { background: #FFFFFF; border: 1px solid var(--border); border-top: 3px solid #1D3B78; border-radius: 3px; padding: 8px 10px; }
+  .dt-chart.wide { grid-column: 1 / -1; }
+  .dt-chart.c2 { border-top-color: #0F6B68; }
+  .dt-chart.c3 { border-top-color: #B4430E; }
+  .dt-chart h4 { margin: 0; font-size: 12px; font-weight: 700; }
+  .dt-chart p { margin: 1px 0 6px; font-size: 10.5px; color: var(--faint); }
+  .dt-cv-box { position: relative; height: 210px; }
+  .dt-insight { background: #EAF1FB; border: 1px solid #C7DCF4; border-left: 3.5px solid #1D3B78; padding: 8px 10px; font-size: 12px; color: #201F1E; }
 
-  /* ===== Responsive (Tablet & Mobile Fold) ===== */
-  @media (max-width: 1180px) {
-    .storyline-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .sl-step { border-bottom: 1px solid var(--rule); }
-    .index-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .story-col { border-bottom: 1px solid var(--border); }
+  #loading { padding: 70px 20px; text-align: center; color: var(--muted); font-size: 13px; }
+
+  /* ===== Responsive Tablet & Mobile ===== */
+  @media (max-width: 1179px) {
+    body { overflow: auto; height: auto; min-height: 100vh; }
+    .pbi-body { overflow: visible; flex-direction: column; }
+    .pbi-desk { overflow: visible; }
+    .pbi-canvas { min-height: 0; }
+    .pbi-story-pane { width: 100%; border-left: 0; border-top: 1px solid #C8C6C4; }
+    .vis-grid, .vis-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 260px; }
+    .cv-pills { display: none; }
+    .cv-foot-tip { display: none; }
+    .idx-story { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .idx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  .workspace.no-side ~ .topbar .btn-filter-mobile,
-  body.on-index .btn-filter-mobile { display: none !important; }
-  @media (max-width: 900px) {
-    .brand-scope { display: none; }
-    .btn-filter-mobile { display: inline-flex; }
-    .workspace { padding: 8px; }
-    .pane-hint { display: none; }
-    aside.filters-pane { display: none; }
-    aside.filters-pane.mobile-open {
-      display: flex;
-      position: fixed;
-      inset: 0 auto 0 0;
-      width: min(320px, 90vw);
-      max-height: 100vh;
-      overflow-y: auto;
-      background: var(--ground);
-      border-right: 1px solid var(--control);
-      box-shadow: 8px 0 28px rgba(15, 23, 42, 0.22);
-      z-index: 70;
-      padding: 14px;
-      border-radius: 0;
-    }
-    aside.filters-pane.mobile-open .slicers-row { grid-template-columns: 1fr; }
-    .pane-close { display: inline-flex; align-items: center; }
-    main.sheet { padding: 0; }
-    .grid { grid-template-columns: minmax(0, 1fr); }
-    .chart-box { height: 240px; min-height: 220px; }
-    .storyline-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .storyline-strip .sl-step:last-child { grid-column: 1 / -1; border-bottom: 0; }
-    .index-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .drawer-body .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .topbar { height: auto; min-height: 50px; padding: 8px 12px; flex-wrap: wrap; }
-    .brand-title { font-size: 14.5px; }
-    .btn-ghost span.lbl-hide-sm { display: none; }
-    .topnav { flex-wrap: wrap; padding: 4px 12px; gap: 2px 4px; overflow-x: visible; }
-    .topnav button { height: 34px; padding: 0 8px; font-size: 12.5px; }
-    .page-head { padding: 14px; }
-    .key-takeaway { flex-direction: column; align-items: flex-start; gap: 6px; }
-  }
-  @media (max-width: 620px) {
-    .storyline-strip { grid-template-columns: minmax(0, 1fr); }
-    .index-grid { grid-template-columns: minmax(0, 1fr); }
-    .story-grid { grid-template-columns: minmax(0, 1fr); }
-    .story-col { border-right: 0; }
-  }
-  @media (max-width: 520px) {
-    .kpi-val { font-size: 20px; }
-    .page-head h2 { font-size: 19px; }
+  @media (max-width: 760px) {
+    .pbi-scope, .pbi-sep, .pbi-btn span.hide-sm { display: none; }
+    .cv-head { height: auto; padding: 7px 10px; flex-wrap: wrap; }
+    .sl-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vis-grid, .vis-grid.cols-3 { grid-template-columns: 1fr; grid-auto-rows: 250px; }
+    .idx-story { grid-template-columns: 1fr; }
+    .idx-grid { grid-template-columns: 1fr; }
+    .dt-grid { grid-template-columns: 1fr; }
+    .pbi-page-num { display: none; }
+    .cv-foot { height: auto; padding: 6px 8px; }
+    .cv-foot-txt { white-space: normal; }
   }
 </style>
 </head>
-<body>
+<body data-role="ce">
 
-<header class="topbar">
-  <div class="brand">
-    <div class="brand-mark" aria-hidden="true">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="12" width="4" height="9" rx="1"></rect>
-        <rect x="10" y="7" width="4" height="14" rx="1"></rect>
-        <rect x="17" y="3" width="4" height="18" rx="1"></rect>
-      </svg>
-    </div>
-    <h1 class="brand-title">Olist BI · Kho dữ liệu &amp; Kinh doanh thông minh</h1>
-    <span class="brand-scope">Nhóm 2 · Brazil 2016–2018 · BRL</span>
+<header class="pbi-top">
+  <div class="pbi-brand">
+    <div class="pbi-logo" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h1 class="pbi-title">Power BI · Olist Brazil DWH (Nhóm 2)</h1>
+    <span class="pbi-sep">|</span>
+    <span class="pbi-scope">2016–2018 · Đơn vị: BRL</span>
   </div>
-  <div class="topbar-actions">
-    <button type="button" class="btn-filter-mobile" id="btnFilterMobile" aria-label="Mở bộ lọc">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
-      <span>Bộ lọc</span>
+  <div class="pbi-top-actions">
+    <button type="button" class="pbi-btn on" id="btnStoryPane" aria-pressed="true">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+      <span class="hide-sm">Storytelling</span>
     </button>
-    <button type="button" class="btn-ghost on" id="btnToggleStory" aria-pressed="true">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-      <span class="lbl-hide-sm">Storytelling</span>
-    </button>
-    <a class="btn-primary-link" href="../index.html">
-      <span>Mục 11: Lakehouse &amp; AI</span>
-      <span aria-hidden="true">↗</span>
+    <a class="pbi-btn primary" href="../index.html">
+      <span>Mục 11: Lakehouse &amp; AI ↗</span>
     </a>
   </div>
 </header>
 
-<nav class="topnav" id="nav" aria-label="Danh mục dashboard"></nav>
+<div id="loading">Đang nạp mô hình dữ liệu Power BI (Olist: 112.101 bán hàng · 99.441 đơn · 99.224 đánh giá · 103.877 thanh toán)…</div>
 
-<div id="loading">
-  <div>Đang nạp kho dữ liệu Olist (112.101 dòng bán hàng · 99.441 đơn · 99.224 đánh giá · 103.877 thanh toán)…</div>
-  <div class="loading-bar"><div class="loading-fill"></div></div>
+<div class="pbi-body" id="pbiBody" hidden>
+  <div class="pbi-desk">
+    <div class="pbi-canvas" id="canvas"></div>
+  </div>
+  <aside class="pbi-story-pane" id="storyPane" aria-label="Câu chuyện dữ liệu (Smart Narrative)"></aside>
 </div>
 
-<div class="workspace no-side" id="wrap" hidden>
-  <aside class="filters-pane" id="side" aria-label="Bộ lọc dữ liệu"></aside>
-  <main class="sheet" id="main"></main>
-</div>
+<footer class="pbi-tabs" id="pbiTabs" role="tablist" aria-label="Các trang báo cáo Power BI"></footer>
 
 <div id="bi-tooltip" role="tooltip" aria-hidden="true"></div>
 
-<div class="drawer-backdrop" id="drillBackdrop" role="dialog" aria-modal="true" aria-labelledby="drillTitle">
-  <div class="drawer-panel">
-    <div class="drawer-head">
+<div class="dt-backdrop" id="drillBackdrop" role="dialog" aria-modal="true" aria-labelledby="drillTitle">
+  <div class="dt-sheet">
+    <div class="dt-head">
       <div>
-        <div class="code-tag" id="drillTag">DRILL-THROUGH</div>
+        <span class="dt-tag" id="drillTag">DRILL-THROUGH</span>
         <h3 id="drillTitle">Chi tiết đối tượng</h3>
-        <div class="drawer-sub" id="drillSub"></div>
+        <small id="drillSub"></small>
       </div>
-      <button type="button" class="btn-ghost" id="btnCloseDrill">← Quay lại dashboard</button>
+      <button type="button" class="pbi-btn" id="btnCloseDrill">← Quay lại báo cáo</button>
     </div>
-    <div class="drawer-body" id="drillBody"></div>
+    <div class="dt-body" id="drillBody"></div>
   </div>
 </div>
 
 <script src="chart.umd.min.js"></script>
 <script src="data.js"></script>
 <script>
-// ======================================================================= 0. NỀN TẢNG, MÀU SẮC, ICON
-const C_BLUE = '#1D5FA8';
-const C_NAVY = '#163A70';
-const C_BLUE_MID = '#3B82C4';
-const C_BLUE_LIGHT = '#93BFE5';
-const C_AMBER = '#D97706';
-const C_GREEN = '#15803D';
-const C_RED = '#C4242A';
-const C_SLATE = '#475569';
-const PALETTE = ['#1D5FA8', '#0F766E', '#D97706', '#2563EB', '#DC2626', '#475569', '#0284C7', '#15803D', '#B45309', '#64748B'];
+// ======================================================================= 0. NỀN TẢNG POWER BI
+const C_BLUE = '#118DFF';
+const C_NAVY = '#1D3B78';
+const C_BLUE_MID = '#1D5FA8';
+const C_BLUE_LIGHT = '#8AB4E8';
+const C_AMBER = '#E66C37';
+const C_GREEN = '#107C10';
+const C_RED = '#D13438';
+const PALETTE = ['#118DFF', '#12239E', '#E66C37', '#0F766E', '#6B007B', '#E044A7', '#744EC2', '#D9B300', '#475569', '#107C10'];
+const PBI_SERIES = ['#1D5FA8', '#0F766E', '#E66C37', '#12239E', '#D13438', '#475569', '#118DFF', '#107C10', '#B45309', '#605E5C'];
+
 const ROLE_THEME = {
-  ce: { main: '#163A70', chart: '#1D5FA8', chart2: '#D97706', light: '#93BFE5', rgb: '22,58,112' },
-  bh: { main: '#B45309', chart: '#C2410C', chart2: '#1D5FA8', light: '#FDBA74', rgb: '180,83,9' },
-  vc: { main: '#0F5E5B', chart: '#0F766E', chart2: '#D97706', light: '#5EEAD4', rgb: '15,94,91' },
-  kt: { main: '#165B43', chart: '#15803D', chart2: '#1D5FA8', light: '#86EFAC', rgb: '22,91,67' }
+  ce: { main: '#1D3B78', chart: '#1D5FA8', chart2: '#E66C37', light: '#8AB4E8', rgb: '29,59,120' },
+  bh: { main: '#B4430E', chart: '#C2410C', chart2: '#118DFF', light: '#F7B78A', rgb: '180,67,14' },
+  vc: { main: '#0F6B68', chart: '#0F766E', chart2: '#E66C37', light: '#7FD4CF', rgb: '15,107,104' },
+  kt: { main: '#165B43', chart: '#15803D', chart2: '#118DFF', light: '#86D9A5', rgb: '22,91,67' }
 };
 const pageRole = idx => {
   if (idx < 0) return 'ce';
@@ -1363,30 +1027,30 @@ const pageRole = idx => {
 const curTheme = () => ROLE_THEME[pageRole(activePage)];
 const NAMED = {
   'Đúng hạn': '#0F766E',
-  'Trễ hạn': '#C4242A',
-  'Chưa giao / không giao': '#94A3B8'
+  'Trễ hạn': '#D13438',
+  'Chưa giao / không giao': '#A19F9D'
 };
 
 const ICONS = {
-  grid: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>',
-  trend: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>',
-  cal: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>',
-  layers: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>',
-  store: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>',
-  users: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>',
-  truck: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>',
-  star: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>',
-  card: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="4" width="22" height="16" rx="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>',
-  filter: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>'
+  grid: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>',
+  trend: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>',
+  cal: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="1"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>',
+  layers: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>',
+  store: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>',
+  users: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>',
+  truck: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>',
+  star: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>',
+  card: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="1"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>'
 };
 
-Chart.defaults.font.family = '"IBM Plex Sans", "Segoe UI", system-ui, sans-serif';
-Chart.defaults.font.size = 12;
-Chart.defaults.color = '#475569';
+Chart.defaults.font.family = '"Segoe UI", Arial, sans-serif';
+Chart.defaults.font.size = 10.5;
+Chart.defaults.color = '#605E5C';
 Chart.defaults.animation = false;
-Chart.defaults.plugins.legend.labels.boxWidth = 10;
-Chart.defaults.plugins.legend.labels.boxHeight = 10;
-Chart.defaults.plugins.legend.labels.padding = 12;
+Chart.defaults.plugins.legend.labels.boxWidth = 8;
+Chart.defaults.plugins.legend.labels.boxHeight = 8;
+Chart.defaults.plugins.legend.labels.padding = 8;
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
 
 const FULL = '01/2017–08/2018 (đủ dữ liệu)';
 const OUTP = 'Ngoài giai đoạn (dữ liệu thưa)';
@@ -1839,9 +1503,9 @@ const PAGES = [
           return {
             labels: lab,
             series: [
-              { name: 'Doanh thu (BRL)', values: lab.map(l => val[l]) },
-              { name: 'Thường đạt (TB 6T)', values: lab.map(l => u[l]) },
-              { name: '% so với thường đạt', values: lab.map(l => val[l] / u[l] - 1) }
+              { name: 'Doanh thu', values: lab.map(l => val[l]) },
+              { name: 'Thường đạt', values: lab.map(l => u[l]) },
+              { name: '% Lệch', values: lab.map(l => val[l] / u[l] - 1) }
             ]
           };
         }
@@ -2267,7 +1931,11 @@ const PAGES = [
           { field: 'region', label: 'Vùng' },
           { field: 'state_name', label: 'Bang' }
         ],
-        build: (v, lvlField, extra) => ser('O', lvlField, where('O', 'deliv', getRowsWithExtra('O', v, [], extra)), ix => avg('O', 'delay', ix), 'desc')
+        build: (v, lvlField, extra) => {
+          const r = ser('O', lvlField, where('O', 'deliv', getRowsWithExtra('O', v, [], extra)), ix => avg('O', 'delay', ix), 'desc');
+          if (lvlField === 'state_name') r.display = r.labels.map(nm => NAME_TO_UF[nm] || nm);
+          return r;
+        }
       },
       {
         id: 'v610_status',
@@ -2457,7 +2125,8 @@ const PAGES = [
   }
 ];
 
-// ======================================================================= 5. RICH TOOLTIP CACHE & DRILL-THROUGH ENGINE
+
+// ======================================================================= 5. TOOLTIP & DRILL-THROUGH
 function computeEntityMetrics(field, value) {
   const key = field + '|' + value;
   if (ttCache[key]) return ttCache[key];
@@ -2484,17 +2153,17 @@ function showTooltip(e, field, value) {
   const displayName = (field === 'state' && UF_TO_NAME[value]) ? `${value} · ${UF_TO_NAME[value]}` : value;
   tt.innerHTML = `
     <div class="tt-head">${esc(displayName)}</div>
-    <div class="tt-dim">${esc(FL[field] || field)} · Báo cáo Tooltip liên bảng</div>
-    <div class="tt-row"><span>Doanh thu</span><b>${fmt(m.rv, 'n')} BRL (${fmt(m.share, 'p1')})</b></div>
+    <div class="tt-dim">${esc(FL[field] || field)} · Report-Page Tooltip</div>
+    <div class="tt-row"><span>Doanh thu</span><b>${fmt(m.rv, 'n')} (${fmt(m.share, 'p1')})</b></div>
     <div class="tt-row"><span>Số đơn / AOV</span><b>${fmt(m.ord, 'n')} · ${fmt(m.aov, 'd')}</b></div>
     <div class="tt-row"><span>% Giao trễ</span><b class="${lateCls}">${fmt(m.late, 'p1')}</b></div>
     <div class="tt-row"><span>Điểm đánh giá TB</span><b class="${scCls}">${fmt(m.score, 'd2')} / 5</b></div>
-    <div class="tt-hint">${DRILL_THROUGH_FIELDS.has(field) ? 'Bấm để lọc chéo · Bấm đúp hoặc ↗ để Drill-through' : 'Bấm để lọc chéo toàn trang'}</div>
+    <div class="tt-hint">${DRILL_THROUGH_FIELDS.has(field) ? 'Bấm lọc chéo · Bấm đúp / ↗ Drill-through' : 'Bấm để lọc chéo toàn trang'}</div>
   `;
-  const x = Math.min(window.innerWidth - 264, (e.clientX || 0) + 14);
-  const y = Math.min(window.innerHeight - 175, (e.clientY || 0) + 14);
-  tt.style.left = Math.max(8, x) + 'px';
-  tt.style.top = Math.max(8, y) + 'px';
+  const x = Math.min(window.innerWidth - 246, (e.clientX || 0) + 12);
+  const y = Math.min(window.innerHeight - 160, (e.clientY || 0) + 12);
+  tt.style.left = Math.max(6, x) + 'px';
+  tt.style.top = Math.max(6, y) + 'px';
   tt.classList.add('show');
   tt.setAttribute('aria-hidden', 'false');
 }
@@ -2508,139 +2177,89 @@ let dtCharts = [];
 function openDrillThrough(field, value) {
   hideTooltip();
   const bd = document.getElementById('drillBackdrop');
-  const titleEl = document.getElementById('drillTitle');
-  const subEl = document.getElementById('drillSub');
-  const tagEl = document.getElementById('drillTag');
-  const body = document.getElementById('drillBody');
   dtCharts.forEach(c => c.destroy());
   dtCharts = [];
-
   const displayName = (field === 'state' && UF_TO_NAME[value]) ? `${UF_TO_NAME[value]} (${value})` : value;
-  tagEl.textContent = `DRILL-THROUGH · ${String(FL[field] || field).toUpperCase()}`;
-  titleEl.textContent = displayName;
-  subEl.textContent = `Từ dashboard ${activePage >= 0 ? PAGES[activePage].code + ' · ' + PAGES[activePage].name : 'Index'} · Áp dụng bộ lọc hiện hành`;
+  document.getElementById('drillTag').textContent = `DRILL-THROUGH · ${String(FL[field] || field).toUpperCase()}`;
+  document.getElementById('drillTitle').textContent = `Hồ sơ chi tiết: ${displayName}`;
+  document.getElementById('drillSub').textContent = `Từ trang ${activePage >= 0 ? PAGES[activePage].code + ' · ' + PAGES[activePage].name : 'Index'} · Áp dụng bộ lọc hiện hành`;
 
   const extra = [{ field, value }];
   const sAll = rows('S', 'dt_all'), oAll = rows('O', 'dt_all'), rAll = rows('R', 'dt_all');
   const sIx = getRowsWithExtra('S', 'dt', [], extra);
   const oIx = has('O', field) ? getRowsWithExtra('O', 'dt', [], extra) : [];
   const rIx = has('R', field) ? getRowsWithExtra('R', 'dt', [], extra) : [];
-
-  const rv = REV(sIx), totRev = REV(sAll) || 1;
-  const ord = ORD(sIx), aov = div(rv, ord), aovAll = div(REV(sAll), ORD(sAll));
-  const late = oIx.length ? LATE_O(oIx) : LATE_S(sIx);
-  const lateAll = LATE_O(oAll);
-  const sc = rIx.length ? SCORE(rIx) : avg('S', 'score', sIx);
-  const scAll = SCORE(rAll);
-  const fr = div(sum('S', 'freight', sIx), rv);
-  const cus = CUS(sIx);
-
+  const rv = REV(sIx), totRev = REV(sAll) || 1, ord = ORD(sIx), aov = div(rv, ord), aovAll = div(REV(sAll), ORD(sAll));
+  const late = oIx.length ? LATE_O(oIx) : LATE_S(sIx), lateAll = LATE_O(oAll);
+  const sc = rIx.length ? SCORE(rIx) : avg('S', 'score', sIx), scAll = SCORE(rAll);
+  const fr = div(sum('S', 'freight', sIx), rv), cus = CUS(sIx);
   const cmp = (v, b, f) => (v !== null && b !== null) ? `${v >= b ? '+' : ''}${fmt(v - b, f)} vs TB` : '–';
+
+  const body = document.getElementById('drillBody');
   body.innerHTML = '';
 
-  const strip = el('div', 'kpi-strip');
+  const kRow = el('div', 'kpi-row');
   [
     kpi('Doanh thu', rv, 'n', null, `${fmt(div(rv, totRev), 'p1')} tổng bộ lọc`),
     kpi('Số đơn hàng', ord, 'n', null, `${fmt(cus, 'n')} khách duy nhất`),
-    kpi('AOV', aov, 'd', aov !== null && aov < 125, cmp(aov, aovAll, 'd')),
+    kpi('AOV (BRL)', aov, 'd', aov !== null && aov < 125, cmp(aov, aovAll, 'd')),
     kpi('% Giao trễ', late, 'p1', late !== null && late > 0.1, cmp(late, lateAll, 'p1')),
-    kpi('Điểm đánh giá TB', sc, 'd2', sc !== null && sc < 4, cmp(sc, scAll, 'd2')),
+    kpi('Điểm TB', sc, 'd2', sc !== null && sc < 4, cmp(sc, scAll, 'd2')),
     kpi('% Phí VC / DT', fr, 'p1', fr !== null && fr > 0.18, 'Ngưỡng ≤ 18%')
   ].forEach(x => {
-    strip.append(el('div', 'kpi-cell', `
-      <div class="kpi-lbl">${esc(x.label)}</div>
-      <div class="kpi-val ${x.bad === true ? 'bad' : x.bad === false ? 'good' : ''}">${fmt(x.value, x.fmt)}</div>
-      <div class="kpi-sub"><span class="kpi-dot ${x.bad === true ? 'bad' : x.bad === false ? 'good' : ''}"></span><span>${esc(x.note)}</span></div>
-    `));
+    const cls = x.bad === true ? 'bad' : x.bad === false ? 'good' : '';
+    kRow.append(el('div', 'kpi-card', `<div class="kpi-top"><span class="kpi-lbl">${esc(x.label)}</span><span class="kpi-ind ${cls}"></span></div><div class="kpi-val ${cls}">${fmt(x.value, x.fmt)}</div><div class="kpi-sub">${esc(x.note)}</div>`));
   });
-  body.append(strip);
+  body.append(kRow);
 
-  const g = el('div', 'grid');
-
-  // Biểu đồ 1: Xu hướng doanh thu & % giao trễ theo tháng của đối tượng
-  const c1 = el('div', 'card wide');
+  const g = el('div', 'dt-grid');
   const histNote = (activePage >= 0 && PAGES[activePage].slicers.some(x => x[0] === 'D_date'))
-    ? 'Lịch sử đầy đủ theo tháng đặt hàng để xem xu hướng dài hạn (KPI trên tính theo khoảng Ngày giao hiện hành)'
-    : 'Kiểm tra xem đối tượng tăng trưởng bền vững hay gặp đột biến giao trễ theo tháng';
-  c1.append(el('div', 'card-head', `<div class="card-title-wrap"><h3>Diễn biến theo tháng: Doanh thu (cột) và % giao trễ (đường)</h3><p class="card-sub">${histNote}</p></div>`));
-  const b1 = el('div', 'chart-box short'), cv1 = el('canvas');
-  b1.append(cv1); c1.append(b1); g.append(c1);
-
-  const revM = ser('S', 'ym', sIx, REV);
+    ? 'Lịch sử đầy đủ theo tháng đặt hàng (KPI trên tính theo khoảng Ngày giao)'
+    : 'So sánh song song doanh thu và tỷ lệ giao trễ qua các tháng';
+  const c1 = el('div', 'dt-chart wide', `<h4>Diễn biến theo tháng: Doanh thu (cột) và % giao trễ (đường)</h4><p>${histNote}</p><div class="dt-cv-box"><canvas></canvas></div>`);
+  g.append(c1);
   const oHist = has('O', field) ? getRowsWithExtra('O', 'dt_hist', ['D_date'], extra) : [];
-  const lateM = oHist.length ? ser('O', 'ym', oHist, LATE_O) : ser('S', 'ym', sIx, LATE_S);
-  const merged = merge([revM, lateM], ['Doanh thu (BRL)', '% Giao trễ']);
-  dtCharts.push(new Chart(cv1, {
+  const merged = merge([ser('S', 'ym', sIx, REV), oHist.length ? ser('O', 'ym', oHist, LATE_O) : ser('S', 'ym', sIx, LATE_S)], ['Doanh thu (BRL)', '% Giao trễ']);
+  dtCharts.push(new Chart(c1.querySelector('canvas'), {
     type: 'bar',
-    data: {
-      labels: merged.labels,
-      datasets: [
-        { type: 'bar', label: 'Doanh thu (BRL)', data: merged.series[0].values, backgroundColor: C_BLUE, borderRadius: 2, yAxisID: 'y' },
-        { type: 'line', label: '% Giao trễ', data: merged.series[1].values, borderColor: C_RED, backgroundColor: C_RED, borderWidth: 2, pointRadius: 2.5, spanGaps: true, yAxisID: 'y1' }
-      ]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      interaction: { mode: 'index', intersect: false },
-      plugins: { legend: { position: 'top' }, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${fmt(c.raw, c.datasetIndex === 0 ? 'n' : 'p1')}` } } },
-      scales: {
-        x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 10 } },
-        y: { grid: { color: '#E8ECEF' }, beginAtZero: true, ticks: axisFmt('n') },
-        y1: { position: 'right', grid: { display: false }, beginAtZero: true, ticks: axisFmt('p1') }
-      }
-    }
+    data: { labels: merged.labels, datasets: [
+      { type: 'bar', label: 'Doanh thu (BRL)', data: merged.series[0].values, backgroundColor: '#1D5FA8', yAxisID: 'y' },
+      { type: 'line', label: '% Giao trễ', data: merged.series[1].values, borderColor: '#D13438', backgroundColor: '#D13438', borderWidth: 2, pointRadius: 2, spanGaps: true, yAxisID: 'y1' }
+    ] },
+    options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { align: 'start' } },
+      scales: { x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 12 } },
+        y: { grid: { color: '#E5E9F0', borderDash: [3, 3] }, beginAtZero: true, ticks: axisFmt('n') },
+        y1: { position: 'right', grid: { display: false }, beginAtZero: true, ticks: axisFmt('p1') } } }
   }));
 
-  // Biểu đồ 2: Cơ cấu phân rã (tùy loại đối tượng)
-  const breakField = (field === 'state' || field === 'state_name' || field === 'region' || field === 'ym') ? 'grp'
-    : (field === 'grp' || field === 'cat') ? 'state'
-    : 'cat';
-  const c2 = el('div', 'card');
-  c2.append(el('div', 'card-head', `<div class="card-title-wrap"><h3>Top 8 theo ${esc(FL[breakField] || breakField)}</h3><p class="card-sub">Phân rã doanh thu bên trong đối tượng đang xem</p></div>`));
-  const b2 = el('div', 'chart-box short'), cv2 = el('canvas');
-  b2.append(cv2); c2.append(b2); g.append(c2);
+  const breakField = (field === 'state' || field === 'state_name' || field === 'region' || field === 'ym') ? 'grp' : (field === 'grp' || field === 'cat') ? 'state' : 'cat';
+  const c2 = el('div', 'dt-chart c2', `<h4>Top 8 theo ${esc(FL[breakField] || breakField)}</h4><p>Cơ cấu doanh thu bên trong đối tượng</p><div class="dt-cv-box"><canvas></canvas></div>`);
+  g.append(c2);
   const brk = ser('S', breakField, sIx, REV, 'desc', 8);
-  dtCharts.push(new Chart(cv2, {
+  dtCharts.push(new Chart(c2.querySelector('canvas'), {
     type: 'bar',
-    data: { labels: brk.labels, datasets: [{ label: 'Doanh thu', data: brk.values, backgroundColor: C_BLUE_MID, borderRadius: 2 }] },
-    options: {
-      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => `${fmt(c.raw, 'n')} BRL` } } },
-      scales: { x: { grid: { color: '#E8ECEF' }, ticks: axisFmt('n') }, y: { grid: { display: false } } }
-    }
+    data: { labels: brk.labels, datasets: [{ label: 'Doanh thu', data: brk.values, backgroundColor: '#0F766E' }] },
+    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+      scales: { x: { grid: { color: '#E5E9F0' }, ticks: axisFmt('n') }, y: { grid: { display: false } } } }
   }));
 
-  // Biểu đồ 3: Phân bố điểm đánh giá 1-5 sao
-  const c3 = el('div', 'card');
-  c3.append(el('div', 'card-head', `<div class="card-title-wrap"><h3>Phân bố mức điểm đánh giá</h3><p class="card-sub">Nguồn phản hồi trực tiếp của khách hàng</p></div>`));
-  const b3 = el('div', 'chart-box short'), cv3 = el('canvas');
-  b3.append(cv3); c3.append(b3); g.append(c3);
+  const c3 = el('div', 'dt-chart c3', `<h4>Phân bố điểm đánh giá khách hàng</h4><p>Nguồn phản hồi trực tiếp 1–5 sao</p><div class="dt-cv-box"><canvas></canvas></div>`);
+  g.append(c3);
   const starSrc = rIx.length ? ser('R', 'label', rIx.filter(i => col('R', 'score')[i] !== null), ix => ix.length)
     : ser('S', 'score', sIx.filter(i => col('S', 'score')[i] !== null), ix => ix.length);
-  dtCharts.push(new Chart(cv3, {
+  dtCharts.push(new Chart(c3.querySelector('canvas'), {
     type: 'bar',
-    data: {
-      labels: starSrc.labels.map(l => String(l).length <= 2 ? `${l} sao` : String(l)),
-      datasets: [{ label: 'Lượt đánh giá', data: starSrc.values, backgroundColor: starSrc.labels.map(l => Number(String(l).match(/\d/)?.[0] || 5) <= 2 ? C_RED : C_BLUE), borderRadius: 2 }]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: { x: { grid: { display: false } }, y: { grid: { color: '#E8ECEF' }, beginAtZero: true, ticks: axisFmt('n') } }
-    }
+    data: { labels: starSrc.labels.map(l => String(l).length <= 2 ? `${l} sao` : String(l)),
+      datasets: [{ label: 'Số đánh giá', data: starSrc.values, backgroundColor: starSrc.labels.map(l => Number(String(l).match(/\d/)?.[0] || 5) <= 2 ? '#D13438' : '#1D5FA8') }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+      scales: { x: { grid: { display: false } }, y: { grid: { color: '#E5E9F0' }, beginAtZero: true, ticks: axisFmt('n') } } }
   }));
 
   body.append(g);
-
-  // Nhận định & Hành động riêng
-  const lateMsg = late !== null && late > 0.1
-    ? `<strong>Cảnh báo vận hành:</strong> % giao trễ (${fmt(late, 'p1')}) vượt ngưỡng 10%, cần rà soát ngay thời gian xử lý và hãng vận chuyển tại đối tượng này.`
-    : `<strong>Vận hành ổn định:</strong> % giao trễ (${fmt(late, 'p1')}) nằm trong ngưỡng cho phép (≤ 10%).`;
-  const scMsg = sc !== null && sc < 4
-    ? ` Điểm đánh giá (${fmt(sc, 'd2')}) dưới ngưỡng 4,00 — cần CSKH ưu tiên theo dõi các đơn 1–2 sao.`
-    : ` Điểm đánh giá đạt mức tốt (${fmt(sc, 'd2')} / 5,00).`;
-  body.append(el('div', 'drawer-insight', `${lateMsg}${scMsg} Doanh thu chiếm <strong>${fmt(div(rv, totRev), 'p1')}</strong> tổng doanh thu bộ lọc hiện hành (${fmt(rv, 'n')} BRL).`));
-
+  const lateMsg = late !== null && late > 0.1 ? `<b>Cảnh báo vận hành:</b> % giao trễ (${fmt(late, 'p1')}) vượt ngưỡng 10%, cần rà soát hãng vận chuyển & SLA tuyến.` : `<b>Vận hành ổn định:</b> % giao trễ (${fmt(late, 'p1')}) trong ngưỡng ≤ 10%.`;
+  const scMsg = sc !== null && sc < 4 ? ` Điểm TB (${fmt(sc, 'd2')}) dưới ngưỡng 4,00 — cần CSKH theo dõi.` : ` Điểm TB đạt chuẩn (${fmt(sc, 'd2')}/5).`;
+  body.append(el('div', 'dt-insight', `${lateMsg}${scMsg} Doanh thu chiếm <b>${fmt(div(rv, totRev), 'p1')}</b> bộ lọc hiện hành (${fmt(rv, 'n')} BRL).`));
   bd.classList.add('open');
 }
 function closeDrillThrough() {
@@ -2649,10 +2268,13 @@ function closeDrillThrough() {
   dtCharts = [];
 }
 
-// ======================================================================= 6. TRẠNG THÁI, SLICER & NAVIGATION
-let activePage = -1; // -1 = Index, 0..7 = PAGES
+// ======================================================================= 6. TRẠNG THÁI, HEADER PILLS & TABS ĐÁY
+let activePage = -1;
 let charts = [];
 const states = [];
+let showStoryPane = true;
+let ceSlot5Mode = 'heat'; // 'heat' | 'season'
+let ceSlot6Mode = 'warn'; // 'warn' | 'fcast'
 
 function defaults(p) {
   const s = { sel: {}, range: {}, click: null };
@@ -2671,99 +2293,93 @@ function options(field) {
   return [...all].sort((a, b) => String(a).localeCompare(String(b), 'vi'));
 }
 
-function renderNav() {
-  const nav = document.getElementById('nav');
-  nav.innerHTML = '';
-  const idxBtn = el('button', activePage === -1 ? 'on' : '', `${ICONS.grid}<span>Tổng quan</span>`);
-  idxBtn.onclick = () => go(-1);
-  nav.append(idxBtn);
-  PAGES.forEach((p, i) => {
-    const b = el('button', activePage === i ? 'on' : '', `${ICONS[p.icon]}<span class="nav-code">${esc(p.code)}</span><span>${esc(p.shortName)}</span>`);
-    b.onclick = () => go(i);
-    nav.append(b);
-  });
+function buildCanvasHeader(p, isIndex) {
+  const h = el('div', 'cv-head');
+  const icon = isIndex ? ICONS.grid : ICONS[p.icon];
+  const title = isIndex ? 'INDEX · BỘ 8 DASHBOARD OLIST BRAZIL' : `${p.code} · ${p.name.toUpperCase()}`;
+  const sub = isIndex ? 'Đủ 4 tính chất: Dòng thời gian · OLAP · Vận hành · Tổng kết · Dữ liệu 01/2017–08/2018' : `${p.who} · ${p.kind}${p.note ? ' · ' + p.note : ''}`;
+  h.append(el('div', 'cv-head-left', `<div class="cv-ico">${icon}</div><div class="cv-title-wrap"><h2 class="cv-title">${esc(title)}</h2><div class="cv-sub">${esc(sub)}</div></div>`));
+
+  const pills = el('div', 'cv-pills');
+  const mk = (lbl, idx) => {
+    const b = el('button', 'cv-pill' + (activePage === idx ? ' on' : ''), esc(lbl));
+    b.onclick = () => go(idx);
+    return b;
+  };
+  pills.append(mk('Index', -1));
+  PAGES.forEach((pg, i) => pills.append(mk(pg.code, i)));
+  if (!isIndex) {
+    const rs = el('button', 'cv-reset', '↺ Reset');
+    rs.onclick = () => { st = states[activePage] = defaults(p); refresh(); };
+    pills.append(rs);
+  }
+  h.append(pills);
+  return h;
 }
 
-function renderSide() {
-  const side = document.getElementById('side');
-  side.innerHTML = '';
-  if (activePage < 0) return;
-  const p = PAGES[activePage];
-
-  const head = el('div', 'pane-head', `<span class="pane-title">${ICONS.filter}<span>Bộ lọc (${p.slicers.length})</span></span><span class="pane-hint">Lọc đồng bộ mọi biểu đồ, KPI và câu chuyện dữ liệu</span>`);
-  const reset = el('button', 'reset-btn', 'Đặt lại bộ lọc');
-  reset.onclick = () => {
-    st = states[activePage] = defaults(p);
-    renderSide(); refresh();
+function renderBottomTabs() {
+  const bar = document.getElementById('pbiTabs');
+  bar.innerHTML = '';
+  const mk = (lbl, idx, color) => {
+    const b = el('button', 'pbi-tab' + (activePage === idx ? ' on' : ''), `<span class="tab-dot" style="background:${color}"></span><span>${esc(lbl)}</span>`);
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', String(activePage === idx));
+    b.onclick = () => go(idx);
+    return b;
   };
-  const closeBtn = el('button', 'pane-close', 'Đóng');
-  closeBtn.onclick = () => side.classList.remove('mobile-open');
-  head.append(reset, closeBtn);
-  side.append(head);
+  bar.append(mk('Index', -1, '#1D3B78'));
+  PAGES.forEach((p, i) => bar.append(mk(`${p.code} ${p.shortName}`, i, ROLE_THEME[pageRole(i)].main)));
+  const pageNum = activePage < 0 ? 1 : activePage + 2;
+  bar.append(el('span', 'pbi-page-num', `Trang ${pageNum} / ${PAGES.length + 1}`));
+}
 
-  const row = el('div', 'slicers-row');
+function buildSlicers(p) {
+  const row = el('div', 'sl-row');
   p.slicers.forEach(([field, label, , kind]) => {
     const box = el('div', 'slicer');
     if (kind === 'range') {
       box.append(el('div', 'h', esc(label)));
       const r = st.range[field], g = el('div', 'range');
-      ['Từ ngày', 'Đến ngày'].forEach((lb, j) => {
-        const w = el('div', '');
-        w.append(el('span', 'range-lbl', lb));
+      [0, 1].forEach(j => {
         const inp = el('input');
         inp.type = 'date'; inp.min = '2016-01-01'; inp.max = '2018-12-31'; inp.value = isoOf(r[j]);
         inp.onchange = () => { if (inp.value) { r[j] = dayOf(inp.value); refresh(); } };
-        w.append(inp); g.append(w);
+        g.append(inp);
       });
       box.append(g);
     } else {
       const set = st.sel[field], opts = options(field);
-      const h = el('div', 'h', `<span>${esc(label)}</span>${set.size ? `<span class="sl-count">${set.size}</span>` : ''}`);
+      const h = el('div', 'h', `<span>${esc(label)}</span>${set.size ? `<span class="sl-badge">${set.size}</span>` : ''}`);
       const btn = el('button', 'sl-btn');
       const pop = el('div', 'sl-pop');
-      const updateBtn = () => {
-        btn.textContent = !set.size ? 'Tất cả' : set.size === 1 ? String([...set][0]) : `${set.size} lựa chọn`;
-        const old = h.querySelector('.sl-count');
-        if (set.size) {
-          if (old) old.textContent = set.size;
-          else h.append(el('span', 'sl-count', String(set.size)));
-        } else if (old) old.remove();
+      const upd = () => {
+        btn.textContent = !set.size ? 'All' : set.size === 1 ? String([...set][0]) : `${set.size} đã chọn`;
+        const b = h.querySelector('.sl-badge');
+        if (set.size) { if (b) b.textContent = set.size; else h.append(el('span', 'sl-badge', String(set.size))); }
+        else if (b) b.remove();
       };
-      updateBtn();
-
+      upd();
       if (opts.length > 8) {
         const sw = el('div', 'sl-search-wrap');
         const si = el('input', 'sl-search');
-        si.type = 'search'; si.placeholder = 'Tìm nhanh…';
+        si.type = 'search'; si.placeholder = 'Tìm…';
         si.oninput = () => {
           const q = si.value.trim().toLowerCase();
-          pop.querySelectorAll('label.opt-row').forEach(lb => {
-            lb.style.display = lb.dataset.q.includes(q) ? 'flex' : 'none';
-          });
+          pop.querySelectorAll('label.opt-row').forEach(lb => lb.style.display = lb.dataset.q.includes(q) ? 'flex' : 'none');
         };
         sw.append(si); pop.append(sw);
       }
-
-      const all = el('label', 'all', `<input type="checkbox"> <span>Tất cả (${opts.length})</span>`);
+      const all = el('label', 'all', `<input type="checkbox"><span>Tất cả (${opts.length})</span>`);
       const cAll = all.querySelector('input'); cAll.checked = !set.size;
-      cAll.onchange = () => {
-        set.clear();
-        pop.querySelectorAll('input.o').forEach(x => x.checked = false);
-        cAll.checked = true; updateBtn(); refresh();
-      };
+      cAll.onchange = () => { set.clear(); pop.querySelectorAll('input.o').forEach(x => x.checked = false); cAll.checked = true; upd(); refresh(); };
       pop.append(all);
-
       opts.forEach(o => {
-        const lb = el('label', 'opt-row', `<input type="checkbox" class="o"> <span>${esc(o)}</span>`);
+        const lb = el('label', 'opt-row', `<input type="checkbox" class="o"><span>${esc(o)}</span>`);
         lb.dataset.q = String(o).toLowerCase();
         const c = lb.querySelector('input'); c.checked = set.has(o);
-        c.onchange = () => {
-          c.checked ? set.add(o) : set.delete(o);
-          cAll.checked = !set.size; updateBtn(); refresh();
-        };
+        c.onchange = () => { c.checked ? set.add(o) : set.delete(o); cAll.checked = !set.size; upd(); refresh(); };
         pop.append(lb);
       });
-
       btn.onclick = e => {
         e.stopPropagation();
         const open = box.classList.contains('open');
@@ -2775,154 +2391,121 @@ function renderSide() {
     }
     row.append(box);
   });
-  side.append(row);
+  return row;
 }
 
-// ======================================================================= 7. TRANG INDEX (TỔNG QUAN 8 DASHBOARD & MẠCH CÂU CHUYỆN)
-function renderIndex() {
-  const main = document.getElementById('main');
-  main.innerHTML = '';
-  cache = {}; ttCache = {};
+function renderStoryPane(p, stData) {
+  const pane = document.getElementById('storyPane');
+  pane.classList.toggle('hidden', !showStoryPane);
+  pane.innerHTML = '';
+  const hd = el('div', 'sp-head', `<div class="sp-title"><span>Câu chuyện dữ liệu</span><span class="sp-live">ĐỘNG</span></div>`);
+  const cl = el('button', 'sp-close', '×'); cl.title = 'Ẩn khung câu chuyện';
+  cl.onclick = () => {
+    showStoryPane = false;
+    pane.classList.add('hidden');
+    const b = document.getElementById('btnStoryPane'); b.classList.remove('on'); b.setAttribute('aria-pressed', 'false');
+    setTimeout(() => charts.forEach(c => c.resize()), 30);
+  };
+  hd.append(cl); pane.append(hd);
 
-  // Tính nhanh chỉ số toàn giai đoạn đủ 01/2017-08/2018
+  if (!p) {
+    pane.append(el('div', 'sp-card', `<div class="sp-k">Cấu trúc báo cáo</div><p class="sp-p">Bộ 8 dashboard Power BI đáp ứng đủ 5 vai trò: <b>CE</b> (Ban giám đốc), <b>BH</b> (Bán hàng), <b>VC</b> (Vận chuyển), <b>CS</b> (CSKH) và <b>KT</b> (Kế toán).</p>`));
+    pane.append(el('div', 'sp-card c2', `<div class="sp-k">Mạch kể chuyện 5 chương</div><ul class="sp-ul"><li>Tăng trưởng mạnh nhờ số đơn mới (<b>+138% YoY</b>).</li><li>Doanh thu tập trung 80/20 vào 3 nhóm ngành & nhóm A.</li><li>Khách quay lại rất thấp (~<b>3,2%</b>).</li><li>Nghẽn giao Đông Bắc kéo tụt điểm <b>4,29 → 2,57</b>.</li><li><b>78%</b> dòng tiền qua thẻ tín dụng trả góp.</li></ul>`));
+    pane.append(el('div', 'sp-card c3', `<div class="sp-k">Điểm nâng cấp đủ 6/6</div><p class="sp-p">Màu sắc Power BI theo vai trò, Storytelling động, thanh tab & pill điều hướng, OLAP Drill-down / Pivot, Dự báo 4 tháng & Mùa vụ, Drill-through & Tooltip.</p>`));
+    const nb = el('button', 'sp-next', 'Bắt đầu trình bày: CE-C130 →');
+    nb.onclick = () => go(0);
+    pane.append(nb);
+    return;
+  }
+
+  pane.append(el('div', 'sp-card', `<div class="sp-k">1. Mục tiêu & câu hỏi</div><p class="sp-p">${esc(stData.q)}</p>`));
+  pane.append(el('div', 'sp-card c2', `<div class="sp-k">2. Phát hiện theo bộ lọc</div><ul class="sp-ul">${stData.f.map(x => `<li>${x}</li>`).join('')}</ul>`));
+  pane.append(el('div', 'sp-card c3', `<div class="sp-k">3. Nguyên nhân cốt lõi</div><p class="sp-p">${esc(stData.w)}</p>`));
+  pane.append(el('div', 'sp-card c4', `<div class="sp-k">4. Quyết định hành động</div><p class="sp-p">${esc(stData.a)}</p>`));
+
+  const nextIdx = p.nextCode === 'INDEX' ? -1 : PAGES.findIndex(x => x.code === p.nextCode);
+  const nextLbl = p.nextCode === 'INDEX' ? 'Hoàn tất · Về trang Index' : `Tiếp mạch: ${p.nextCode} →`;
+  const nb = el('button', 'sp-next', nextLbl);
+  nb.onclick = () => go(nextIdx);
+  pane.append(nb);
+}
+
+// ======================================================================= 7. TRANG INDEX (COVER POWER BI)
+function renderIndex() {
+  cache = {}; ttCache = {};
+  charts.forEach(c => c.destroy()); charts = [];
+  const cv = document.getElementById('canvas');
+  cv.innerHTML = '';
+  cv.append(buildCanvasHeader(null, true));
+
   const fullS = [], fullO = [], fullR = [], fullP = [];
   for (let i = 0; i < T.S.n; i++) if (PER[T.S.c.day[i]] === FULL) fullS.push(i);
   for (let i = 0; i < T.O.n; i++) if (PER[T.O.c.day[i]] === FULL) fullO.push(i);
   for (let i = 0; i < T.R.n; i++) if (PER[T.R.c.day[i]] === FULL) fullR.push(i);
   for (let i = 0; i < T.P.n; i++) if (PER[T.P.c.day[i]] === FULL) fullP.push(i);
 
-  const rv = REV(fullS), ord = ORD(fullS), cus = CUS(fullS);
-  const rr = repeatRate(fullS), late = LATE_O(fullO), sc = SCORE(fullR);
-  const ds = ser('R', 'dstatus', fullR, SCORE, 'desc');
-  const dm = Object.fromEntries(ds.labels.map((l, i) => [l, ds.values[i]]));
+  const rv = REV(fullS), ord = ORD(fullS), cus = CUS(fullS), rr = repeatRate(fullS), late = LATE_O(fullO), sc = SCORE(fullR);
+  const ds = ser('R', 'dstatus', fullR, SCORE, 'desc'), dm = Object.fromEntries(ds.labels.map((l, i) => [l, ds.values[i]]));
   const pTot = sum('P', 'value', fullP), cardShare = div(sum('P', 'value', where('P', 'card', fullP)), pTot);
-
-  const p2018S = fullS.filter(i => Y[T.S.c.day[i]] === 2018 && T.S.c.day[i] <= dayOf('2018-08-31'));
-  const p2017S = fullS.filter(i => Y[T.S.c.day[i]] === 2017 && T.S.c.day[i] <= dayOf('2017-08-31'));
-  const yoy = div(REV(p2018S) - REV(p2017S), REV(p2017S));
-
-  const grps = ser('S', 'grp', fullS, REV, 'desc');
-  const top3Share = div(grps.values.slice(0, 3).reduce((a, b) => a + b, 0), rv);
+  const yoy = div(REV(fullS.filter(i => Y[T.S.c.day[i]] === 2018 && T.S.c.day[i] <= dayOf('2018-08-31'))) - REV(fullS.filter(i => Y[T.S.c.day[i]] === 2017 && T.S.c.day[i] <= dayOf('2017-08-31'))), REV(fullS.filter(i => Y[T.S.c.day[i]] === 2017 && T.S.c.day[i] <= dayOf('2017-08-31'))));
+  const grps = ser('S', 'grp', fullS, REV, 'desc'), top3Share = div(grps.values.slice(0, 3).reduce((a, b) => a + b, 0), rv);
   const stLate = [...by('O', 'state', where('O', 'deliv', fullO)).entries()].map(([k, ix]) => [k, LATE_O(ix)]).sort((a, b) => (b[1] || 0) - (a[1] || 0));
 
-  main.append(el('div', 'page-head', `
-    <div class="page-title-group">
-      <div class="page-code-row">
-        <span class="code-tag">INDEX · NHÓM 2</span>
-        <span class="role-meta">Đủ 4 tính chất: Dòng thời gian · OLAP · Vận hành · Tổng kết</span>
-      </div>
-      <h2>Tổng quan bộ 8 dashboard &amp; mạch câu chuyện dữ liệu</h2>
-      <p class="page-finding">Toàn bộ số liệu được tính trực tiếp từ kho dữ liệu Olist (01/2017–08/2018). Bấm từng chương câu chuyện hoặc từng thẻ mã để mở dashboard tương ứng.</p>
-    </div>
-    <div class="page-head-right">
-      <button type="button" class="btn-next-story" onclick="go(0)">Bắt đầu thuyết trình: CE-C130 →</button>
-    </div>
-  `));
-
-  // 5-Chapter Executive Storyline
-  const sl = el('div', 'storyline-strip');
+  const sRow = el('div', 'idx-story');
   [
-    { n: 'CHƯƠNG 1 · CE-C130', t: 'Tăng trưởng bùng nổ', v: fmtSigned(yoy, 'p1'), cls: 'good', d: `DT 01–08/2018 so với cùng kỳ 2017 · Toàn kỳ đạt ${fmt(rv, 'n')} BRL.`, idx: 0 },
-    { n: 'CHƯƠNG 2 · BH-P230', t: 'Tập trung 80/20', v: fmt(top3Share, 'p1'), cls: '', d: `Top 3 nhóm ngành tạo hơn nửa doanh thu; nhóm A gánh ~80%.`, idx: 2 },
-    { n: 'CHƯƠNG 3 · BH-P530', t: 'Khách mua 1 lần', v: fmt(rr, 'p1'), cls: 'bad', d: `Tỷ lệ quay lại rất thấp trên ${fmt(cus, 'n')} khách duy nhất.`, idx: 4 },
-    { n: 'CHƯƠNG 4 · VC-V610', t: 'Nghẽn giao Đông Bắc', v: fmt(late, 'p1'), cls: late > 0.1 ? 'bad' : '', d: `% trễ toàn kỳ; nóng nhất ${stLate[0]?.[0] || 'AL'} (${fmt(stLate[0]?.[1], 'p1')}), kéo điểm từ ${fmt(dm['Đúng hạn'], 'd2')} → ${fmt(dm['Trễ hạn'], 'd2')}.`, idx: 5 },
-    { n: 'CHƯƠNG 5 · KT-P230', t: 'Phụ thuộc trả góp', v: fmt(cardShare, 'p1'), cls: '', d: `Thẻ tín dụng dẫn dắt dòng tiền (${fmt(pTot, 'n')} BRL).`, idx: 7 }
-  ].forEach(c => {
-    const b = el('button', 'sl-step', `
-      <span class="sl-step-num">${c.n}</span>
-      <span class="sl-step-title">${c.t}</span>
-      <span class="sl-step-val ${c.cls}">${c.v}</span>
-      <span class="sl-step-desc">${c.d}</span>
-    `);
-    b.onclick = () => go(c.idx);
-    sl.append(b);
+    ['CHƯƠNG 1 · CE-C130', fmtSigned(yoy, 'p1'), 'good', `Tăng trưởng 01–08/2018 · Toàn kỳ ${fmt(rv, 'n')} BRL`, 0],
+    ['CHƯƠNG 2 · BH-P230', fmt(top3Share, 'p1'), '', 'Tỷ trọng Top 3 nhóm ngành (Pareto 80/20)', 2],
+    ['CHƯƠNG 3 · BH-P530', fmt(rr, 'p1'), 'bad', `Khách quay lại mua trên ${fmt(cus, 'n')} khách`, 4],
+    ['CHƯƠNG 4 · VC-V610', fmt(late, 'p1'), late > 0.1 ? 'bad' : '', `Nóng nhất ${stLate[0]?.[0] || 'AL'} (${fmt(stLate[0]?.[1], 'p1')}) · Điểm ${fmt(dm['Đúng hạn'], 'd2')} → ${fmt(dm['Trễ hạn'], 'd2')}`, 5],
+    ['CHƯƠNG 5 · KT-P230', fmt(cardShare, 'p1'), '', `Dòng tiền thẻ tín dụng trên ${fmt(pTot, 'n')} BRL`, 7]
+  ].forEach(([h, v, cl, d, idx]) => {
+    const b = el('button', 'idx-st', `<small>${h}</small><strong class="${cl}">${v}</strong><span>${d}</span>`);
+    b.onclick = () => go(idx);
+    sRow.append(b);
   });
-  main.append(sl);
+  cv.append(sRow);
 
-  // 8 Dashboard Preview Cards
   const cardKpis = [
     [fmt(rv, 'n') + ' BRL', `${fmt(ord, 'n')} đơn · 01/2017–08/2018`],
     [fmtSigned(yoy, 'p1'), 'Tăng trưởng DT 01–08/2018 YoY'],
     [fmt(top3Share, 'p1'), 'Tỷ trọng Top 3 nhóm ngành'],
     [fmt(SELL(fullS), 'n') + ' shop', 'Pareto 80/20 & nhóm ABC'],
-    [fmt(rr, 'p1'), 'Khách hàng quay lại mua (≥ 2 đơn)'],
-    [fmt(late, 'p1'), '% giao trễ (ngưỡng cảnh báo 10%)'],
+    [fmt(rr, 'p1'), 'Khách mua lại (≥ 2 đơn)'],
+    [fmt(late, 'p1'), '% giao trễ (ngưỡng 10%)'],
     [fmt(sc, 'd2') + ' / 5', 'Điểm đánh giá trung bình'],
-    [fmt(cardShare, 'p1'), 'Tỷ trọng thanh toán thẻ tín dụng']
+    [fmt(cardShare, 'p1'), 'Thanh toán thẻ tín dụng']
   ];
-  const gridEl = el('div', 'index-grid');
+  const gr = el('div', 'idx-grid');
   PAGES.forEach((p, i) => {
-    const dc = el('button', 'dash-card', `
-      <div class="dc-top">
-        <span class="dc-code">${esc(p.code)}</span>
-        <span class="dc-role">${esc(p.who)}</span>
+    const dc = el('button', 'idx-card', `
+      <div>
+        <div class="idx-c-top"><span class="idx-code">${esc(p.code)}</span><span class="idx-role">${esc(p.who)}</span></div>
+        <div class="idx-name">${esc(p.name)}</div>
+        <div class="idx-kpi">${cardKpis[i][0]}<small>${cardKpis[i][1]}</small></div>
+        <div class="idx-desc">${esc(p.headline)}</div>
       </div>
-      <div class="dc-title">${esc(p.name)}</div>
-      <div class="dc-kpi">${cardKpis[i][0]}<small>${cardKpis[i][1]}</small></div>
-      <div class="dc-story">${esc(p.headline)}</div>
-      <span class="dc-open">Mở dashboard →</span>
+      <span class="idx-open">Mở trang báo cáo →</span>
     `);
     dc.dataset.role = pageRole(i);
     dc.onclick = () => go(i);
-    gridEl.append(dc);
+    gr.append(dc);
   });
-  main.append(gridEl);
+  cv.append(gr);
 
-  // Ma trận Vai trò × Loại Dashboard (khớp slide S158)
-  const mx = el('div', 'matrix-box');
-  mx.append(el('div', 'card-head', `<div class="card-title-wrap"><h3>Trang Index: Ma trận Loại Dashboard × Vai trò sử dụng</h3><p class="card-sub">Mã hóa chuẩn: [Vai trò]-[Loại][Chủ đề][Chu kỳ] — bấm vào mã để mở ngay dashboard</p></div>`));
-  const tb = el('table', '');
-  tb.innerHTML = `
-    <thead><tr>
-      <th>Loại \\ Vai trò</th>
-      <th class="center">CE (Giám đốc)</th>
-      <th class="center">BH (Bán hàng)</th>
-      <th class="center">KT (Kế toán)</th>
-      <th class="center">VC (Vận chuyển)</th>
-      <th class="center">CS (CSKH)</th>
-    </tr></thead>
-    <tbody>
-      <tr>
-        <td>Chiến lược</td>
-        <td class="center"><button type="button" class="matrix-btn" data-go="0">CE-C130</button></td>
-        <td class="center">–</td><td class="center">–</td><td class="center">–</td><td class="center">–</td>
-      </tr>
-      <tr>
-        <td>Phân tích</td>
-        <td class="center">–</td>
-        <td class="center">
-          <button type="button" class="matrix-btn" data-go="2">BH-P230</button>
-          <button type="button" class="matrix-btn" data-go="3">BH-P231</button>
-          <button type="button" class="matrix-btn" data-go="4">BH-P530</button>
-        </td>
-        <td class="center"><button type="button" class="matrix-btn" data-go="7">KT-P230</button></td>
-        <td class="center">–</td>
-        <td class="center"><button type="button" class="matrix-btn" data-go="6">CS-P630</button></td>
-      </tr>
-      <tr>
-        <td>Vận hành</td>
-        <td class="center">–</td><td class="center">–</td><td class="center">–</td>
-        <td class="center"><button type="button" class="matrix-btn" data-go="5">VC-V610</button></td>
-        <td class="center">–</td>
-      </tr>
-      <tr>
-        <td>Tổng kết</td>
-        <td class="center"><button type="button" class="matrix-btn" data-go="1">CE-T150</button></td>
-        <td class="center">–</td><td class="center">–</td><td class="center">–</td><td class="center">–</td>
-      </tr>
-    </tbody>
-  `;
-  tb.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));
-  const tw = el('div', 'tbl-wrap'); tw.append(tb); mx.append(tw);
-  main.append(mx);
+  const mx = el('div', 'idx-matrix');
+  mx.innerHTML = `<table class="pbi-tbl"><thead><tr><th>Ma trận Loại \\ Vai trò</th><th class="c">CE (Giám đốc)</th><th class="c">BH (Bán hàng)</th><th class="c">KT (Kế toán)</th><th class="c">VC (Vận chuyển)</th><th class="c">CS (CSKH)</th></tr></thead><tbody>
+    <tr><td>Chiến lược</td><td class="c"><button class="mx-btn" data-go="0">CE-C130</button></td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">–</td></tr>
+    <tr><td>Phân tích</td><td class="c">–</td><td class="c"><button class="mx-btn" data-go="2">BH-P230</button><button class="mx-btn" data-go="3">BH-P231</button><button class="mx-btn" data-go="4">BH-P530</button></td><td class="c"><button class="mx-btn" data-go="7">KT-P230</button></td><td class="c">–</td><td class="c"><button class="mx-btn" data-go="6">CS-P630</button></td></tr>
+    <tr><td>Vận hành &amp; Tổng kết</td><td class="c"><button class="mx-btn" data-go="1">CE-T150</button></td><td class="c">–</td><td class="c">–</td><td class="mx-btn-td c"><button class="mx-btn" data-go="5">VC-V610</button></td><td class="c">–</td></tr>
+  </tbody></table>`;
+  mx.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));
+  cv.append(mx);
 
-  main.append(el('div', 'foot-note', `
-    <span>Nguồn dữ liệu: Olist Brazilian E-commerce (112.101 item · 99.441 đơn · 99.224 đánh giá · 103.877 thanh toán).</span>
-    <span>Hoàn thiện đủ 6/6 góp ý: Màu sắc Power BI · Storytelling động · Menu &amp; Icon · OLAP Drill-down &amp; Pivot · Dự báo dòng thời gian · Drill-through &amp; Tooltip.</span>
-  `));
+  cv.append(el('div', 'cv-foot', `<span class="cv-foot-pill">HƯỚNG DẪN</span><span class="cv-foot-txt">Bấm tab bên dưới hoặc các nút mã trên thanh tiêu đề để chuyển trang Power BI; rê chuột xem Tooltip, bấm đúp / ↗ xem Drill-through.</span>`));
+  renderStoryPane(null, null);
 }
 
-// ======================================================================= 8. VẼ TỪNG DASHBOARD & VISUAL
+// ======================================================================= 8. VẼ TỪNG TRANG POWER BI (1 MÀN HÌNH 16:9)
 function refresh() {
   if (activePage < 0) { renderIndex(); return; }
   cache = {}; ttCache = {};
@@ -2930,246 +2513,153 @@ function refresh() {
   charts = [];
 
   const p = PAGES[activePage];
-  const main = document.getElementById('main');
-  main.innerHTML = '';
+  const cv = document.getElementById('canvas');
+  cv.innerHTML = '';
+  cv.append(buildCanvasHeader(p, false));
+  cv.append(buildSlicers(p));
 
-  // Header
-  const nextIdx = p.nextCode === 'INDEX' ? -1 : PAGES.findIndex(x => x.code === p.nextCode);
-  const nextLabel = p.nextCode === 'INDEX' ? 'Về trang Index' : `Tiếp mạch: ${p.nextCode} →`;
-  const head = el('div', 'page-head', `
-    <div class="page-title-group">
-      <div class="page-code-row">
-        <span class="code-tag">${esc(p.code)}</span>
-        <span class="role-meta">Dành cho: ${esc(p.who)} · ${esc(p.kind)}${p.note ? ' · ' + esc(p.note) : ''}</span>
-      </div>
-      <h2>${esc(p.name)}</h2>
-    </div>
-    <div class="page-head-right">
-      <button type="button" class="btn-next-story" id="btnNextStory">${esc(nextLabel)}</button>
-    </div>
-  `);
-  head.querySelector('#btnNextStory').onclick = () => go(nextIdx);
-  main.append(head);
-
-  // Active Cross-Filter Bar
   if (st.click) {
-    const bar = el('div', 'cross-bar', `<span>Đang lọc chéo theo <strong>${esc(FL[st.click.field] || st.click.field)}</strong> = <strong>${esc(st.click.disp || st.click.value)}</strong></span>`);
-    const acts = el('div', 'cross-actions');
+    const bar = el('div', 'cross-bar', `<span>Lọc chéo đang bật: <b>${esc(FL[st.click.field] || st.click.field)}</b> = <b>${esc(st.click.disp || st.click.value)}</b></span>`);
+    const acts = el('div', 'cb-acts');
     if (DRILL_THROUGH_FIELDS.has(st.click.field)) {
-      const dtBtn = el('button', 'btn-chip-action solid', 'Xem chi tiết (Drill-through) ↗');
-      dtBtn.onclick = () => openDrillThrough(st.click.field, st.click.value);
-      acts.append(dtBtn);
+      const db = el('button', 'cb-btn solid', '↗ Drill-through');
+      db.onclick = () => openDrillThrough(st.click.field, st.click.value);
+      acts.append(db);
     }
-    const clrBtn = el('button', 'btn-chip-action', 'Bỏ lọc chéo');
-    clrBtn.onclick = () => { st.click = null; refresh(); };
-    acts.append(clrBtn);
-    bar.append(acts);
-    main.append(bar);
+    const cb = el('button', 'cb-btn', 'Bỏ lọc chéo');
+    cb.onclick = () => { st.click = null; refresh(); };
+    acts.append(cb); bar.append(acts); cv.append(bar);
   }
 
-  // KPI Cards (Power BI left-accent cards)
-  const kStrip = el('div', 'kpi-strip');
+  // KPI Row
+  const kRow = el('div', 'kpi-row');
   p.kpis().forEach(x => {
     const cls = x.bad === true ? 'bad' : x.bad === false ? 'good' : '';
-    const cardCls = x.bad === true ? ' is-bad' : x.bad === false ? ' is-good' : '';
-    kStrip.append(el('div', 'kpi-cell' + cardCls, `
-      <div class="kpi-lbl">${esc(x.label)}</div>
-      <div class="kpi-val ${cls}">${fmt(x.value, x.fmt)}</div>
-      <div class="kpi-sub"><span class="kpi-dot ${cls}"></span><span>${esc(x.note)}</span></div>
-    `));
+    kRow.append(el('div', 'kpi-card', `<div class="kpi-top"><span class="kpi-lbl">${esc(x.label)}</span><span class="kpi-ind ${cls}"></span></div><div class="kpi-val ${cls}">${fmt(x.value, x.fmt)}</div><div class="kpi-sub">${esc(x.note)}</div>`));
   });
-  main.append(kStrip);
+  cv.append(kRow);
 
-  // Key Takeaway Banner
-  main.append(el('div', 'key-takeaway', `<span class="kt-pill">ĐIỂM CHÍNH</span><span>${esc(p.headline)}</span>`));
-
-  // Data Storytelling 4-Step Dynamic Panel
-  if (p.story) {
-    const stData = p.story();
-    const box = el('section', 'story-box' + (showStory ? '' : ' collapsed'), `
-      <div class="story-head">
-        <div class="story-head-title">
-          <span>Câu chuyện dữ liệu (Storytelling)</span>
-          <span class="story-badge">Tự động cập nhật theo bộ lọc</span>
-        </div>
-        <button type="button" class="story-toggle" id="storyFoldBtn">${showStory ? 'Thu gọn' : 'Mở rộng'}</button>
-      </div>
-      <div class="story-grid">
-        <div class="story-col">
-          <div class="story-k">1. Câu hỏi kinh doanh</div>
-          <p class="story-text">${esc(stData.q)}</p>
-        </div>
-        <div class="story-col">
-          <div class="story-k why">2. Phát hiện chính</div>
-          <ul class="story-list">${stData.f.map(item => `<li>${item}</li>`).join('')}</ul>
-        </div>
-        <div class="story-col">
-          <div class="story-k warn">3. Nguyên nhân cốt lõi</div>
-          <p class="story-text">${esc(stData.w)}</p>
-        </div>
-        <div class="story-col">
-          <div class="story-k act">4. Hành động đề xuất</div>
-          <p class="story-text">${esc(stData.a)}</p>
-        </div>
-      </div>
-    `);
-    box.querySelector('#storyFoldBtn').onclick = () => {
-      showStory = !showStory;
-      const topBtn = document.getElementById('btnToggleStory');
-      topBtn.classList.toggle('on', showStory);
-      topBtn.setAttribute('aria-pressed', String(showStory));
-      refresh();
-    };
-    main.append(box);
-  }
-
-  // Visual Grid
-  const g = el('div', 'grid');
+  // Visual Grid: CE-C130 = 3×2 (6 tiles), others = 2×2 (4 tiles)
+  const g = el('div', 'vis-grid' + (p.code === 'CE-C130' ? ' cols-3' : ''));
   p.visuals.forEach((vis, j) => {
-    const card = el('div', 'card' + (vis.wide ? ' wide' : ''));
-    const headRow = el('div', 'card-head');
-    headRow.append(el('div', 'card-title-wrap', `<h3>${esc(vis.title)}</h3>${vis.sub ? `<p class="card-sub">${esc(vis.sub)}</p>` : ''}`));
+    const card = el('div', 'vis-card');
+    const hd = el('div', 'vc-head');
+    const tw = el('div', 'vc-tw');
+    const ctrls = el('div', 'vc-ctrls');
 
-    // Toggle Forecast / Usual on CE-C130 main chart
-    if (vis.forecastToggle) {
-      const seg = el('div', 'seg');
-      const b1 = el('button', activeForecastMode === 'usual' ? 'on' : '', 'Thực tế & Thường đạt');
-      const b2 = el('button', activeForecastMode === 'forecast' ? 'on' : '', 'Xu thế & Dự báo 4T');
+    // Special Bookmark slots for CE-C130 so Forecast + Seasonality + Forecast Table all fit cleanly in 1 screen!
+    if (vis.id === 'ce_rev_combo') {
+      tw.innerHTML = `<h3 class="vc-title">${activeForecastMode === 'forecast' ? 'Xu thế & Dự báo doanh thu 4 tháng?' : 'Doanh thu thực tế & thường đạt theo tháng?'}</h3><div class="vc-sub">${activeForecastMode === 'forecast' ? 'MA3 + dự báo OLS kèm biên tin cậy 95%' : 'Cột: thực tế · đường: TB 6 tháng trước'}</div>`;
+      const bm = el('div', 'bm-group');
+      const b1 = el('button', 'bm-btn' + (activeForecastMode === 'usual' ? ' on' : ''), 'Thường đạt');
+      const b2 = el('button', 'bm-btn' + (activeForecastMode === 'forecast' ? ' on' : ''), 'Dự báo 4T');
       b1.onclick = () => { activeForecastMode = 'usual'; refresh(); };
       b2.onclick = () => { activeForecastMode = 'forecast'; refresh(); };
-      seg.append(b1, b2);
-      const cw = el('div', 'card-controls'); cw.append(seg); headRow.append(cw);
+      bm.append(b1, b2); ctrls.append(bm);
+    } else if (vis.id === 'ce_heat') {
+      tw.innerHTML = `<h3 class="vc-title">${ceSlot5Mode === 'season' ? 'Chỉ số mùa vụ theo Thứ trong tuần?' : 'Bảng nhiệt doanh thu Vùng × Quý'}</h3><div class="vc-sub">${ceSlot5Mode === 'season' ? 'Chuẩn = 1,00 · phát hiện bất thường |z| > 3' : 'Màu đậm = doanh thu lớn hơn'}</div>`;
+      const bm = el('div', 'bm-group');
+      const b1 = el('button', 'bm-btn' + (ceSlot5Mode === 'heat' ? ' on' : ''), 'Vùng × Quý');
+      const b2 = el('button', 'bm-btn' + (ceSlot5Mode === 'season' ? ' on' : ''), 'Mùa vụ Thứ');
+      b1.onclick = () => { ceSlot5Mode = 'heat'; refresh(); };
+      b2.onclick = () => { ceSlot5Mode = 'season'; refresh(); };
+      bm.append(b1, b2); ctrls.append(bm);
+    } else if (vis.id === 'ce_warn_tbl') {
+      tw.innerHTML = `<h3 class="vc-title">${ceSlot6Mode === 'fcast' ? 'Bảng dự báo 4 tháng tới (95% CI)' : 'Cảnh báo lệch thường đạt (±10%)'}</h3><div class="vc-sub">${ceSlot6Mode === 'fcast' ? 'Xu thế giảm chấn · Power BI Forecast' : 'Bấm ↗ để Drill-through chi tiết tháng'}</div>`;
+      const bm = el('div', 'bm-group');
+      const b1 = el('button', 'bm-btn' + (ceSlot6Mode === 'warn' ? ' on' : ''), 'Cảnh báo');
+      const b2 = el('button', 'bm-btn' + (ceSlot6Mode === 'fcast' ? ' on' : ''), 'Dự báo 4T');
+      b1.onclick = () => { ceSlot6Mode = 'warn'; refresh(); };
+      b2.onclick = () => { ceSlot6Mode = 'fcast'; refresh(); };
+      bm.append(b1, b2); ctrls.append(bm);
+    } else {
+      tw.innerHTML = `<h3 class="vc-title" title="${esc(vis.title)}">${esc(vis.title)}</h3><div class="vc-sub">${esc(vis.sub || '')}</div>`;
     }
 
-    // Pivot Controls on BH-P230 OLAP Matrix
+    // Pivot controls
     if (vis.type === 'pivot') {
-      const cw = el('div', 'card-controls pivot-selects');
-      const mkSel = (lbl, opts, val, cb) => {
-        const sp = el('span', '', esc(lbl));
-        const s = el('select', '');
+      const mk = (opts, val, cb) => {
+        const s = el('select', 'pv-sel');
         opts.forEach(([v, t]) => { const o = el('option', '', esc(t)); o.value = v; o.selected = v === val; s.append(o); });
         s.onchange = () => { cb(s.value); refresh(); };
-        cw.append(sp, s);
+        return s;
       };
-      mkSel('Hàng:', [['grp', 'Nhóm ngành'], ['region', 'Vùng'], ['state', 'Bang'], ['pay', 'Phương thức TT']], pivotCfg.r, v => pivotCfg.r = v);
-      mkSel('Cột:', [['yq', 'Quý'], ['year', 'Năm'], ['ym', 'Tháng'], ['region', 'Vùng']], pivotCfg.c, v => pivotCfg.c = v);
-      mkSel('Chỉ số:', [['rev', 'Doanh thu'], ['ord', 'Số đơn'], ['aov', 'AOV'], ['frp', '% Phí VC'], ['late', '% Giao trễ']], pivotCfg.m, v => pivotCfg.m = v);
-      headRow.append(cw);
+      ctrls.append(
+        mk([['grp', 'H: Nhóm'], ['region', 'H: Vùng'], ['state', 'H: Bang'], ['pay', 'H: TT']], pivotCfg.r, v => pivotCfg.r = v),
+        mk([['yq', 'C: Quý'], ['year', 'C: Năm'], ['ym', 'C: Tháng'], ['region', 'C: Vùng']], pivotCfg.c, v => pivotCfg.c = v),
+        mk([['rev', 'Doanh thu'], ['ord', 'Số đơn'], ['aov', 'AOV'], ['frp', '% Phí VC'], ['late', '% Trễ']], pivotCfg.m, v => pivotCfg.m = v)
+      );
     }
 
-    card.append(headRow);
-
-    // Hierarchy Drill-down / Roll-up Bar
-    let activeField = vis.key;
-    let ds = null;
+    // Hierarchy Drill buttons
+    let activeField = vis.key, ds = null;
     if (vis.hierarchy) {
       ds = drillStates[vis.id] || (drillStates[vis.id] = { level: vis.defaultLevel || 0, filters: [], mode: 'cross' });
       activeField = vis.hierarchy[ds.level].field;
-      const dBar = el('div', 'drill-bar');
-      const upBtn = el('button', 'mini-btn', '↑ Lên cấp');
-      upBtn.disabled = ds.level === 0;
-      upBtn.onclick = () => {
-        if (ds.level > 0) { ds.level--; ds.filters.pop(); refresh(); }
-      };
-      const drillToggle = el('button', 'mini-btn' + (ds.mode === 'drill' ? ' on' : ''), ds.mode === 'drill' ? '↓ Đang bật Drill-down' : '↓ Bật Drill-down');
-      drillToggle.disabled = ds.level >= vis.hierarchy.length - 1;
-      drillToggle.onclick = () => {
-        ds.mode = ds.mode === 'drill' ? 'cross' : 'drill';
-        refresh();
-      };
-      const crumbHtml = ds.filters.length
-        ? `${esc(vis.hierarchy[0].label)} › ${ds.filters.map(f => `<b>${esc(f.label)}</b>`).join(' › ')} › <b>${esc(vis.hierarchy[ds.level].label)}</b>`
-        : `Cấp: <b>${esc(vis.hierarchy[ds.level].label)}</b>`;
-      dBar.append(upBtn, drillToggle, el('span', 'crumb', crumbHtml));
-      card.append(dBar);
+      const up = el('button', 'dr-btn', '↑'); up.title = 'Roll-up lên cấp cha'; up.disabled = ds.level === 0;
+      up.onclick = () => { if (ds.level > 0) { ds.level--; ds.filters.pop(); refresh(); } };
+      const dn = el('button', 'dr-btn' + (ds.mode === 'drill' ? ' on' : ''), `↓ ${vis.hierarchy[ds.level].label}`);
+      dn.title = 'Bật chế độ bấm cột để khoan sâu (Drill-down)';
+      dn.disabled = ds.level >= vis.hierarchy.length - 1;
+      dn.onclick = () => { ds.mode = ds.mode === 'drill' ? 'cross' : 'drill'; refresh(); };
+      ctrls.append(up, dn);
     }
 
-    if (vis.type === 'pivot') {
+    hd.append(tw, ctrls);
+    card.append(hd);
+
+    const body = el('div', 'vc-body');
+    if (vis.id === 'ce_rev_combo' && activeForecastMode === 'forecast') {
+      const fc = computeForecast(j);
+      if (fc.n < 3) body.append(el('div', 'vc-empty', 'Cần ≥ 3 tháng để dự báo'));
+      else { const c = el('canvas'); body.append(c); charts.push(new Chart(c, buildForecastChart(fc))); }
+    } else if (vis.id === 'ce_heat' && ceSlot5Mode === 'season') {
+      const sea = computeSeasonality('ce_sea');
+      const c = el('canvas'); body.append(c);
+      charts.push(new Chart(c, {
+        type: 'bar',
+        data: { labels: sea.labels, datasets: [
+          { type: 'bar', label: 'Chỉ số mùa vụ', data: sea.values, backgroundColor: sea.values.map(v => v >= 1 ? C_NAVY : '#8AB4E8'), order: 2 },
+          { type: 'line', label: 'Chuẩn 1,00', data: sea.labels.map(() => 1), borderColor: '#E66C37', borderDash: [4, 3], borderWidth: 1.5, pointRadius: 0, order: 1 }
+        ] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { align: 'start' } },
+          scales: { x: { grid: { display: false } }, y: { grid: { color: '#E5E9F0' }, beginAtZero: true, max: Math.max(1.3, ...sea.values) * 1.1 } } }
+      }));
+      card.append(body);
+      if (sea.anomalies.length) card.append(el('div', 'anom-note', `Bất thường |z|>3: ${sea.anomalies.slice(0, 2).map(a => `${a.date} (${fmt(a.val, 'n')} đơn, z=${a.z.toFixed(1)})`).join(' · ')}`));
+      g.append(card);
+      return;
+    } else if (vis.id === 'ce_warn_tbl' && ceSlot6Mode === 'fcast') {
+      body.classList.add('scroll');
+      const fc = computeForecast('ce_fcast_tbl');
+      if (fc.table.length) {
+        body.innerHTML = `<table class="pbi-tbl"><thead><tr><th>Tháng</th><th>Dự báo (BRL)</th><th>Thấp 95%</th><th>Cao 95%</th></tr></thead><tbody>${fc.table.map(r => `<tr><td>${r.ym}</td><td><b>${fmt(r.pred, 'n')}</b></td><td>${fmt(r.low, 'n')}</td><td>${fmt(r.high, 'n')}</td></tr>`).join('')}</tbody></table>`;
+        card.append(body);
+        card.append(el('div', 'anom-note', `RMSE = ${fmt(fc.rmse || 0, 'n')} BRL · Chuỗi sạch ${fc.n} tháng (01/2017–08/2018)`));
+      } else { body.append(el('div', 'vc-empty', 'Cần ≥ 3 tháng để lập bảng dự báo')); card.append(body); }
+      g.append(card);
+      return;
+    } else if (vis.type === 'pivot') {
+      body.classList.add('scroll');
       const mFn = pivotCfg.m === 'rev' ? REV : pivotCfg.m === 'ord' ? ORD : pivotCfg.m === 'aov' ? ix => div(REV(ix), ORD(ix))
         : pivotCfg.m === 'frp' ? ix => div(sum('S', 'freight', ix), REV(ix)) : LATE_S;
       const mFmt = pivotCfg.m === 'rev' || pivotCfg.m === 'ord' ? 'n' : pivotCfg.m === 'aov' ? 'd' : 'p1';
       const d = grid('S', pivotCfg.r, pivotCfg.c, rows('S', j), mFn);
-      if (!d.labels.length) card.append(el('div', 'empty', 'Không có dữ liệu với bộ lọc đang chọn'));
-      else card.append(tableOf({ type: 'heat', key: pivotCfg.r, fmt: mFmt, drillThrough: DRILL_THROUGH_FIELDS.has(pivotCfg.r) }, d, j));
-    } else if (vis.forecastToggle && activeForecastMode === 'forecast') {
-      const fc = computeForecast(j);
-      if (fc.n < 3) card.append(el('div', 'empty', 'Cần ít nhất 3 tháng dữ liệu để tính xu thế và dự báo'));
-      else {
-        const box = el('div', 'chart-box tall'), cv = el('canvas');
-        box.append(cv); card.append(box);
-        charts.push(new Chart(cv, buildForecastChart(fc)));
-      }
+      if (!d.labels.length) body.append(el('div', 'vc-empty', 'Không có dữ liệu với bộ lọc đang chọn'));
+      else body.append(tableOf({ type: 'heat', key: pivotCfg.r, fmt: mFmt, drillThrough: DRILL_THROUGH_FIELDS.has(pivotCfg.r) }, d, j));
     } else {
       const d = vis.hierarchy ? vis.build(j, activeField, ds.filters) : vis.build(j);
-      if (!d.labels.length) card.append(el('div', 'empty', 'Không có dữ liệu với bộ lọc đang chọn'));
-      else if (vis.type === 'table' || vis.type === 'heat') card.append(tableOf(vis, d, j));
-      else {
-        const box = el('div', 'chart-box' + (vis.wide ? ' tall' : '')), cv = el('canvas');
-        box.append(cv); card.append(box);
-        charts.push(new Chart(cv, chartOf(vis, d, j, activeField, ds)));
-      }
+      if (!d.labels.length) body.append(el('div', 'vc-empty', 'Không có dữ liệu với bộ lọc đang chọn'));
+      else if (vis.type === 'table' || vis.type === 'heat') { body.classList.add('scroll'); body.append(tableOf(vis, d, j)); }
+      else { const c = el('canvas'); body.append(c); charts.push(new Chart(c, chartOf(vis, d, j, activeField, ds))); }
     }
+    card.append(body);
     g.append(card);
   });
-  main.append(g);
+  cv.append(g);
 
-  // Khối Phân tích dòng thời gian chuyên sâu (Mùa vụ & Dự báo 4 tháng) trên CE-C130
-  if (p.extraSection === 'timeseries') {
-    const fc = computeForecast('ts_fc');
-    const sea = computeSeasonality('ts_sea');
-
-    main.append(el('div', 'section-divider', `
-      <h3>Phân tích dòng thời gian: Mùa vụ theo thứ &amp; Dự báo 4 tháng tới</h3>
-      <span>Tính trực tiếp theo bộ lọc hiện hành · Đáp ứng mục Dự báo, Xu thế &amp; Tính mùa vụ</span>
-    `));
-
-    const tsGrid = el('div', 'grid');
-
-    // Card 1: Seasonality Index
-    const sCard = el('div', 'card');
-    sCard.append(el('div', 'card-head', `<div class="card-title-wrap"><h3>Chỉ số mùa vụ theo Thứ trong tuần (chuẩn = 1,00)</h3><p class="card-sub">Tỷ lệ đơn TB từng thứ / đơn TB cả tuần (lọc đơn hợp lệ)</p></div>`));
-    const sBox = el('div', 'chart-box short'), sCv = el('canvas');
-    sBox.append(sCv); sCard.append(sBox);
-    if (sea.anomalies.length) {
-      sCard.append(el('div', 'anomaly-strip', `<strong>Bất thường |z| &gt; 3 (so với TB trượt 7 ngày):</strong> ${sea.anomalies.map(a => `${a.date} (${fmt(a.val, 'n')} đơn, z=${a.z.toFixed(1)})`).join(' · ')}`));
-    }
-    tsGrid.append(sCard);
-    charts.push(new Chart(sCv, {
-      type: 'bar',
-      data: {
-        labels: sea.labels,
-        datasets: [
-          { type: 'bar', label: 'Chỉ số mùa vụ', data: sea.values, backgroundColor: sea.values.map(v => v >= 1 ? C_BLUE : '#93BFE5'), borderRadius: 2, order: 2 },
-          { type: 'line', label: 'Mức chuẩn (1,00)', data: sea.labels.map(() => 1), borderColor: C_AMBER, borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, order: 1 }
-        ]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { position: 'top' }, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${fmt(c.raw, 'd2')}` } } },
-        scales: { x: { grid: { display: false } }, y: { grid: { color: '#E8ECEF' }, beginAtZero: true, max: Math.max(1.3, ...sea.values) * 1.1 } }
-      }
-    }));
-
-    // Card 2: Forecast Table (4 months)
-    const fCard = el('div', 'card');
-    fCard.append(el('div', 'card-head', `<div class="card-title-wrap"><h3>Bảng dự báo doanh thu 4 tháng tới (khoảng tin cậy 95%)</h3><p class="card-sub">Xu thế giảm chấn kết hợp OLS + 3 tháng cuối · RMSE = ${fmt(fc.rmse || 0, 'n')} BRL</p></div>`));
-    if (fc.table.length) {
-      const tw = el('div', 'tbl-wrap'), tb = el('table');
-      tb.innerHTML = `<thead><tr><th>Tháng dự báo</th><th>Dự báo (BRL)</th><th>Thấp (95%)</th><th>Cao (95%)</th></tr></thead>
-        <tbody>${fc.table.map(r => `<tr><td class="mono">${r.ym}</td><td><b>${fmt(r.pred, 'n')}</b></td><td>${fmt(r.low, 'n')}</td><td>${fmt(r.high, 'n')}</td></tr>`).join('')}</tbody>`;
-      tw.append(tb); fCard.append(tw);
-      fCard.append(el('div', 'anomaly-strip', `<strong>Lưu ý đọc dự báo:</strong> Khoảng tin cậy rộng do chuỗi sạch chỉ gồm ${fc.n} tháng (01/2017–08/2018); dùng tương đương tính năng <em>Analytics → Forecast</em> trên Power BI.`));
-    } else {
-      fCard.append(el('div', 'empty', 'Cần ít nhất 3 tháng dữ liệu để lập bảng dự báo'));
-    }
-    tsGrid.append(fCard);
-    main.append(tsGrid);
-  }
-
-  main.append(el('div', 'foot-note', `
-    <span>Bấm vào cột/lát/dòng để lọc chéo · Bấm đúp hoặc nhấn ↗ để Drill-through · Rê chuột xem Tooltip liên bảng.</span>
-    <span>Ngưỡng cảnh báo: % giao trễ &gt; 10% · điểm TB &lt; 4,00 · AOV &lt; 125 BRL · % phí VC &gt; 18% · % đơn hủy &gt; 1,5%.</span>
-  `));
+  cv.append(el('div', 'cv-foot', `<span class="cv-foot-pill">ĐIỂM CHÍNH</span><span class="cv-foot-txt">${esc(p.headline)}</span><span class="cv-foot-tip">Bấm lọc chéo · Đúp/↗ Drill-through · Rê chuột Tooltip</span>`));
+  renderStoryPane(p, p.story ? p.story() : null);
 }
 
 function buildForecastChart(fc) {
@@ -3178,110 +2668,89 @@ function buildForecastChart(fc) {
     data: {
       labels: fc.labels,
       datasets: [
-        { label: 'Doanh thu thực tế', data: fc.actual, borderColor: C_BLUE, backgroundColor: C_BLUE, borderWidth: 2, pointRadius: 2.5, spanGaps: false },
-        { label: 'Xu thế (MA3)', data: fc.trend, borderColor: '#64748B', borderDash: [4, 3], borderWidth: 1.5, pointRadius: 0, spanGaps: true },
-        { label: 'Dự báo 4 tháng', data: fc.forecast, borderColor: C_AMBER, backgroundColor: C_AMBER, borderDash: [6, 4], borderWidth: 2.2, pointRadius: 3, spanGaps: true },
-        { label: 'Biên trên 95%', data: fc.high, borderColor: '#E8C589', borderWidth: 1, pointRadius: 0, fill: '+1', backgroundColor: 'rgba(168, 111, 12, 0.12)', spanGaps: true },
-        { label: 'Biên dưới 95%', data: fc.low, borderColor: '#E8C589', borderWidth: 1, pointRadius: 0, fill: false, spanGaps: true }
+        { label: 'Thực tế', data: fc.actual, borderColor: '#1D3B78', backgroundColor: '#1D3B78', borderWidth: 2, pointRadius: 2, spanGaps: false },
+        { label: 'MA3', data: fc.trend, borderColor: '#797775', borderDash: [3, 3], borderWidth: 1.3, pointRadius: 0, spanGaps: true },
+        { label: 'Dự báo 4T', data: fc.forecast, borderColor: '#E66C37', backgroundColor: '#E66C37', borderDash: [5, 3], borderWidth: 2, pointRadius: 2.5, spanGaps: true },
+        { label: 'Biên trên', data: fc.high, borderColor: '#F3B492', borderWidth: 1, pointRadius: 0, fill: '+1', backgroundColor: 'rgba(230,108,55,0.14)', spanGaps: true },
+        { label: 'Biên dưới', data: fc.low, borderColor: '#F3B492', borderWidth: 1, pointRadius: 0, fill: false, spanGaps: true }
       ]
     },
     options: {
       responsive: true, maintainAspectRatio: false,
       interaction: { mode: 'index', intersect: false },
-      plugins: {
-        legend: { position: 'top', labels: { filter: item => item.datasetIndex < 3 } },
-        tooltip: { callbacks: { label: c => c.raw === null ? null : `${c.dataset.label}: ${fmt(c.raw, 'n')} BRL` } }
-      },
+      plugins: { legend: { align: 'start', labels: { filter: it => it.datasetIndex < 3 } },
+        tooltip: { callbacks: { label: c => c.raw === null ? null : `${c.dataset.label}: ${fmt(c.raw, 'n')} BRL` } } },
       scales: {
-        x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 12 } },
-        y: { grid: { color: '#E8ECEF' }, beginAtZero: true, ticks: axisFmt('n') }
+        x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 9, font: { size: 9.5 } } },
+        y: { grid: { color: '#E5E9F0' }, beginAtZero: true, ticks: { ...axisFmt('n'), font: { size: 9.5 } } }
       }
     }
   };
 }
 
 function clickOn(j, vis, key, disp, activeField, ds) {
-  if (key === undefined) {
-    if (st.click && st.click.src === j) { st.click = null; setTimeout(refresh); }
-    return;
-  }
+  if (key === undefined) { if (st.click && st.click.src === j) { st.click = null; setTimeout(refresh); } return; }
   if (ds && ds.mode === 'drill' && ds.level < vis.hierarchy.length - 1) {
     ds.filters.push({ field: activeField, value: key, label: disp || key });
     ds.level++;
     if (ds.level >= vis.hierarchy.length - 1) ds.mode = 'cross';
-    setTimeout(refresh);
-    return;
+    setTimeout(refresh); return;
   }
-  st.click = st.click && st.click.src === j && st.click.value === key && st.click.field === activeField
-    ? null : { field: activeField, value: key, disp, src: j };
+  st.click = st.click && st.click.src === j && st.click.value === key && st.click.field === activeField ? null : { field: activeField, value: key, disp, src: j };
   setTimeout(refresh);
 }
 const selOf = (j, label) => !st.click || st.click.src !== j || st.click.value === label;
 
 function tableOf(vis, d, j) {
-  const wrap = el('div', 'tbl-wrap'), tb = el('table'), fs = vis.fmt || 'n';
+  const tb = el('table', 'pbi-tbl'), fs = vis.fmt || 'n';
   const showDT = !!(vis.drillThrough && DRILL_THROUGH_FIELDS.has(vis.key));
   const thead = el('thead'), head = el('tr');
   head.append(el('th', '', esc(FL[vis.key] || 'Đối tượng')));
   d.series.forEach(s => head.append(el('th', '', esc(s.name))));
-  if (showDT) head.append(el('th', 'center', 'Chi tiết'));
+  if (showDT) head.append(el('th', 'c', ''));
   thead.append(head); tb.append(thead);
 
   const tbody = el('tbody');
   const nums = vis.type === 'heat' ? d.series.slice(vis.skip0 ? 1 : 0).flatMap(s => s.values).filter(v => typeof v === 'number') : [];
   const max = nums.length ? Math.max(...nums) : 1;
-
   d.labels.forEach((lab, r) => {
     const isSel = st.click && st.click.src === j && st.click.value === lab;
     const isDim = st.click && st.click.src === j && !isSel;
     const tr = el('tr', 'click' + (isSel ? ' sel' : isDim ? ' dim' : ''));
     const dispLab = (vis.key === 'state' && UF_TO_NAME[lab]) ? `${lab} · ${UF_TO_NAME[lab]}` : lab;
-    const td0 = el('td', '', esc(dispLab));
-    td0.title = dispLab;
-    tr.append(td0);
-
+    const td0 = el('td', '', esc(dispLab)); td0.title = dispLab; tr.append(td0);
     d.series.forEach((s, c) => {
       const v = s.values[r], f = Array.isArray(fs) ? fs[c] : fs;
-      const td = el('td', '', f === 't'
-        ? `<span class="pill ${String(v).startsWith('Vượt') ? 'neg' : v === 'Đạt' ? 'pos' : 'warn'}">${esc(v)}</span>`
-        : fmt(v, f));
+      const td = el('td', '', f === 't' ? `<span class="pill ${String(v).startsWith('Vượt') ? 'neg' : v === 'Đạt' ? 'pos' : 'warn'}">${esc(v)}</span>` : fmt(v, f));
       if (vis.type === 'heat' && typeof v === 'number' && !(vis.skip0 && c === 0)) {
         const a = Math.min(Math.max(v, 0) / (max || 1), 1);
-        td.style.background = `rgba(${curTheme().rgb}, ${(a * 0.78).toFixed(2)})`;
-        if (a > 0.52) td.style.color = '#FFFFFF';
+        td.style.background = `rgba(${curTheme().rgb}, ${(a * 0.8).toFixed(2)})`;
+        if (a > 0.5) td.style.color = '#FFFFFF';
       }
-      if (vis.warn && typeof v === 'number' && f.startsWith && f.startsWith('p') && (vis.warnCol === undefined || c === vis.warnCol)) {
-        td.className = vis.warn(v);
-      }
+      if (vis.warn && typeof v === 'number' && f.startsWith && f.startsWith('p') && (vis.warnCol === undefined || c === vis.warnCol)) td.className = vis.warn(v);
       tr.append(td);
     });
-
     if (showDT) {
-      const tdDt = el('td', 'center');
-      const b = el('button', 'dt-btn', '↗');
+      const td = el('td', 'c'), b = el('button', 'dt-ic', '↗');
       b.title = `Drill-through: ${dispLab}`;
-      b.setAttribute('aria-label', `Mở chi tiết ${dispLab}`);
       b.onclick = e => { e.stopPropagation(); openDrillThrough(vis.key, lab); };
-      tdDt.append(b);
-      tr.append(tdDt);
+      td.append(b); tr.append(td);
     }
-
     tr.onmousemove = e => showTooltip(e, vis.key, lab);
     tr.onmouseleave = hideTooltip;
     tr.onclick = () => clickOn(j, vis, lab, dispLab, vis.key, null);
     tr.ondblclick = () => { if (DRILL_THROUGH_FIELDS.has(vis.key)) openDrillThrough(vis.key, lab); };
     tbody.append(tr);
   });
-  tb.append(tbody); wrap.append(tb);
-  return wrap;
+  tb.append(tbody);
+  return tb;
 }
 
 function chartOf(vis, d, j, activeField, ds) {
-  const f = vis.fmt || 'n';
-  const fs = Array.isArray(f) ? f : [f, vis.type === 'pareto' ? 'p' : f];
+  const f = vis.fmt || 'n', fs = Array.isArray(f) ? f : [f, vis.type === 'pareto' ? 'p' : f];
   const labels = d.display || d.labels;
   const fieldKey = activeField || vis.key;
-
+  const th = curTheme();
   const useRichTT = TOOLTIP_FIELDS.has(fieldKey) && vis.type !== 'line2';
   let lastClick = { idx: -1, time: 0 };
 
@@ -3290,13 +2759,11 @@ function chartOf(vis, d, j, activeField, ds) {
     if (k < 0) return clickOn(j, vis, undefined, '', fieldKey, ds);
     const now = Date.now();
     if (lastClick.idx === k && now - lastClick.time < 340 && DRILL_THROUGH_FIELDS.has(fieldKey)) {
-      lastClick = { idx: -1, time: 0 };
-      return openDrillThrough(fieldKey, d.labels[k]);
+      lastClick = { idx: -1, time: 0 }; return openDrillThrough(fieldKey, d.labels[k]);
     }
     lastClick = { idx: k, time: now };
     clickOn(j, vis, d.labels[k], labels[k], fieldKey, ds);
   };
-
   const tipCfg = useRichTT ? {
     enabled: false,
     external: ctx => {
@@ -3306,143 +2773,62 @@ function chartOf(vis, d, j, activeField, ds) {
       const rect = ctx.chart.canvas.getBoundingClientRect();
       showTooltip({ clientX: rect.left + m.caretX, clientY: rect.top + m.caretY }, fieldKey, d.labels[idx]);
     }
-  } : {
-    callbacks: {
-      label: c => `${c.dataset.label || c.label}: ${fmt(c.raw, Array.isArray(f) ? fs[c.datasetIndex] : f)}`
-    }
-  };
+  } : { callbacks: { label: c => `${c.dataset.label || c.label}: ${fmt(c.raw, Array.isArray(f) ? fs[c.datasetIndex] : f)}` } };
 
   const base = {
-    responsive: true,
-    maintainAspectRatio: false,
-    onClick,
+    responsive: true, maintainAspectRatio: false, onClick,
     interaction: { mode: vis.type === 'donut' ? 'nearest' : 'index', intersect: vis.type === 'donut' },
-    plugins: { legend: { position: 'top' }, tooltip: tipCfg }
+    plugins: { legend: { position: 'top', align: 'start' }, tooltip: tipCfg }
   };
-  const gridCfg = { color: '#E8ECEF' };
+  const gridCfg = { color: '#E5E9F0', borderDash: [2, 2] };
   const shade = c => d.labels.map(l => fadeHex(c, selOf(j, l)));
 
   if (vis.type === 'donut') {
     return {
       type: 'doughnut',
-      data: {
-        labels,
-        datasets: [{
-          data: d.values,
-          backgroundColor: d.labels.map((l, k) => fadeHex(PALETTE[k % PALETTE.length], selOf(j, l))),
-          borderColor: '#FFFFFF',
-          borderWidth: 2
-        }]
-      },
-      options: {
-        ...base, cutout: '64%',
-        plugins: {
-          legend: { position: 'right', labels: { boxWidth: 9, boxHeight: 9, font: { size: 11.5 } } },
-          tooltip: useRichTT ? tipCfg : {
-            callbacks: {
-              label: x => {
-                const s = x.dataset.data.reduce((a, b) => a + b, 0);
-                return `${x.label}: ${fmt(x.raw, f)} (${fmt(x.raw / s, 'p1')})`;
-              }
-            }
-          }
-        }
-      }
+      data: { labels, datasets: [{ data: d.values, backgroundColor: d.labels.map((l, k) => fadeHex(PBI_SERIES[k % PBI_SERIES.length], selOf(j, l))), borderColor: '#FFFFFF', borderWidth: 1.5 }] },
+      options: { ...base, cutout: '60%', plugins: { legend: { position: 'right', labels: { boxWidth: 8, font: { size: 10 } } },
+        tooltip: useRichTT ? tipCfg : { callbacks: { label: x => { const s = x.dataset.data.reduce((a, b) => a + b, 0); return `${x.label}: ${fmt(x.raw, f)} (${fmt(x.raw / s, 'p1')})`; } } } } }
     };
   }
-
   if (vis.type === 'bar' || vis.type === 'hbar' || vis.type === 'line') {
     const horiz = vis.type === 'hbar', line = vis.type === 'line';
-    const th = curTheme();
     const dsList = d.series
-      ? d.series.map((s, k) => ({ label: s.name, data: s.values, backgroundColor: k === 0 ? th.light : th.chart, borderRadius: 2 }))
-      : [{
-          label: '',
-          data: d.values,
-          backgroundColor: line ? th.chart : d.labels.map((l, k) => fadeHex(d.values[k] < 0 ? C_GREEN : th.chart, selOf(j, l))),
-          borderColor: th.chart,
-          borderWidth: line ? 2 : 0,
-          pointRadius: line ? 2.5 : 0,
-          borderRadius: line ? 0 : 2
-        }];
+      ? d.series.map((s, k) => ({ label: s.name, data: s.values, backgroundColor: k === 0 ? th.light : th.chart }))
+      : [{ label: '', data: d.values, backgroundColor: line ? th.chart : d.labels.map((l, k) => fadeHex(d.values[k] < 0 ? C_GREEN : th.chart, selOf(j, l))), borderColor: th.chart, borderWidth: line ? 2 : 0, pointRadius: line ? 2 : 0 }];
     return {
       type: line ? 'line' : 'bar',
       data: { labels, datasets: dsList },
-      options: {
-        ...base,
-        indexAxis: horiz ? 'y' : 'x',
-        plugins: { ...base.plugins, legend: { display: !!d.series, position: 'top' } },
-        scales: {
-          [horiz ? 'x' : 'y']: { grid: gridCfg, ticks: axisFmt(f) },
-          [horiz ? 'y' : 'x']: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: horiz ? 20 : 12 } }
-        }
-      }
+      options: { ...base, indexAxis: horiz ? 'y' : 'x',
+        plugins: { ...base.plugins, legend: { display: !!d.series, position: 'top', align: 'start' } },
+        scales: { [horiz ? 'x' : 'y']: { grid: gridCfg, ticks: { ...axisFmt(f), font: { size: 9.5 } } },
+          [horiz ? 'y' : 'x']: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: horiz ? false : true, maxTicksLimit: horiz ? 27 : 10, font: { size: horiz && labels.length > 18 ? 8.5 : 9.5 } } } } }
     };
   }
-
   if (vis.type === 'stack') {
     return {
       type: 'bar',
-      data: {
-        labels,
-        datasets: d.series.map((s, k) => ({
-          label: s.name,
-          data: s.values,
-          backgroundColor: NAMED[s.name] || PALETTE[k % PALETTE.length]
-        }))
-      },
-      options: {
-        ...base,
-        scales: {
-          x: { stacked: true, grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 12 } },
-          y: { stacked: true, grid: gridCfg, ticks: axisFmt(f), max: vis.pct ? 1 : undefined }
-        }
-      }
+      data: { labels, datasets: d.series.map((s, k) => ({ label: s.name, data: s.values, backgroundColor: NAMED[s.name] || PBI_SERIES[k % PBI_SERIES.length] })) },
+      options: { ...base, scales: { x: { stacked: true, grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 10, font: { size: 9.5 } } },
+        y: { stacked: true, grid: gridCfg, ticks: { ...axisFmt(f), font: { size: 9.5 } }, max: vis.pct ? 1 : undefined } } }
     };
   }
-
-  // combo / pareto / line2
-  const th = curTheme();
   const right = vis.dual || vis.type === 'pareto' || vis.type === 'line2';
   const s0 = d.series[0], s1 = d.series[1];
   const line2Color = vis.type === 'line2' && fs[0] === 'p1' ? C_GREEN : (vis.type === 'line2' ? C_RED : th.chart2);
   return {
     type: 'bar',
-    data: {
-      labels,
-      datasets: [
-        {
-          type: vis.type === 'line2' ? 'line' : 'bar',
-          label: s0.name, data: s0.values,
-          backgroundColor: vis.type === 'line2' ? th.chart : shade(th.chart),
-          borderColor: th.chart,
-          borderWidth: vis.type === 'line2' ? 2 : 0,
-          pointRadius: vis.type === 'line2' ? 2 : 0,
-          borderRadius: vis.type === 'line2' ? 0 : 2,
-          order: 2, yAxisID: 'y'
-        },
-        {
-          type: 'line',
-          label: s1.name, data: s1.values,
-          borderColor: line2Color,
-          backgroundColor: line2Color,
-          borderWidth: 2, pointRadius: 2,
-          order: 1, yAxisID: right ? 'y1' : 'y', spanGaps: true
-        }
-      ]
-    },
-    options: {
-      ...base,
-      plugins: {
-        ...base.plugins,
-        tooltip: useRichTT ? tipCfg : { callbacks: { label: c => `${c.dataset.label}: ${fmt(c.raw, fs[c.datasetIndex])}` } }
-      },
+    data: { labels, datasets: [
+      { type: vis.type === 'line2' ? 'line' : 'bar', label: s0.name, data: s0.values, backgroundColor: vis.type === 'line2' ? th.chart : shade(th.chart), borderColor: th.chart, borderWidth: vis.type === 'line2' ? 2 : 0, pointRadius: vis.type === 'line2' ? 1.8 : 0, order: 2, yAxisID: 'y' },
+      { type: 'line', label: s1.name, data: s1.values, borderColor: line2Color, backgroundColor: line2Color, borderWidth: 2, pointRadius: 1.8, order: 1, yAxisID: right ? 'y1' : 'y', spanGaps: true }
+    ] },
+    options: { ...base,
+      plugins: { ...base.plugins, tooltip: useRichTT ? tipCfg : { callbacks: { label: c => `${c.dataset.label}: ${fmt(c.raw, fs[c.datasetIndex])}` } } },
       scales: {
-        x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 12 } },
-        y: { grid: gridCfg, ticks: axisFmt(fs[0]), beginAtZero: vis.type !== 'line2' },
-        ...(right ? { y1: { position: 'right', grid: { display: false }, ticks: axisFmt(fs[1]), max: vis.type === 'pareto' ? 1 : undefined } } : {})
-      }
-    }
+        x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 10, font: { size: 9.5 } } },
+        y: { grid: gridCfg, ticks: { ...axisFmt(fs[0]), font: { size: 9.5 } }, beginAtZero: vis.type !== 'line2' },
+        ...(right ? { y1: { position: 'right', grid: { display: false }, ticks: { ...axisFmt(fs[1]), font: { size: 9.5 } }, max: vis.type === 'pareto' ? 1 : undefined } } : {})
+      } }
   };
 }
 
@@ -3450,63 +2836,33 @@ function go(i) {
   hideTooltip();
   activePage = i;
   document.body.dataset.role = pageRole(i);
-  const wrap = document.getElementById('wrap');
-  const side = document.getElementById('side');
-  side.classList.remove('mobile-open');
-
-  if (i < 0) {
-    wrap.classList.add('no-side');
-    document.body.classList.add('on-index');
-    st = null;
-  } else {
-    wrap.classList.remove('no-side');
-    document.body.classList.remove('on-index');
-    st = states[i] || (states[i] = defaults(PAGES[i]));
-  }
-  renderNav();
-  renderSide();
+  st = i < 0 ? null : (states[i] || (states[i] = defaults(PAGES[i])));
+  renderBottomTabs();
   refresh();
-  window.scrollTo({ top: 0, behavior: 'auto' });
-  try { localStorage.setItem('olist_bi_page_v2', String(i)); } catch (e) {}
+  try { localStorage.setItem('olist_pbi_page', String(i)); } catch (e) {}
 }
 
-// ======================================================================= 9. KHỞI ĐỘNG SỰ KIỆN
-document.addEventListener('click', () => {
-  document.querySelectorAll('.slicer.open').forEach(x => x.classList.remove('open'));
-});
-document.getElementById('btnToggleStory').onclick = () => {
-  showStory = !showStory;
-  const b = document.getElementById('btnToggleStory');
-  b.classList.toggle('on', showStory);
-  b.setAttribute('aria-pressed', String(showStory));
-  if (activePage >= 0) refresh();
-};
-document.getElementById('btnFilterMobile').onclick = () => {
-  if (activePage < 0) return go(0);
-  document.getElementById('side').classList.toggle('mobile-open');
+// ======================================================================= 9. KHỞI ĐỘNG
+document.addEventListener('click', () => document.querySelectorAll('.slicer.open').forEach(x => x.classList.remove('open')));
+document.getElementById('btnStoryPane').onclick = () => {
+  showStoryPane = !showStoryPane;
+  const b = document.getElementById('btnStoryPane');
+  b.classList.toggle('on', showStoryPane);
+  b.setAttribute('aria-pressed', String(showStoryPane));
+  document.getElementById('storyPane').classList.toggle('hidden', !showStoryPane);
+  setTimeout(() => charts.forEach(c => c.resize()), 30);
 };
 document.getElementById('btnCloseDrill').onclick = closeDrillThrough;
-document.getElementById('drillBackdrop').onclick = e => {
-  if (e.target.id === 'drillBackdrop') closeDrillThrough();
-};
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    closeDrillThrough();
-    document.getElementById('side').classList.remove('mobile-open');
-    document.querySelectorAll('.slicer.open').forEach(x => x.classList.remove('open'));
-  }
-});
+document.getElementById('drillBackdrop').onclick = e => { if (e.target.id === 'drillBackdrop') closeDrillThrough(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrillThrough(); document.querySelectorAll('.slicer.open').forEach(x => x.classList.remove('open')); } });
 
 document.getElementById('loading').remove();
-document.getElementById('wrap').hidden = false;
+document.getElementById('pbiBody').hidden = false;
 
-let start = -1;
+let start = 0; // Mặc định mở thẳng CE-C130 để thấy ngay giao diện Power BI chuẩn!
 try {
-  const saved = localStorage.getItem('olist_bi_page_v2');
-  if (saved !== null) {
-    const num = Number(saved);
-    if (!Number.isNaN(num) && num >= -1 && num < PAGES.length) start = num;
-  }
+  const sv = localStorage.getItem('olist_pbi_page');
+  if (sv !== null) { const n = Number(sv); if (!Number.isNaN(n) && n >= -1 && n < PAGES.length) start = n; }
 } catch (e) {}
 go(start);
 </script>
