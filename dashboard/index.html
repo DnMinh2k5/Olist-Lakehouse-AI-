@@ -1,9 +1,9 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Power BI · Olist Brazil DWH (Nhóm 2)</title>
+<title>Olist Brazil · Hệ thống Báo cáo Kinh doanh</title>
 <link rel="icon" href="data:,">
 <style>
   :root {
@@ -954,22 +954,19 @@
 <header class="pbi-top">
   <div class="pbi-brand">
     <div class="pbi-logo" aria-hidden="true"><i></i><i></i><i></i></div>
-    <h1 class="pbi-title">Power BI · Olist Brazil DWH (Nhóm 2)</h1>
+    <h1 class="pbi-title">Olist Brazil · Báo cáo Kinh doanh</h1>
     <span class="pbi-sep">|</span>
     <span class="pbi-scope">2016–2018 · Đơn vị: BRL</span>
   </div>
   <div class="pbi-top-actions">
     <button type="button" class="pbi-btn on" id="btnStoryPane" aria-pressed="true">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-      <span class="hide-sm">Storytelling</span>
+      <span class="hide-sm">Nhận định</span>
     </button>
-    <a class="pbi-btn primary" href="../index.html">
-      <span>Mục 11: Lakehouse &amp; AI ↗</span>
-    </a>
   </div>
 </header>
 
-<div id="loading">Đang nạp mô hình dữ liệu Power BI (Olist: 112.101 bán hàng · 99.441 đơn · 99.224 đánh giá · 103.877 thanh toán)…</div>
+<div id="loading">Đang tải dữ liệu kinh doanh Olist Brazil (2016–2018)…</div>
 
 <div class="pbi-body" id="pbiBody" hidden>
   <div class="pbi-desk">
@@ -1646,7 +1643,7 @@ const PAGES = [
       {
         id: 'p230_time_grp',
         title: 'Doanh thu theo phân cấp thời gian & nhóm ngành',
-        sub: 'Mặc định theo Quý giống bản gốc · Hỗ trợ Roll-up lên Năm hoặc Drill-down xuống Tháng',
+        sub: 'Hiển thị theo Quý · Hỗ trợ thu gọn lên Năm hoặc mở sâu xuống Tháng',
         type: 'stack', key: 'yq', defaultLevel: 1,
         hierarchy: [
           { field: 'year', label: 'Năm' },
@@ -1925,7 +1922,7 @@ const PAGES = [
       {
         id: 'v610_delay',
         title: 'Số ngày trễ TB theo bang / vùng (âm = giao sớm hơn hẹn)',
-        sub: 'Mặc định 27 bang giống bản gốc · Hỗ trợ Roll-up lên Vùng hoặc Drill-down lại Bang',
+        sub: 'So sánh 27 bang · Hỗ trợ gom theo Vùng hoặc xem chi tiết Bang',
         type: 'hbar', key: 'state_name', fmt: 'd', defaultLevel: 1,
         hierarchy: [
           { field: 'region', label: 'Vùng' },
@@ -1993,7 +1990,7 @@ const PAGES = [
         kpi('Điểm đánh giá TB', sc, 'd2', sc !== null && sc < 4, 'Ngưỡng ≥ 4,00'),
         kpi('% Đánh giá 5 sao', div(rated.filter(i => col('R', 'score')[i] === 5).length, rated.length), 'p1', null, 'Mức hài lòng cao'),
         kpi('% Tiêu cực (1–2 sao)', neg, 'p1', neg !== null && neg > 0.15, 'Ngưỡng ≤ 15%'),
-        kpi('% Có bình luận', avg('R', 'comment', r), 'p1', null, 'Đầu vào AI cảm xúc'),
+        kpi('% Có bình luận', avg('R', 'comment', r), 'p1', null, 'Khách để lại nhận xét'),
         kpi('Giờ phản hồi TB', avg('R', 'ans', r), 'd', null, 'Tốc độ CSKH')
       ];
     },
@@ -2009,8 +2006,8 @@ const PAGES = [
           `Đơn <strong>đúng hạn</strong> đạt TB <strong>${fmt(onTime, 'd2')} sao</strong>; đơn <strong>trễ hạn</strong> rơi xuống <strong>${fmt(late, 'd2')} sao</strong>.`,
           diff !== null ? `Chênh lệch do giao trễ gây ra là <strong>-${fmt(diff, 'd2')} sao</strong>.` : 'Chưa đủ dữ liệu đối chiếu đúng/trễ hạn.'
         ],
-        w: 'Khách hàng phản ứng rất gay gắt khi nhận hàng trễ hoặc chưa nhận được hàng dù hệ thống đã cập nhật trạng thái (như phát hiện bổ sung ở Mục 11 AI).',
-        a: 'Chủ động nhắn tin cảnh báo & xin lỗi khi đơn có nguy cơ trễ (xem điểm rủi ro từ mô hình AI Mục 11.2), giữ tỷ lệ đánh giá 1–2 sao dưới 15%.'
+        w: 'Khách hàng thường đánh giá 1–2 sao khi đơn bị giao trễ hoặc chưa nhận được hàng dù hệ thống đã cập nhật đã giao.',
+        a: 'Chủ động thông báo sớm và hỗ trợ khi đơn có nguy cơ giao trễ, kiểm soát tỷ lệ đánh giá 1–2 sao dưới ngưỡng 15%.'
       };
     },
     visuals: [
@@ -2153,7 +2150,7 @@ function showTooltip(e, field, value) {
   const displayName = (field === 'state' && UF_TO_NAME[value]) ? `${value} · ${UF_TO_NAME[value]}` : value;
   tt.innerHTML = `
     <div class="tt-head">${esc(displayName)}</div>
-    <div class="tt-dim">${esc(FL[field] || field)} · Report-Page Tooltip</div>
+    <div class="tt-dim">${esc(FL[field] || field)} · Tóm tắt chỉ số</div>
     <div class="tt-row"><span>Doanh thu</span><b>${fmt(m.rv, 'n')} (${fmt(m.share, 'p1')})</b></div>
     <div class="tt-row"><span>Số đơn / AOV</span><b>${fmt(m.ord, 'n')} · ${fmt(m.aov, 'd')}</b></div>
     <div class="tt-row"><span>% Giao trễ</span><b class="${lateCls}">${fmt(m.late, 'p1')}</b></div>
@@ -2296,8 +2293,8 @@ function options(field) {
 function buildCanvasHeader(p, isIndex) {
   const h = el('div', 'cv-head');
   const icon = isIndex ? ICONS.grid : ICONS[p.icon];
-  const title = isIndex ? 'INDEX · BỘ 8 DASHBOARD OLIST BRAZIL' : `${p.code} · ${p.name.toUpperCase()}`;
-  const sub = isIndex ? 'Đủ 4 tính chất: Dòng thời gian · OLAP · Vận hành · Tổng kết · Dữ liệu 01/2017–08/2018' : `${p.who} · ${p.kind}${p.note ? ' · ' + p.note : ''}`;
+  const title = isIndex ? 'TỔNG QUAN HỆ THỐNG BÁO CÁO OLIST BRAZIL' : `${p.code} · ${p.name.toUpperCase()}`;
+  const sub = isIndex ? '8 báo cáo theo phòng ban · Giai đoạn 01/2017–08/2018 · Đơn vị: BRL' : `${p.who} · ${p.kind}${p.note ? ' · ' + p.note : ''}`;
   h.append(el('div', 'cv-head-left', `<div class="cv-ico">${icon}</div><div class="cv-title-wrap"><h2 class="cv-title">${esc(title)}</h2><div class="cv-sub">${esc(sub)}</div></div>`));
 
   const pills = el('div', 'cv-pills');
@@ -2398,8 +2395,8 @@ function renderStoryPane(p, stData) {
   const pane = document.getElementById('storyPane');
   pane.classList.toggle('hidden', !showStoryPane);
   pane.innerHTML = '';
-  const hd = el('div', 'sp-head', `<div class="sp-title"><span>Câu chuyện dữ liệu</span><span class="sp-live">ĐỘNG</span></div>`);
-  const cl = el('button', 'sp-close', '×'); cl.title = 'Ẩn khung câu chuyện';
+  const hd = el('div', 'sp-head', `<div class="sp-title"><span>Phân tích &amp; Nhận định</span></div>`);
+  const cl = el('button', 'sp-close', '×'); cl.title = 'Ẩn khung nhận định';
   cl.onclick = () => {
     showStoryPane = false;
     pane.classList.add('hidden');
@@ -2409,22 +2406,22 @@ function renderStoryPane(p, stData) {
   hd.append(cl); pane.append(hd);
 
   if (!p) {
-    pane.append(el('div', 'sp-card', `<div class="sp-k">Cấu trúc báo cáo</div><p class="sp-p">Bộ 8 dashboard Power BI đáp ứng đủ 5 vai trò: <b>CE</b> (Ban giám đốc), <b>BH</b> (Bán hàng), <b>VC</b> (Vận chuyển), <b>CS</b> (CSKH) và <b>KT</b> (Kế toán).</p>`));
-    pane.append(el('div', 'sp-card c2', `<div class="sp-k">Mạch kể chuyện 5 chương</div><ul class="sp-ul"><li>Tăng trưởng mạnh nhờ số đơn mới (<b>+138% YoY</b>).</li><li>Doanh thu tập trung 80/20 vào 3 nhóm ngành & nhóm A.</li><li>Khách quay lại rất thấp (~<b>3,2%</b>).</li><li>Nghẽn giao Đông Bắc kéo tụt điểm <b>4,29 → 2,57</b>.</li><li><b>78%</b> dòng tiền qua thẻ tín dụng trả góp.</li></ul>`));
-    pane.append(el('div', 'sp-card c3', `<div class="sp-k">Điểm nâng cấp đủ 6/6</div><p class="sp-p">Màu sắc Power BI theo vai trò, Storytelling động, thanh tab & pill điều hướng, OLAP Drill-down / Pivot, Dự báo 4 tháng & Mùa vụ, Drill-through & Tooltip.</p>`));
-    const nb = el('button', 'sp-next', 'Bắt đầu trình bày: CE-C130 →');
+    pane.append(el('div', 'sp-card', `<div class="sp-k">Cấu trúc báo cáo</div><p class="sp-p">Hệ thống gồm 8 báo cáo phục vụ 5 bộ phận: <b>Ban giám đốc (CE)</b>, <b>Bán hàng (BH)</b>, <b>Vận chuyển (VC)</b>, <b>CSKH (CS)</b> và <b>Kế toán (KT)</b>.</p>`));
+    pane.append(el('div', 'sp-card c2', `<div class="sp-k">Tóm tắt kinh doanh</div><ul class="sp-ul"><li>Tăng trưởng mạnh nhờ số đơn mới (<b>+138% YoY</b>).</li><li>Doanh thu tập trung 80/20 vào 3 nhóm ngành &amp; nhóm A.</li><li>Khách quay lại rất thấp (~<b>3,2%</b>).</li><li>Nghẽn giao Đông Bắc kéo tụt điểm <b>4,29 → 2,57</b>.</li><li><b>78%</b> dòng tiền qua thẻ tín dụng trả góp.</li></ul>`));
+    pane.append(el('div', 'sp-card c3', `<div class="sp-k">Hướng dẫn thao tác</div><p class="sp-p">Chọn bộ lọc ở hàng trên để lọc đồng bộ toàn trang; bấm lên cột/dòng để lọc chéo; bấm đúp hoặc biểu tượng <b>↗</b> để xem hồ sơ chi tiết.</p>`));
+    const nb = el('button', 'sp-next', 'Xem Tổng quan chiến lược →');
     nb.onclick = () => go(0);
     pane.append(nb);
     return;
   }
 
-  pane.append(el('div', 'sp-card', `<div class="sp-k">1. Mục tiêu & câu hỏi</div><p class="sp-p">${esc(stData.q)}</p>`));
+  pane.append(el('div', 'sp-card', `<div class="sp-k">1. Mục tiêu &amp; câu hỏi</div><p class="sp-p">${esc(stData.q)}</p>`));
   pane.append(el('div', 'sp-card c2', `<div class="sp-k">2. Phát hiện theo bộ lọc</div><ul class="sp-ul">${stData.f.map(x => `<li>${x}</li>`).join('')}</ul>`));
   pane.append(el('div', 'sp-card c3', `<div class="sp-k">3. Nguyên nhân cốt lõi</div><p class="sp-p">${esc(stData.w)}</p>`));
   pane.append(el('div', 'sp-card c4', `<div class="sp-k">4. Quyết định hành động</div><p class="sp-p">${esc(stData.a)}</p>`));
 
   const nextIdx = p.nextCode === 'INDEX' ? -1 : PAGES.findIndex(x => x.code === p.nextCode);
-  const nextLbl = p.nextCode === 'INDEX' ? 'Hoàn tất · Về trang Index' : `Tiếp mạch: ${p.nextCode} →`;
+  const nextLbl = p.nextCode === 'INDEX' ? 'Về trang Tổng quan' : `Xem tiếp: ${p.nextCode} →`;
   const nb = el('button', 'sp-next', nextLbl);
   nb.onclick = () => go(nextIdx);
   pane.append(nb);
@@ -2501,7 +2498,7 @@ function renderIndex() {
   mx.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));
   cv.append(mx);
 
-  cv.append(el('div', 'cv-foot', `<span class="cv-foot-pill">HƯỚNG DẪN</span><span class="cv-foot-txt">Bấm tab bên dưới hoặc các nút mã trên thanh tiêu đề để chuyển trang Power BI; rê chuột xem Tooltip, bấm đúp / ↗ xem Drill-through.</span>`));
+  cv.append(el('div', 'cv-foot', `<span class="cv-foot-pill">HƯỚNG DẪN</span><span class="cv-foot-txt">Chọn tab phía dưới hoặc mã báo cáo ở thanh trên để chuyển trang; rê chuột xem nhanh, bấm đúp hoặc ↗ xem chi tiết.</span>`));
   renderStoryPane(null, null);
 }
 
@@ -2565,7 +2562,7 @@ function refresh() {
       b2.onclick = () => { ceSlot5Mode = 'season'; refresh(); };
       bm.append(b1, b2); ctrls.append(bm);
     } else if (vis.id === 'ce_warn_tbl') {
-      tw.innerHTML = `<h3 class="vc-title">${ceSlot6Mode === 'fcast' ? 'Bảng dự báo 4 tháng tới (95% CI)' : 'Cảnh báo lệch thường đạt (±10%)'}</h3><div class="vc-sub">${ceSlot6Mode === 'fcast' ? 'Xu thế giảm chấn · Power BI Forecast' : 'Bấm ↗ để Drill-through chi tiết tháng'}</div>`;
+      tw.innerHTML = `<h3 class="vc-title">${ceSlot6Mode === 'fcast' ? 'Bảng dự báo 4 tháng tới (95% CI)' : 'Cảnh báo lệch thường đạt (±10%)'}</h3><div class="vc-sub">${ceSlot6Mode === 'fcast' ? 'Ước tính doanh thu 4 tháng tiếp theo (khoảng tin cậy 95%)' : 'Bấm ↗ để xem chi tiết từng tháng'}</div>`;
       const bm = el('div', 'bm-group');
       const b1 = el('button', 'bm-btn' + (ceSlot6Mode === 'warn' ? ' on' : ''), 'Cảnh báo');
       const b2 = el('button', 'bm-btn' + (ceSlot6Mode === 'fcast' ? ' on' : ''), 'Dự báo 4T');
@@ -2658,7 +2655,7 @@ function refresh() {
   });
   cv.append(g);
 
-  cv.append(el('div', 'cv-foot', `<span class="cv-foot-pill">ĐIỂM CHÍNH</span><span class="cv-foot-txt">${esc(p.headline)}</span><span class="cv-foot-tip">Bấm lọc chéo · Đúp/↗ Drill-through · Rê chuột Tooltip</span>`));
+  cv.append(el('div', 'cv-foot', `<span class="cv-foot-pill">ĐIỂM CHÍNH</span><span class="cv-foot-txt">${esc(p.headline)}</span><span class="cv-foot-tip">Bấm lọc chéo · Đúp/↗ xem chi tiết · Rê chuột xem nhanh</span>`));
   renderStoryPane(p, p.story ? p.story() : null);
 }
 
@@ -2868,4 +2865,3 @@ go(start);
 </script>
 </body>
 </html>
-
