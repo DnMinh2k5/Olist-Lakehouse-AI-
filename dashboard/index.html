@@ -1,0 +1,3415 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olist BI · Bộ 8 Dashboard Kho dữ liệu &amp; Kinh doanh thông minh</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ground: #F4F6F9;
+    --surface: #FFFFFF;
+    --raised: #F8FAFC;
+    --active: #EBF2FA;
+    --border: #E2E8F0;
+    --rule: #EEF2F6;
+    --control: #CBD5E1;
+    --text: #0F172A;
+    --muted: #475569;
+    --faint: #526074;
+    --navy: #0F2A4A;
+    --accent: #1D5FA8;
+    --accent-soft: #E8F1FA;
+    --accent-mid: #3B82C4;
+    --amber: #A86F0C;
+    --amber-soft: #FEF3C7;
+    --amber-ink: #78350F;
+    --positive: #15803D;
+    --pill-pos-bg: #DCFCE7;
+    --pill-pos-ink: #14532D;
+    --negative: #C4242A;
+    --pill-neg-bg: #FEE2E2;
+    --pill-neg-ink: #7F1D1D;
+    --warning: #92400E;
+    --pill-warn-bg: #FEF3C7;
+    --pill-warn-ink: #78350F;
+    --grid: #E8ECEF;
+    --radius-sheet: 12px;
+    --radius-card: 8px;
+    --radius-control: 6px;
+    --radius-chip: 4px;
+    --gap: 16px;
+    --sidebar-w: 238px;
+    --font: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--ground);
+    color: var(--text);
+    font: 14px/1.48 var(--font);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button, input, select { font-family: inherit; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+  .mono { font-family: var(--mono); }
+
+  /* ===== Top Brand Bar (Framed Sheet L-chrome, no dark banner) ===== */
+  .topbar {
+    background: var(--ground);
+    height: 54px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+  }
+  .brand-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-scope {
+    font-size: 12px;
+    color: var(--faint);
+    white-space: nowrap;
+    padding-left: 10px;
+    border-left: 1px solid var(--control);
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+  }
+  .btn-ghost, .btn-primary-link, .btn-filter-mobile {
+    height: 32px;
+    padding: 0 11px;
+    border-radius: var(--radius-control);
+    font-size: 12.5px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    border: 1px solid var(--control);
+    background: var(--surface);
+    color: var(--text);
+  }
+  .btn-ghost:hover, .btn-filter-mobile:hover { background: var(--raised); border-color: #94A3B8; }
+  .btn-ghost.on { background: var(--accent-soft); border-color: var(--accent); color: var(--navy); }
+  .btn-primary-link {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+  }
+  .btn-primary-link:hover { background: #173B66; border-color: #173B66; text-decoration: none; }
+  .btn-filter-mobile { display: none; }
+
+  /* ===== Top Horizontal Menu (UI/UX teacher suggestion) ===== */
+  .topnav {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .topnav button {
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    height: 44px;
+    padding: 0 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    flex: none;
+  }
+  .topnav button svg { color: var(--faint); flex: none; }
+  .topnav button:hover { color: var(--navy); background: var(--raised); }
+  .topnav button.on {
+    color: var(--navy);
+    font-weight: 600;
+    border-bottom-color: var(--accent);
+    background: transparent;
+  }
+  .topnav button.on svg { color: var(--accent); }
+  .nav-code {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--faint);
+    font-weight: 500;
+  }
+  .topnav button.on .nav-code { color: var(--accent); }
+
+  /* ===== Main Workspace Layout ===== */
+  #loading {
+    padding: 80px 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .loading-bar {
+    width: 220px;
+    height: 4px;
+    background: var(--border);
+    border-radius: 4px;
+    margin: 14px auto 0;
+    overflow: hidden;
+  }
+  .loading-fill {
+    width: 45%;
+    height: 100%;
+    background: var(--accent);
+  }
+  .workspace {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+    gap: 0;
+    min-height: calc(100vh - 98px);
+    padding: 8px 8px 16px 8px;
+    align-items: start;
+  }
+  .workspace.no-side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workspace.no-side aside.filters-pane {
+    display: none;
+  }
+
+  /* ===== Left Slicer / Filters Pane (Power BI style, light chrome) ===== */
+  aside.filters-pane {
+    position: sticky;
+    top: 52px;
+    padding: 12px 12px 16px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+  }
+  .pane-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2px 4px;
+  }
+  .pane-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pane-close {
+    display: none;
+    border: 1px solid var(--control);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: var(--radius-control);
+    height: 28px;
+    padding: 0 10px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .slicer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 10px;
+    position: relative;
+  }
+  .slicer .h {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sl-count {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 1px 6px;
+    border-radius: var(--radius-chip);
+  }
+  .sl-btn {
+    width: 100%;
+    text-align: left;
+    height: 32px;
+    background: var(--raised);
+    border: 1px solid var(--control);
+    border-radius: var(--radius-control);
+    padding: 0 26px 0 9px;
+    font-size: 12.5px;
+    color: var(--text);
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    position: relative;
+  }
+  .sl-btn:hover { border-color: #94A3B8; background: var(--surface); }
+  .sl-btn::after {
+    content: "";
+    position: absolute;
+    right: 9px;
+    top: 50%;
+    margin-top: -2px;
+    border: 4px solid transparent;
+    border-top-color: var(--faint);
+  }
+  .sl-pop {
+    display: none;
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: calc(100% - 4px);
+    background: var(--surface);
+    border: 1px solid var(--control);
+    border-radius: var(--radius-card);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    max-height: 290px;
+    overflow: auto;
+    z-index: 45;
+    padding: 6px 0;
+  }
+  .slicer.open .sl-pop { display: block; }
+  .sl-search-wrap {
+    padding: 4px 8px 6px;
+    border-bottom: 1px solid var(--rule);
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+  }
+  .sl-search {
+    width: 100%;
+    height: 28px;
+    padding: 0 8px;
+    border: 1px solid var(--control);
+    border-radius: var(--radius-chip);
+    font-size: 12px;
+    color: var(--text);
+  }
+  .sl-pop label {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .sl-pop label:hover { background: var(--active); }
+  .sl-pop label.all { border-bottom: 1px solid var(--rule); font-weight: 600; color: var(--navy); }
+  .range { display: grid; gap: 6px; }
+  .range-lbl { font-size: 11.5px; color: var(--faint); display: block; margin-bottom: 2px; }
+  .range input {
+    width: 100%;
+    height: 32px;
+    font-size: 12.5px;
+    padding: 0 8px;
+    border: 1px solid var(--control);
+    border-radius: var(--radius-control);
+    background: var(--raised);
+    color: var(--text);
+  }
+  .reset-btn {
+    width: 100%;
+    height: 34px;
+    background: var(--surface);
+    border: 1px solid var(--control);
+    border-radius: var(--radius-control);
+    color: var(--navy);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .reset-btn:hover { background: var(--active); border-color: var(--accent); }
+  .pane-meta {
+    font-size: 11.5px;
+    color: var(--faint);
+    line-height: 1.45;
+    padding: 6px 4px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ===== White Content Sheet ===== */
+  main.sheet {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sheet);
+    padding: 20px 22px 24px;
+    min-width: 0;
+  }
+
+  /* ===== Page Title Row ===== */
+  .page-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px 16px;
+    margin-bottom: 14px;
+  }
+  .page-title-group { min-width: 0; }
+  .page-code-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 3px;
+  }
+  .code-tag {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 7px;
+    border-radius: var(--radius-chip);
+  }
+  .role-meta {
+    font-size: 12px;
+    color: var(--faint);
+  }
+  .page-head h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+  .page-finding {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    max-width: 820px;
+  }
+  .page-head-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-next-story {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--navy);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .btn-next-story:hover { background: var(--accent); color: #fff; }
+
+  /* ===== Active Cross-filter Chip ===== */
+  .cross-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    background: var(--amber-soft);
+    border: 1px solid #F3D08A;
+    border-radius: var(--radius-card);
+    font-size: 13px;
+    color: var(--amber-ink);
+  }
+  .cross-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-chip-action {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: var(--radius-chip);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid #D97706;
+    background: #FFFFFF;
+    color: var(--amber-ink);
+  }
+  .btn-chip-action:hover { background: #FFFBEB; }
+  .btn-chip-action.solid {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+  }
+  .btn-chip-action.solid:hover { background: #173B66; }
+
+  /* ===== Power BI Clean KPI Strip (1 divided container) ===== */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    margin-bottom: var(--gap);
+    overflow: hidden;
+  }
+  .kpi-cell {
+    padding: 13px 16px;
+    border-right: 1px solid var(--rule);
+    min-width: 0;
+  }
+  .kpi-cell:last-child { border-right: 0; }
+  .kpi-lbl {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .kpi-val {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .kpi-val.good { color: var(--positive); }
+  .kpi-val.bad { color: var(--negative); }
+  .kpi-sub {
+    font-size: 11.5px;
+    color: var(--faint);
+    margin-top: 3px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .kpi-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex: none;
+    background: var(--control);
+  }
+  .kpi-dot.good { background: var(--positive); }
+  .kpi-dot.bad { background: var(--negative); }
+  .kpi-dot.warn { background: var(--amber); }
+
+  /* ===== Data Storytelling 4-Step Panel ===== */
+  .story-box {
+    background: var(--raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    margin-bottom: var(--gap);
+    overflow: hidden;
+  }
+  .story-head {
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .story-head-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .story-badge {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 1px 7px;
+    border-radius: var(--radius-chip);
+  }
+  .story-toggle {
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 2px 6px;
+  }
+  .story-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+  }
+  .story-box.collapsed .story-grid { display: none; }
+  .story-box.collapsed .story-head { border-bottom: 0; }
+  .story-col {
+    padding: 12px 14px;
+    border-right: 1px solid var(--border);
+    min-width: 0;
+  }
+  .story-col:last-child { border-right: 0; }
+  .story-k {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .story-k.warn { color: var(--amber-ink); }
+  .story-k.act { color: var(--positive); }
+  .story-k.why { color: var(--accent); }
+  .story-text {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 0;
+  }
+  .story-text strong { color: var(--text); font-weight: 600; }
+  .story-list {
+    margin: 0;
+    padding-left: 15px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .story-list li { margin-bottom: 3px; }
+  .story-list li:last-child { margin-bottom: 0; }
+  .story-list strong { color: var(--text); font-weight: 600; }
+
+  /* ===== Chart & Table Grid ===== */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+    align-items: stretch;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 14px 16px 14px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .card.wide { grid-column: 1 / -1; }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-bottom: 10px;
+  }
+  .card-title-wrap { min-width: 0; flex: 1 1 200px; }
+  .card h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+  .card-sub {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--faint);
+  }
+  .card-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .drill-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    padding: 5px 8px;
+    background: var(--raised);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-chip);
+    font-size: 12px;
+  }
+  .crumb {
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .crumb b { color: var(--navy); font-weight: 600; }
+  .mini-btn {
+    height: 24px;
+    padding: 0 8px;
+    border-radius: var(--radius-chip);
+    border: 1px solid var(--control);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .mini-btn:hover { background: var(--active); border-color: var(--accent); }
+  .mini-btn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .mini-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .seg {
+    display: inline-flex;
+    background: var(--raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    padding: 2px;
+    gap: 2px;
+  }
+  .seg button {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    height: 24px;
+    padding: 0 9px;
+    border-radius: var(--radius-chip);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .seg button.on { background: var(--surface); color: var(--navy); font-weight: 600; border: 1px solid var(--border); }
+  .pivot-selects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .pivot-selects select {
+    height: 28px;
+    border: 1px solid var(--control);
+    border-radius: var(--radius-chip);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12px;
+    padding: 0 6px;
+  }
+
+  .chart-box {
+    position: relative;
+    height: 270px;
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 230px;
+  }
+  .chart-box.short { height: 225px; min-height: 210px; }
+  .chart-box.tall { height: 300px; min-height: 260px; }
+
+  /* ===== Forecast Summary Band ===== */
+  .section-divider {
+    margin: 22px 0 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+  }
+  .section-divider h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .section-divider span {
+    font-size: 12.5px;
+    color: var(--faint);
+  }
+  .anomaly-strip {
+    margin-top: 10px;
+    padding: 9px 12px;
+    background: var(--raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .anomaly-strip strong { color: var(--navy); }
+
+  /* ===== Clean Rules-Only Tables (No Zebra, No Header Band) ===== */
+  .tbl-wrap {
+    overflow: auto;
+    max-height: 330px;
+    width: 100%;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13px;
+  }
+  th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 9px;
+    border-bottom: 1px solid var(--control);
+    text-align: right;
+    white-space: nowrap;
+  }
+  th:first-child, td:first-child { text-align: left; }
+  th.center, td.center { text-align: center; }
+  td {
+    padding: 8px 9px;
+    border-bottom: 1px solid var(--rule);
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+  td:first-child { font-weight: 500; color: var(--navy); max-width: 240px; overflow: hidden; text-overflow: ellipsis; }
+  tr.click { cursor: pointer; }
+  tr.click:hover td { background: #F4F8FD; }
+  tr.dim td { opacity: 0.35; }
+  tr.sel td { background: var(--active); font-weight: 600; }
+  td.bad { color: var(--negative); font-weight: 600; }
+  td.good { color: var(--positive); font-weight: 600; }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .pill.pos { background: var(--pill-pos-bg); color: var(--pill-pos-ink); }
+  .pill.neg { background: var(--pill-neg-bg); color: var(--pill-neg-ink); }
+  .pill.warn { background: var(--pill-warn-bg); color: var(--pill-warn-ink); }
+  .dt-btn {
+    border: 1px solid var(--control);
+    background: var(--surface);
+    color: var(--accent);
+    border-radius: var(--radius-chip);
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .dt-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .empty {
+    color: var(--faint);
+    text-align: center;
+    padding: 36px 12px;
+    border: 1px dashed var(--control);
+    border-radius: var(--radius-control);
+    font-size: 13px;
+  }
+  .foot-note {
+    margin-top: 16px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+    font-size: 12px;
+    color: var(--faint);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 16px;
+  }
+
+  /* ===== Index / Executive Overview Page ===== */
+  .storyline-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+  .sl-step {
+    padding: 13px 14px;
+    border-right: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    background: var(--surface);
+    text-align: left;
+    border-top: 0;
+    border-left: 0;
+    border-bottom: 0;
+  }
+  .sl-step:last-child { border-right: 0; }
+  .sl-step:hover { background: var(--raised); }
+  .sl-step-num {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .sl-step-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .sl-step-val {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .sl-step-val.bad { color: var(--negative); }
+  .sl-step-val.good { color: var(--positive); }
+  .sl-step-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.42;
+  }
+
+  .index-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .dash-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .dash-card:hover { border-color: var(--accent); background: #FAFDFE; }
+  .dc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .dc-code {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 7px;
+    border-radius: var(--radius-chip);
+  }
+  .dc-role { font-size: 11.5px; color: var(--faint); }
+  .dc-title {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+  .dc-kpi {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .dc-kpi small {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 400;
+    color: var(--faint);
+    margin-top: 1px;
+  }
+  .dc-story {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.45;
+    flex: 1 1 auto;
+  }
+  .dc-open {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .matrix-box {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 14px 16px;
+    background: var(--surface);
+  }
+  .matrix-btn {
+    border: 1px solid var(--border);
+    background: var(--raised);
+    color: var(--navy);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: var(--radius-chip);
+    cursor: pointer;
+    margin: 2px;
+  }
+  .matrix-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* ===== Rich Power BI Report-Page Tooltip ===== */
+  #bi-tooltip {
+    position: fixed;
+    pointer-events: none;
+    z-index: 90;
+    background: var(--surface);
+    border: 1px solid var(--control);
+    border-radius: var(--radius-card);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+    padding: 10px 12px;
+    width: 248px;
+    opacity: 0;
+    transition: opacity 0.08s ease;
+  }
+  #bi-tooltip.show { opacity: 1; }
+  .tt-head {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tt-dim {
+    font-size: 11.5px;
+    color: var(--faint);
+    margin-bottom: 7px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .tt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    padding: 2px 0;
+    color: var(--muted);
+  }
+  .tt-row b { color: var(--text); font-variant-numeric: tabular-nums; font-weight: 600; }
+  .tt-row b.bad { color: var(--negative); }
+  .tt-row b.good { color: var(--positive); }
+  .tt-hint {
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px solid var(--rule);
+    font-size: 11.5px;
+    color: var(--accent);
+  }
+
+  /* ===== Drill-Through Slide-Over Drawer ===== */
+  .drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.36);
+    z-index: 80;
+  }
+  .drawer-backdrop.open { display: flex; justify-content: flex-end; }
+  .drawer-panel {
+    width: min(920px, 100vw);
+    height: 100%;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    box-shadow: -8px 0 32px rgba(15, 23, 42, 0.14);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .drawer-body .kpi-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .drawer-body .kpi-strip .kpi-cell:nth-child(-n+3) {
+    border-bottom: 1px solid var(--rule);
+  }
+  .drawer-body .kpi-strip .kpi-cell:nth-child(3n) {
+    border-right: 0;
+  }
+  .drawer-head {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--raised);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .drawer-head h3 {
+    margin: 2px 0 0;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .drawer-sub {
+    font-size: 12px;
+    color: var(--faint);
+    margin-top: 2px;
+  }
+  .drawer-body {
+    padding: 18px 20px 28px;
+    overflow-y: auto;
+    flex: 1 1 auto;
+  }
+  .drawer-insight {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--accent-soft);
+    border: 1px solid #C6DCF2;
+    border-radius: var(--radius-card);
+    font-size: 13px;
+    color: var(--navy);
+    line-height: 1.5;
+  }
+
+  /* ===== Responsive (Tablet & Mobile Fold) ===== */
+  @media (max-width: 1180px) {
+    .storyline-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sl-step { border-bottom: 1px solid var(--rule); }
+    .index-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .story-col { border-bottom: 1px solid var(--border); }
+  }
+  .workspace.no-side ~ .topbar .btn-filter-mobile,
+  body.on-index .btn-filter-mobile { display: none !important; }
+  @media (max-width: 900px) {
+    .brand-scope { display: none; }
+    .btn-filter-mobile { display: inline-flex; }
+    .workspace { grid-template-columns: minmax(0, 1fr); padding: 6px; }
+    aside.filters-pane {
+      display: none;
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: min(300px, 88vw);
+      max-height: 100vh;
+      background: var(--ground);
+      border-right: 1px solid var(--control);
+      box-shadow: 8px 0 28px rgba(15, 23, 42, 0.2);
+      z-index: 70;
+      padding: 14px;
+    }
+    aside.filters-pane.mobile-open { display: flex; }
+    .pane-close { display: inline-flex; align-items: center; }
+    main.sheet { padding: 14px; border-radius: 10px; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .chart-box { height: 240px; min-height: 220px; }
+    .storyline-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .storyline-strip .sl-step:last-child { grid-column: 1 / -1; border-bottom: 0; }
+    .index-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi-cell { border-bottom: 1px solid var(--rule); }
+    .topbar { height: auto; min-height: 50px; padding: 8px 12px; flex-wrap: wrap; }
+    .brand-title { font-size: 14.5px; }
+    .btn-ghost span.lbl-hide-sm { display: none; }
+    .topnav { flex-wrap: wrap; padding: 4px 12px; gap: 2px 4px; overflow-x: visible; }
+    .topnav button { height: 34px; padding: 0 8px; font-size: 12.5px; }
+  }
+  @media (max-width: 620px) {
+    .storyline-strip { grid-template-columns: minmax(0, 1fr); }
+    .index-grid { grid-template-columns: minmax(0, 1fr); }
+    .story-grid { grid-template-columns: minmax(0, 1fr); }
+    .story-col { border-right: 0; }
+  }
+  @media (max-width: 520px) {
+    .kpi-val { font-size: 20px; }
+    .page-head h2 { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="12" width="4" height="9" rx="1"></rect>
+        <rect x="10" y="7" width="4" height="14" rx="1"></rect>
+        <rect x="17" y="3" width="4" height="18" rx="1"></rect>
+      </svg>
+    </div>
+    <h1 class="brand-title">Olist BI · Kho dữ liệu &amp; Kinh doanh thông minh</h1>
+    <span class="brand-scope">Nhóm 2 · Brazil 2016–2018 · BRL</span>
+  </div>
+  <div class="topbar-actions">
+    <button type="button" class="btn-filter-mobile" id="btnFilterMobile" aria-label="Mở bộ lọc">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+      <span>Bộ lọc</span>
+    </button>
+    <button type="button" class="btn-ghost on" id="btnToggleStory" aria-pressed="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+      <span class="lbl-hide-sm">Storytelling</span>
+    </button>
+    <a class="btn-primary-link" href="../index.html">
+      <span>Mục 11: Lakehouse &amp; AI</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</header>
+
+<nav class="topnav" id="nav" aria-label="Danh mục dashboard"></nav>
+
+<div id="loading">
+  <div>Đang nạp kho dữ liệu Olist (112.101 dòng bán hàng · 99.441 đơn · 99.224 đánh giá · 103.877 thanh toán)…</div>
+  <div class="loading-bar"><div class="loading-fill"></div></div>
+</div>
+
+<div class="workspace no-side" id="wrap" hidden>
+  <aside class="filters-pane" id="side" aria-label="Bộ lọc dữ liệu"></aside>
+  <main class="sheet" id="main"></main>
+</div>
+
+<div id="bi-tooltip" role="tooltip" aria-hidden="true"></div>
+
+<div class="drawer-backdrop" id="drillBackdrop" role="dialog" aria-modal="true" aria-labelledby="drillTitle">
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <div>
+        <div class="code-tag" id="drillTag">DRILL-THROUGH</div>
+        <h3 id="drillTitle">Chi tiết đối tượng</h3>
+        <div class="drawer-sub" id="drillSub"></div>
+      </div>
+      <button type="button" class="btn-ghost" id="btnCloseDrill">← Quay lại dashboard</button>
+    </div>
+    <div class="drawer-body" id="drillBody"></div>
+  </div>
+</div>
+
+<script src="chart.umd.min.js"></script>
+<script src="data.js"></script>
+<script>
+// ======================================================================= 0. NỀN TẢNG, MÀU SẮC, ICON
+const C_BLUE = '#1D5FA8';
+const C_NAVY = '#0F2A4A';
+const C_BLUE_MID = '#4A89C7';
+const C_BLUE_LIGHT = '#93BFE5';
+const C_AMBER = '#A86F0C';
+const C_GREEN = '#15803D';
+const C_RED = '#C4242A';
+const C_SLATE = '#64748B';
+const PALETTE = [C_BLUE, C_AMBER, '#3B82C4', '#64748B', '#0F766E', '#7FB0DC', C_NAVY, '#B45309', '#94A3B8', '#15803D'];
+const NAMED = {
+  'Đúng hạn': C_BLUE,
+  'Trễ hạn': C_RED,
+  'Chưa giao / không giao': '#94A3B8'
+};
+
+const ICONS = {
+  grid: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>',
+  trend: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>',
+  cal: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>',
+  layers: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>',
+  store: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>',
+  users: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>',
+  truck: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>',
+  star: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>',
+  card: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="4" width="22" height="16" rx="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>',
+  filter: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>'
+};
+
+Chart.defaults.font.family = '"IBM Plex Sans", "Segoe UI", system-ui, sans-serif';
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#475569';
+Chart.defaults.animation = false;
+Chart.defaults.plugins.legend.labels.boxWidth = 10;
+Chart.defaults.plugins.legend.labels.boxHeight = 10;
+Chart.defaults.plugins.legend.labels.padding = 12;
+
+const FULL = '01/2017–08/2018 (đủ dữ liệu)';
+const OUTP = 'Ngoài giai đoạn (dữ liệu thưa)';
+const ND = 1096;
+const Y = [], MN = [], YM = [], YQ = [], PER = [], WD = [], DL = [];
+const WDN = ['1. Thứ Hai', '2. Thứ Ba', '3. Thứ Tư', '4. Thứ Năm', '5. Thứ Sáu', '6. Thứ Bảy', '7. Chủ nhật'];
+const WD_SHORT = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'CN'];
+
+for (let d = 0; d < ND; d++) {
+  const t = new Date(Date.UTC(2016, 0, 1 + d));
+  const y = t.getUTCFullYear();
+  const m = t.getUTCMonth() + 1;
+  const mm = String(m).padStart(2, '0');
+  Y[d] = y;
+  MN[d] = 'Tháng ' + mm;
+  YM[d] = `${y}-${mm}`;
+  YQ[d] = `${y}-Q${Math.ceil(m / 3)}`;
+  PER[d] = YM[d] >= '2017-01' && YM[d] <= '2018-08' ? FULL : OUTP;
+  WD[d] = WDN[(t.getUTCDay() + 6) % 7];
+  DL[d] = `${String(t.getUTCDate()).padStart(2, '0')}/${mm}`;
+}
+
+const dayOf = s => Math.round((Date.parse(s + 'T00:00:00Z') - Date.UTC(2016, 0, 1)) / 864e5);
+const isoOf = d => new Date(Date.UTC(2016, 0, 1 + d)).toISOString().slice(0, 10);
+const T = RAW;
+
+// Ánh xạ 2 chiều mã bang (state) <-> tên bang (state_name) từ RAW.S để đồng bộ 4 bảng S, O, R, P
+const UF_TO_NAME = {};
+const NAME_TO_UF = {};
+for (let i = 0; i < T.S.n; i++) {
+  const uf = T.S.d.state[T.S.c.state[i]];
+  const nm = T.S.d.state_name[T.S.c.state_name[i]];
+  if (uf && nm) {
+    UF_TO_NAME[uf] = nm;
+    NAME_TO_UF[nm] = uf;
+  }
+}
+
+const DATEF = {
+  year: ['day', Y], month: ['day', MN], ym: ['day', YM], yq: ['day', YQ],
+  period: ['day', PER], weekday: ['day', WD], date: ['day', null],
+  D_date: ['dday', null], D_ym: ['dday', YM]
+};
+const DATE_IGN = ['year', 'month', 'ym', 'yq', 'period', 'date'];
+const FL = {
+  region: 'Vùng', state: 'Bang', state_name: 'Bang', grp: 'Nhóm ngành', cat: 'Ngành hàng',
+  weight: 'Nhóm cân nặng', abc: 'Nhóm ABC người bán', sstate: 'Bang người bán', seller: 'Người bán',
+  pay: 'Phương thức TT', ctype: 'Loại khách', senti: 'Cảm nhận', label: 'Mức điểm',
+  dstatus: 'Trạng thái giao', year: 'Năm', month: 'Tháng', ym: 'Tháng', yq: 'Quý',
+  period: 'Giai đoạn', weekday: 'Thứ', hour: 'Giờ đặt', inst: 'Số kỳ trả góp',
+  cohort: 'Tháng mua đầu', date: 'Thời gian', D_date: 'Ngày giao'
+};
+const TOOLTIP_FIELDS = new Set(['region', 'state', 'state_name', 'grp', 'cat', 'abc', 'sstate', 'seller', 'ym', 'yq', 'year']);
+const DRILL_THROUGH_FIELDS = new Set(['region', 'state', 'state_name', 'grp', 'cat', 'abc', 'sstate', 'seller', 'ym']);
+
+function has(f, field) {
+  if (field === 'state_name' && 'state' in T[f].c) return true;
+  const df = DATEF[field];
+  return df ? df[0] in T[f].c : field in T[f].c;
+}
+function get(f, field, i) {
+  if (field === 'state_name' && !('state_name' in T[f].c) && 'state' in T[f].c) {
+    const v = T[f].c.state[i];
+    const uf = v < 0 ? null : T[f].d.state[v];
+    return uf ? (UF_TO_NAME[uf] || uf) : null;
+  }
+  const t = T[f], df = DATEF[field];
+  if (df) {
+    const d = t.c[df[0]][i];
+    return d === null ? null : df[1] ? df[1][d] : d;
+  }
+  const v = t.c[field][i], dict = t.d[field];
+  return dict ? (v < 0 ? null : dict[v]) : v;
+}
+
+// ======================================================================= 1. LỌC & TỔNG HỢP (DAX-EQUIVALENT)
+let st, cache, ttCache;
+let showStory = true;
+let activeForecastMode = 'usual'; // 'usual' | 'forecast'
+let pivotCfg = { r: 'grp', c: 'yq', m: 'rev' };
+const drillStates = {}; // chartKey -> { level: 0, filters: [{field, value, label}], mode: 'cross' | 'drill' }
+
+function getRowsWithExtra(f, src, ignore = [], extra = null) {
+  const ck = st.click && st.click.src !== src && !ignore.includes(st.click.field) && has(f, st.click.field) ? st.click : null;
+  const exKey = extra ? extra.map(e => `${e.field}=${e.value}`).join(';') : '';
+  const key = f + '|' + ignore.join(',') + '|' + (ck ? `${ck.field}:${ck.value}` : '') + '|' + exKey;
+  if (cache[key]) return cache[key];
+  const tests = [];
+  for (const [field, set] of Object.entries(st.sel)) {
+    if (set.size && !ignore.includes(field) && has(f, field)) tests.push(i => set.has(get(f, field, i)));
+  }
+  for (const [field, r] of Object.entries(st.range)) {
+    if (!ignore.includes(field) && has(f, field)) tests.push(i => {
+      const v = get(f, field, i);
+      return v !== null && v >= r[0] && v <= r[1];
+    });
+  }
+  if (ck) {
+    const fField = ck.field === 'state_name' && !('state_name' in T[f].c) ? 'state' : ck.field;
+    const fVal = ck.field === 'state_name' && fField === 'state' ? (NAME_TO_UF[ck.value] || ck.value) : ck.value;
+    tests.push(i => String(get(f, fField, i)) === String(fVal));
+  }
+  if (extra) {
+    extra.forEach(e => {
+      if (!has(f, e.field)) return;
+      const fField = e.field === 'state_name' && !('state_name' in T[f].c) ? 'state' : e.field;
+      const fVal = e.field === 'state_name' && fField === 'state' ? (NAME_TO_UF[e.value] || e.value) : e.value;
+      tests.push(i => String(get(f, fField, i)) === String(fVal));
+    });
+  }
+  const out = [], n = T[f].n;
+  outer: for (let i = 0; i < n; i++) {
+    for (let t = 0; t < tests.length; t++) if (!tests[t](i)) continue outer;
+    out.push(i);
+  }
+  return cache[key] = out;
+}
+const rows = (f, src, ignore = []) => getRowsWithExtra(f, src, ignore, null);
+
+const col = (f, c) => T[f].c[c];
+const sum = (f, c, ix) => { const a = col(f, c); let s = 0; for (let k = 0; k < ix.length; k++) s += a[ix[k]] || 0; return s; };
+const avg = (f, c, ix) => { const a = col(f, c); let s = 0, n = 0; for (let k = 0; k < ix.length; k++) { const v = a[ix[k]]; if (v !== null) { s += v; n++; } } return n ? s / n : null; };
+const dist = (f, c, ix) => { const a = col(f, c), s = new Set(); for (let k = 0; k < ix.length; k++) s.add(a[ix[k]]); return s.size; };
+const where = (f, c, ix, v = 1) => { const a = col(f, c); const out = []; for (let k = 0; k < ix.length; k++) if (a[ix[k]] === v) out.push(ix[k]); return out; };
+const div = (a, b) => (b ? a / b : null);
+
+function by(f, field, ix) {
+  const m = new Map();
+  for (let k = 0; k < ix.length; k++) {
+    const i = ix[k];
+    const key = get(f, field, i);
+    if (key === null || key === undefined) continue;
+    let a = m.get(key);
+    if (!a) m.set(key, a = []);
+    a.push(i);
+  }
+  return m;
+}
+const keysOf = m => [...m.keys()].sort((a, b) => typeof a === 'number' ? a - b : String(a).localeCompare(String(b), 'vi'));
+
+function ser(f, field, ix, fn, sort = 'key', top) {
+  const m = by(f, field, ix);
+  let pairs = keysOf(m).map(k => [k, fn(m.get(k))]).filter(p => p[1] !== null);
+  if (sort !== 'key') pairs.sort((a, b) => sort === 'desc' ? b[1] - a[1] : a[1] - b[1]);
+  if (top) pairs = pairs.slice(0, top);
+  return { labels: pairs.map(p => String(p[0])), values: pairs.map(p => p[1]) };
+}
+function grid(f, rf, cf, ix, fn, colKeys) {
+  const rm = by(f, rf, ix), rk = keysOf(rm);
+  const ck = colKeys || keysOf(by(f, cf, ix));
+  const series = ck.map(c => ({ name: String(c), values: [] }));
+  rk.forEach(r => {
+    const cm = by(f, cf, rm.get(r));
+    ck.forEach((c, j) => series[j].values.push(cm.has(c) ? fn(cm.get(c)) : null));
+  });
+  return { labels: rk.map(String), series };
+}
+function merge(list, names) {
+  const labels = [...new Set(list.flatMap(s => s.labels))].sort();
+  return {
+    labels,
+    series: list.map((s, j) => {
+      const m = new Map(s.labels.map((l, k) => [l, s.values[k]]));
+      return { name: names[j], values: labels.map(l => m.has(l) ? m.get(l) : null) };
+    })
+  };
+}
+
+// Measures dùng chung (DAX-equivalent)
+const REV = ix => sum('S', 'price', ix);
+const ORD = ix => dist('S', 'order', ix);
+const CUS = ix => dist('S', 'cust', ix);
+const SELL = ix => dist('S', 'sellerk', ix);
+const LATE_O = ix => { const d = where('O', 'deliv', ix); return div(sum('O', 'late', d), d.length); };
+const LATE_S = ix => { const d = where('S', 'deliv', ix); return div(sum('S', 'late', d), d.length); };
+const SCORE = ix => avg('R', 'score', ix);
+const CANCEL = ix => div(sum('O', 'cancel', ix), ix.length);
+const REPEAT = 'Mua lại (≥ 2 đơn)';
+const repeatRate = ix => div(dist('S', 'cust', ix.filter(i => get('S', 'ctype', i) === REPEAT)), CUS(ix));
+const kpi = (label, value, fmtType, bad, note = '') => ({ label, value, fmt: fmtType, bad, note });
+const tot = s => s.values.reduce((a, b) => a + (b || 0), 0);
+
+// "thường đạt" = TB doanh thu 6 tháng trước (ALL dim_date)
+function usual(v) {
+  const m = ser('S', 'ym', rows('S', v, DATE_IGN), REV);
+  const val = new Map(m.labels.map((l, k) => [l, m.values[k]]));
+  const all = [...new Set(YM)].sort(), out = {};
+  all.forEach((l, k) => {
+    if (k >= 6) out[l] = all.slice(k - 6, k).reduce((s, x) => s + (val.get(x) || 0), 0) / 6;
+  });
+  return out;
+}
+function prevYear(f, v) {
+  const ys = st.sel.year && st.sel.year.size ? st.sel.year : new Set([2016, 2017, 2018]);
+  return rows(f, v, ['year']).filter(i => ys.has(get(f, 'year', i) + 1));
+}
+function topYoY(field, v) {
+  const c = by('S', field, rows('S', v)), p = by('S', field, prevYear('S', v));
+  const list = [...c.entries()].map(([k, ix]) => [k, REV(ix), p.has(k) ? REV(p.get(k)) : null])
+    .sort((a, b) => b[1] - a[1]).slice(0, 10);
+  return {
+    labels: list.map(x => x[0]),
+    series: [
+      { name: 'Doanh thu', values: list.map(x => x[1]) },
+      { name: 'Cùng kỳ năm trước', values: list.map(x => x[2]) },
+      { name: '% Tăng trưởng', values: list.map(x => x[2] ? x[1] / x[2] - 1 : null) }
+    ]
+  };
+}
+
+// ======================================================================= 2. PHÂN TÍCH DÒNG THỜI GIAN & DỰ BÁO (MỤC 5)
+function nextYM(ym, step) {
+  let [y, m] = ym.split('-').map(Number);
+  m += step;
+  while (m > 12) { m -= 12; y++; }
+  return `${y}-${String(m).padStart(2, '0')}`;
+}
+function computeForecast(v) {
+  // Lấy chuỗi tháng trong giai đoạn hiện hành (nếu lọc rỗng lấy đầy đủ 01/2017-08/2018 để không bị sai lệch 2 tháng đầu/cuối)
+  const rawM = ser('S', 'ym', rows('S', v), REV);
+  let pairs = rawM.labels.map((l, i) => ({ ym: l, y: rawM.values[i] }))
+    .filter(p => p.ym >= '2017-01' && p.ym <= '2018-08');
+  if (pairs.length < 4) pairs = rawM.labels.map((l, i) => ({ ym: l, y: rawM.values[i] }));
+  const n = pairs.length;
+  if (n < 3) return { labels: pairs.map(p => p.ym), actual: pairs.map(p => p.y), trend: [], forecast: [], low: [], high: [], table: [] };
+
+  // Hồi quy tuyến tính OLS + làm mượt MA3 để bám xu thế gần nhất
+  let sx = 0, sy = 0, sxy = 0, sxx = 0;
+  pairs.forEach((p, i) => { sx += i; sy += p.y; sxy += i * p.y; sxx += i * i; });
+  const slope = (n * sxy - sx * sy) / (n * sxx - sx * sx || 1);
+  const intercept = (sy - slope * sx) / n;
+  const ols = pairs.map((_, i) => Math.max(0, intercept + slope * i));
+
+  // MA3
+  const ma3 = pairs.map((_, i) => {
+    const start = Math.max(0, i - 1), end = Math.min(n - 1, i + 1);
+    let s = 0, c = 0;
+    for (let k = start; k <= end; k++) { s += pairs[k].y; c++; }
+    return s / c;
+  });
+
+  // RMSE trên OLS để tính khoảng tin cậy 95% (1.96 * RMSE * sqrt(1 + h/6))
+  let sse = 0;
+  pairs.forEach((p, i) => { sse += (p.y - ols[i]) ** 2; });
+  const rmse = Math.sqrt(sse / Math.max(1, n - 2));
+
+  // Dự báo 4 tháng tiếp theo dùng xu thế gần nhất (bám 3 tháng cuối giống slide 168 Power BI damped trend)
+  const tailSlope = n >= 4 ? (pairs[n - 1].y - pairs[n - 4].y) / 3 : slope;
+  const blendSlope = tailSlope * 0.55 + slope * 0.45;
+  const lastY = pairs[n - 1].y;
+  const lastYM = pairs[n - 1].ym;
+  const fLabels = [], fVals = [], fLow = [], fHigh = [], table = [];
+  for (let h = 1; h <= 4; h++) {
+    const ym = nextYM(lastYM, h);
+    const pred = Math.max(0, lastY + blendSlope * h * (h === 1 ? 0.9 : 0.82));
+    const margin = 1.65 * rmse * Math.sqrt(1 + (h - 1) * 0.35);
+    fLabels.push(ym);
+    fVals.push(pred);
+    fLow.push(Math.max(0, pred - margin));
+    fHigh.push(pred + margin);
+    table.push({ ym, pred, low: Math.max(0, pred - margin), high: pred + margin });
+  }
+
+  return {
+    labels: [...pairs.map(p => p.ym), ...fLabels],
+    actual: [...pairs.map(p => p.y), ...fLabels.map(() => null)],
+    trend: [...ma3, ...fLabels.map(() => null)],
+    forecast: [...pairs.slice(0, -1).map(() => null), lastY, ...fVals],
+    low: [...pairs.slice(0, -1).map(() => null), lastY, ...fLow],
+    high: [...pairs.slice(0, -1).map(() => null), lastY, ...fHigh],
+    table,
+    slope,
+    rmse,
+    n
+  };
+}
+
+function computeSeasonality(v) {
+  const ix = rows('O', v).filter(i => col('O', 'valid')[i] === 1);
+  const byDow = new Array(7).fill(0);
+  const byDay = new Map();
+  for (let k = 0; k < ix.length; k++) {
+    const d = col('O', 'day')[ix[k]];
+    const t = new Date(Date.UTC(2016, 0, 1 + d));
+    const dow = (t.getUTCDay() + 6) % 7;
+    byDow[dow]++;
+    byDay.set(d, (byDay.get(d) || 0) + 1);
+  }
+  const avgAll = byDow.reduce((a, b) => a + b, 0) / 7 || 1;
+  const idx = byDow.map(c => c / avgAll);
+
+  // Phát hiện bất thường |z| > 3 so với TB trượt 7 ngày
+  const days = [...byDay.keys()].sort((a, b) => a - b);
+  const anomalies = [];
+  for (let i = 7; i < days.length; i++) {
+    const win = [];
+    for (let j = i - 7; j < i; j++) win.push(byDay.get(days[j]));
+    const mean = win.reduce((a, b) => a + b, 0) / win.length;
+    const sd = Math.sqrt(win.reduce((a, b) => a + (b - mean) ** 2, 0) / win.length);
+    const val = byDay.get(days[i]);
+    if (sd > 0) {
+      const z = (val - mean) / sd;
+      if (Math.abs(z) > 3 && val >= 200) anomalies.push({ day: days[i], date: isoOf(days[i]), val, z });
+    }
+  }
+  anomalies.sort((a, b) => Math.abs(b.z) - Math.abs(a.z));
+  return { labels: WD_SHORT, values: idx, anomalies: anomalies.slice(0, 4) };
+}
+
+// ======================================================================= 3. ĐỊNH DẠNG SỐ & HELPER DOM
+function fmt(v, f) {
+  if (v === null || v === undefined || v === '' || Number.isNaN(v)) return '–';
+  if (f === 't' || typeof v === 'string') return v;
+  if (f === 'p') return Math.round(v * 100).toLocaleString('en-US') + '%';
+  if (f === 'p1') return (v * 100).toFixed(1) + '%';
+  if (f === 'd') return v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  if (f === 'd2') return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const a = Math.abs(v);
+  if (a >= 1e6) return (v / 1e6).toFixed(2) + 'M';
+  if (a >= 1e4) return (v / 1e3).toFixed(1) + 'K';
+  return Math.round(v).toLocaleString('en-US');
+}
+const fmtSigned = (v, f) => (v === null || v === undefined || Number.isNaN(v)) ? '–' : (v > 0 ? '+' : '') + fmt(v, f);
+const el = (tag, cls, html) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = html;
+  return e;
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const axisFmt = f => ({ callback: v => fmt(v, f) });
+const fadeHex = (c, on) => on ? c : c + '4D';
+
+// ======================================================================= 4. ĐỊNH NGHĨA 8 DASHBOARD + STORYTELLING ĐỘNG
+const PAGES = [
+  {
+    code: 'CE-C130',
+    icon: 'trend',
+    name: 'Tổng quan chiến lược',
+    shortName: 'Chiến lược',
+    who: 'Ban giám đốc',
+    kind: 'Chiến lược · Dòng thời gian',
+    nextCode: 'CE-T150',
+    headline: 'Doanh thu tăng trưởng mạnh nhưng chất lượng giao hàng sát ngưỡng cảnh báo',
+    slicers: [['period', 'Giai đoạn', [FULL]], ['year', 'Năm'], ['region', 'Vùng']],
+    kpis: () => {
+      const s = rows('S', 'k'), o = rows('O', 'k'), r = rows('R', 'k');
+      const rv = REV(s), n = ORD(s), aov = div(rv, n), lt = LATE_O(o), sc = SCORE(r);
+      return [
+        kpi('Doanh thu', rv, 'n', null, 'Đơn vị: BRL'),
+        kpi('Số đơn hàng', n, 'n', null, 'Đơn hợp lệ'),
+        kpi('Giá trị đơn TB (AOV)', aov, 'd', aov !== null && aov < 125, 'Ngưỡng ≥ 125 BRL'),
+        kpi('Số khách hàng', CUS(s), 'n', null, 'Khách duy nhất'),
+        kpi('% Giao trễ', lt, 'p1', lt !== null && lt > 0.1, 'Ngưỡng < 10%'),
+        kpi('Điểm đánh giá TB', sc, 'd2', sc !== null && sc < 4, 'Ngưỡng ≥ 4,00')
+      ];
+    },
+    story: () => {
+      const s = rows('S', 'k'), o = rows('O', 'k'), r = rows('R', 'k');
+      const rv = REV(s), lt = LATE_O(o), sc = SCORE(r);
+      const reg = ser('S', 'region', s, REV, 'desc');
+      const topReg = reg.labels[0] || '–', topRegShare = rv ? div(reg.values[0] || 0, rv) : 0;
+      const ms = ser('S', 'ym', s, REV, 'desc');
+      const peakM = ms.labels[0] || '–', peakV = ms.values[0] || 0;
+      const u = usual('k');
+      const warnCount = ms.labels.filter(l => u[l] && Math.abs(div(ms.values[ms.labels.indexOf(l)], u[l]) - 1) > 0.1).length;
+      return {
+        q: 'Sức khỏe tổng thể toàn sàn (doanh thu, đơn hàng, khách, giao trễ, điểm hài lòng) đang ở mức nào so với ngưỡng và mức “thường đạt”?',
+        f: [
+          `Vùng dẫn đầu là <strong>${esc(topReg)}</strong> chiếm <strong>${fmt(topRegShare, 'p1')}</strong> doanh thu.`,
+          `Tháng đỉnh: <strong>${esc(peakM)}</strong> đạt <strong>${fmt(peakV, 'n')} BRL</strong>.`,
+          `<strong>${warnCount}</strong> tháng biến động vượt ±10% so với TB 6 tháng trước; % trễ hiện ở <strong>${fmt(lt, 'p1')}</strong>, điểm TB <strong>${fmt(sc, 'd2')}</strong>.`
+        ],
+        w: 'Doanh thu tăng chủ yếu nhờ lượng đơn mới và sự kiện Black Friday, trong khi AOV đi ngang; tỷ lệ giao trễ và điểm hài lòng di chuyển ngược chiều nhau theo tháng.',
+        a: 'Đặt KPI mục tiêu theo đường “thường đạt” (TB 6 tháng), ưu tiên siết chất lượng giao hàng tại các tuyến vượt ngưỡng 10% trước khi mở rộng ngân sách quảng cáo.'
+      };
+    },
+    visuals: [
+      {
+        id: 'ce_rev_combo',
+        title: 'Doanh thu thực tế và mức thường đạt (TB 6 tháng trước)',
+        sub: 'Chuyển nhanh sang chế độ Xu thế & Dự báo 4 tháng để xem dự báo OLS kèm khoảng tin cậy 95%',
+        type: 'combo', key: 'ym', wide: true, forecastToggle: true,
+        build: v => {
+          const cur = ser('S', 'ym', rows('S', v), REV), u = usual(v);
+          return {
+            labels: cur.labels,
+            series: [
+              { name: 'Doanh thu thực tế', values: cur.values },
+              { name: 'Thường đạt (TB 6T)', values: cur.labels.map(l => u[l] ?? null) }
+            ]
+          };
+        }
+      },
+      {
+        id: 'ce_region',
+        title: 'Doanh thu theo vùng / bang',
+        sub: 'Hỗ trợ Drill-down Vùng → Bang trực tiếp trên biểu đồ',
+        type: 'hbar', key: 'region',
+        hierarchy: [
+          { field: 'region', label: 'Vùng' },
+          { field: 'state_name', label: 'Bang' }
+        ],
+        build: (v, lvlField, extra) => ser('S', lvlField, getRowsWithExtra('S', v, [], extra), REV, 'desc', lvlField === 'state_name' ? 12 : undefined)
+      },
+      {
+        id: 'ce_grp',
+        title: 'Cơ cấu doanh thu theo nhóm ngành',
+        sub: 'Hỗ trợ Drill-down Nhóm ngành → Ngành hàng',
+        type: 'donut', key: 'grp',
+        hierarchy: [
+          { field: 'grp', label: 'Nhóm ngành' },
+          { field: 'cat', label: 'Ngành hàng' }
+        ],
+        build: (v, lvlField, extra) => {
+          const d = ser('S', lvlField, getRowsWithExtra('S', v, [], extra), REV, 'desc');
+          if (d.labels.length > 7) {
+            const top = d.labels.slice(0, 6), tv = d.values.slice(0, 6);
+            const rest = d.values.slice(6).reduce((a, b) => a + b, 0);
+            top.push('Khác'); tv.push(rest);
+            return { labels: top, values: tv };
+          }
+          return d;
+        }
+      },
+      {
+        id: 'ce_late_score',
+        title: '% giao trễ (trục trái) và điểm hài lòng TB (trục phải)',
+        sub: 'Kiểm chứng mối tương quan nghịch giữa giao trễ và trải nghiệm khách hàng',
+        type: 'line2', key: 'ym', fmt: ['p1', 'd2'],
+        build: v => merge([ser('O', 'ym', rows('O', v), LATE_O), ser('R', 'ym', rows('R', v), SCORE)], ['% Giao trễ', 'Điểm TB'])
+      },
+      {
+        id: 'ce_heat',
+        title: 'Bảng nhiệt doanh thu Vùng × Quý',
+        sub: 'Màu càng đậm biểu thị doanh thu càng lớn trong quý',
+        type: 'heat', key: 'region',
+        build: v => grid('S', 'region', 'yq', rows('S', v), REV)
+      },
+      {
+        id: 'ce_warn_tbl',
+        title: 'Cảnh báo biến động so với mức thường đạt (±10%)',
+        sub: 'Bấm ↗ ở mỗi dòng để mở hồ sơ Drill-through chi tiết của tháng đó',
+        type: 'table', key: 'ym', wide: true, fmt: ['n', 'n', 'p1'], warn: x => x < -0.1 ? 'bad' : x > 0.1 ? 'good' : '',
+        drillThrough: true,
+        build: v => {
+          const cur = ser('S', 'ym', rows('S', v), REV), u = usual(v);
+          const lab = cur.labels.filter(l => u[l]).reverse();
+          const val = Object.fromEntries(cur.labels.map((l, k) => [l, cur.values[k]]));
+          return {
+            labels: lab,
+            series: [
+              { name: 'Doanh thu (BRL)', values: lab.map(l => val[l]) },
+              { name: 'Thường đạt (TB 6T)', values: lab.map(l => u[l]) },
+              { name: '% so với thường đạt', values: lab.map(l => val[l] / u[l] - 1) }
+            ]
+          };
+        }
+      }
+    ],
+    extraSection: 'timeseries'
+  },
+
+  {
+    code: 'CE-T150',
+    icon: 'cal',
+    name: 'Tổng kết năm',
+    shortName: 'Tổng kết',
+    who: 'Ban giám đốc',
+    kind: 'Tổng kết · So sánh YoY',
+    nextCode: 'BH-P230',
+    note: 'Mặc định: tháng 01–08/2018 so với cùng kỳ 2017',
+    headline: 'Tăng trưởng cùng kỳ vượt trội, tỷ lệ hủy đơn giảm một nửa so với năm trước',
+    slicers: [
+      ['year', 'Năm', [2018]],
+      ['month', 'Tháng', ['Tháng 01', 'Tháng 02', 'Tháng 03', 'Tháng 04', 'Tháng 05', 'Tháng 06', 'Tháng 07', 'Tháng 08']]
+    ],
+    kpis: () => {
+      const s = rows('S', 'k'), p = prevYear('S', 'k'), rv = REV(s), pv = REV(p);
+      const o = rows('O', 'k'), po = prevYear('O', 'k'), r = rows('R', 'k');
+      const c = CANCEL(o), pc = CANCEL(po), sc = SCORE(r), g = div(rv - pv, pv);
+      return [
+        kpi('Doanh thu kỳ chọn', rv, 'n', null, 'Đơn vị: BRL'),
+        kpi('Cùng kỳ năm trước', pv, 'n', null, 'Mốc đối chiếu YoY'),
+        kpi('% Tăng trưởng YoY', g, 'p1', g !== null && g < 0, g !== null && g >= 0 ? 'Tích cực' : 'Sụt giảm'),
+        kpi('Số đơn hàng', ORD(s), 'n', null, 'Đơn hợp lệ'),
+        kpi('% Đơn hủy', c, 'p1', c !== null && c > 0.015, pc !== null ? `Cùng kỳ: ${fmt(pc, 'p1')}` : 'Ngưỡng < 1,5%'),
+        kpi('Điểm đánh giá TB', sc, 'd2', sc !== null && sc < 4, 'Ngưỡng ≥ 4,00')
+      ];
+    },
+    story: () => {
+      const s = rows('S', 'k'), p = prevYear('S', 'k'), rv = REV(s), pv = REV(p);
+      const g = div(rv - pv, pv);
+      const o = rows('O', 'k'), po = prevYear('O', 'k'), c = CANCEL(o), pc = CANCEL(po);
+      const curG = ser('S', 'grp', s, REV), prevG = ser('S', 'grp', p, REV);
+      const pm = new Map(prevG.labels.map((l, k) => [l, prevG.values[k]]));
+      const deltas = curG.labels.map((l, k) => [l, curG.values[k] - (pm.get(l) || 0)]).sort((a, b) => b[1] - a[1]);
+      const topDelta = deltas[0] || ['–', 0];
+      return {
+        q: 'So với cùng kỳ năm trước, Olist tăng trưởng bao nhiêu %, nhóm ngành nào đóng góp lớn nhất và tỷ lệ hủy đơn cải thiện ra sao?',
+        f: [
+          `Doanh thu tăng <strong>${fmtSigned(g, 'p1')}</strong> (từ <strong>${fmt(pv, 'n')}</strong> lên <strong>${fmt(rv, 'n')} BRL</strong>).`,
+          `Nhóm đóng góp tăng thêm mạnh nhất: <strong>${esc(topDelta[0])}</strong> (<strong>+${fmt(topDelta[1], 'n')} BRL</strong>).`,
+          `Tỷ lệ hủy đơn chuyển từ <strong>${fmt(pc, 'p1')}</strong> xuống <strong>${fmt(c, 'p1')}</strong>.`
+        ],
+        w: 'Quy mô sàn và hệ thống người bán mở rộng đều qua cả 8 tháng đầu năm 2018; quy trình duyệt đơn và vận hành ổn định hơn giúp cắt giảm mạnh đơn bị hủy.',
+        a: 'Duy trì đà tăng ở nhóm ngành đóng góp lớn, đồng thời chuyển trọng tâm kế hoạch năm tới từ thu hút đơn mới sang giữ chân khách cũ và giảm giao trễ.'
+      };
+    },
+    visuals: [
+      {
+        id: 't150_yoy',
+        title: 'Doanh thu từng tháng: 2017 so với 2018 (bỏ lọc Năm)',
+        sub: 'Đối chiếu trực tiếp cùng kỳ từng tháng',
+        type: 'bar', key: 'month',
+        build: v => {
+          const ix = rows('S', v, ['year']);
+          return grid('S', 'month', 'year', ix.filter(i => get('S', 'year', i) >= 2017), REV, [2017, 2018]);
+        }
+      },
+      {
+        id: 't150_delta',
+        title: 'Doanh thu tăng thêm theo nhóm ngành so với cùng kỳ',
+        sub: 'Nhóm đứng đầu là động lực tăng trưởng chính của kỳ',
+        type: 'hbar', key: 'grp',
+        build: v => {
+          const c = ser('S', 'grp', rows('S', v), REV), p = ser('S', 'grp', prevYear('S', v), REV);
+          const pm = new Map(p.labels.map((l, k) => [l, p.values[k]]));
+          const pairs = c.labels.map((l, k) => [l, c.values[k] - (pm.get(l) || 0)]).sort((a, b) => b[1] - a[1]);
+          return { labels: pairs.map(x => x[0]), values: pairs.map(x => x[1]) };
+        }
+      },
+      {
+        id: 't150_cat',
+        title: 'Top 10 ngành hàng theo doanh thu',
+        sub: 'Bấm ↗ để Drill-through chi tiết ngành hàng',
+        type: 'table', key: 'cat', fmt: ['n', 'n', 'p1'], warn: x => x < 0 ? 'bad' : 'good', drillThrough: true,
+        build: v => topYoY('cat', v)
+      },
+      {
+        id: 't150_state',
+        title: 'Top 10 bang theo doanh thu',
+        sub: 'Bấm ↗ để Drill-through chi tiết bang',
+        type: 'table', key: 'state_name', fmt: ['n', 'n', 'p1'], warn: x => x < 0 ? 'bad' : 'good', drillThrough: true,
+        build: v => topYoY('state_name', v)
+      }
+    ]
+  },
+
+  {
+    code: 'BH-P230',
+    icon: 'layers',
+    name: 'Phân tích doanh số (OLAP)',
+    shortName: 'Doanh số',
+    who: 'Bán hàng',
+    kind: 'Phân tích · OLAP đa chiều',
+    nextCode: 'BH-P231',
+    headline: 'Ba nhóm ngành chủ lực tạo hơn một nửa doanh thu; cho phép xoay chiều tự do',
+    slicers: [
+      ['date', 'Thời gian', ['2017-01-01', '2018-08-31'], 'range'],
+      ['region', 'Vùng'], ['grp', 'Nhóm ngành'], ['pay', 'Phương thức TT']
+    ],
+    kpis: () => {
+      const s = rows('S', 'k'), rv = REV(s), n = ORD(s), fr = div(sum('S', 'freight', s), rv);
+      const m = ser('S', 'ym', s, REV), L = m.values.length;
+      const mom = L > 1 ? m.values[L - 1] / m.values[L - 2] - 1 : null;
+      return [
+        kpi('Doanh thu', rv, 'n', null, 'Đơn vị: BRL'),
+        kpi('Số đơn hàng', n, 'n', null, 'Đơn hợp lệ'),
+        kpi('AOV', div(rv, n), 'd', div(rv, n) !== null && div(rv, n) < 125, 'Ngưỡng ≥ 125 BRL'),
+        kpi('% Phí VC / Doanh thu', fr, 'p1', fr !== null && fr > 0.18, 'Ngưỡng ≤ 18%'),
+        kpi('% MoM tháng cuối', mom, 'p1', mom !== null && mom < 0, 'So với tháng liền trước')
+      ];
+    },
+    story: () => {
+      const s = rows('S', 'k'), rv = REV(s), fr = div(sum('S', 'freight', s), rv);
+      const grps = ser('S', 'grp', s, REV, 'desc');
+      const top3 = grps.values.slice(0, 3).reduce((a, b) => a + b, 0);
+      const top3Names = grps.labels.slice(0, 3).join(', ');
+      const stTop = ser('S', 'state', s, REV, 'desc', 1);
+      return {
+        q: 'Doanh số phân bổ thế nào khi xoay chiều (Slice & Dice) giữa Thời gian, Địa lý, Nhóm ngành và Phương thức thanh toán?',
+        f: [
+          `Top 3 nhóm ngành (<strong>${esc(top3Names || '–')}</strong>) đóng góp <strong>${fmt(div(top3, rv), 'p1')}</strong> doanh thu.`,
+          `Bang dẫn đầu: <strong>${esc(stTop.labels[0] || '–')}</strong> (<strong>${fmt(stTop.values[0] || 0, 'n')} BRL</strong>).`,
+          `Tỷ trọng phí vận chuyển/doanh thu đang ở mức <strong>${fmt(fr, 'p1')}</strong> (ngưỡng an toàn ≤ 18%).`
+        ],
+        w: 'Cơ cấu ngành hàng tập trung mạnh vào hàng gia dụng, đời sống và công nghệ; các bang xa kho phải gánh phí vận chuyển cao hơn khiến tỷ trọng phí tiến gần ngưỡng.',
+        a: 'Dùng ma trận OLAP bên dưới để khoanh vùng cặp Vùng × Nhóm ngành có phí vận chuyển cao, kết hợp ưu đãi trợ phí/combo cho nhóm chủ lực.'
+      };
+    },
+    visuals: [
+      {
+        id: 'p230_time_grp',
+        title: 'Doanh thu theo phân cấp thời gian & nhóm ngành',
+        sub: 'Hỗ trợ Drill-down Năm → Quý → Tháng → Ngày',
+        type: 'stack', key: 'yq',
+        hierarchy: [
+          { field: 'year', label: 'Năm' },
+          { field: 'yq', label: 'Quý' },
+          { field: 'ym', label: 'Tháng' }
+        ],
+        build: (v, lvlField, extra) => {
+          const g = grid('S', lvlField, 'grp', getRowsWithExtra('S', v, [], extra), REV);
+          g.series.sort((a, b) => tot(b) - tot(a));
+          const top = g.series.slice(0, 6), rest = g.series.slice(6);
+          if (rest.length) top.push({ name: 'Khác', values: g.labels.map((_, k) => rest.reduce((s, x) => s + (x.values[k] || 0), 0)) });
+          return { labels: g.labels, series: top };
+        }
+      },
+      {
+        id: 'p230_state',
+        title: 'Top 15 bang theo doanh thu',
+        sub: 'Bấm đúp hoặc bật Drill-through để xem chi tiết bang',
+        type: 'hbar', key: 'state',
+        build: v => ser('S', 'state', rows('S', v), REV, 'desc', 15)
+      },
+      {
+        id: 'p230_mom',
+        title: 'Tăng trưởng doanh thu so với tháng trước (MoM)',
+        sub: 'Giúp nhận diện sớm các tháng chững lại sau Black Friday',
+        type: 'line', key: 'ym', fmt: 'p1', wide: true,
+        build: v => {
+          const m = ser('S', 'ym', rows('S', v), REV);
+          return { labels: m.labels.slice(1), values: m.values.slice(1).map((x, k) => x / m.values[k] - 1) };
+        }
+      },
+      {
+        id: 'p230_pivot',
+        title: 'Ma trận OLAP xoay chiều (Slice & Dice)',
+        sub: 'Tự chọn chiều Hàng, Cột và Chỉ số đo lường để phân tích chéo trực tiếp',
+        type: 'pivot', key: 'grp', wide: true
+      }
+    ]
+  },
+
+  {
+    code: 'BH-P231',
+    icon: 'store',
+    name: 'Người bán & sản phẩm',
+    shortName: 'Người bán',
+    who: 'Bán hàng',
+    kind: 'Phân tích · Pareto / ABC',
+    nextCode: 'BH-P530',
+    headline: 'Nhóm A (~540 người bán) tạo 80% doanh thu; cần giám sát người bán bán lớn nhưng hay trễ',
+    slicers: [['abc', 'Nhóm ABC người bán'], ['sstate', 'Bang người bán'], ['grp', 'Nhóm ngành'], ['year', 'Năm']],
+    kpis: () => {
+      const s = rows('S', 'k'), rv = REV(s), ns = SELL(s), lt = LATE_S(s);
+      return [
+        kpi('Doanh thu', rv, 'n', null, 'Đơn vị: BRL'),
+        kpi('Số người bán', ns, 'n', null, 'Hoạt động trong kỳ'),
+        kpi('Doanh thu / người bán', div(rv, ns), 'n', null, 'Trung bình mỗi shop'),
+        kpi('Giá bán TB / SP', div(rv, s.length), 'd', null, 'BRL / item'),
+        kpi('% Giao trễ', lt, 'p1', lt !== null && lt > 0.1, 'Ngưỡng < 10%')
+      ];
+    },
+    story: () => {
+      const s = rows('S', 'k'), rv = REV(s);
+      const ab = by('S', 'abc', s);
+      const aIx = ab.get('A') || ab.get('Nhóm A') || [...ab.entries()].find(([k]) => String(k).startsWith('A'))?.[1] || [];
+      const aCnt = SELL(aIx), aShare = div(REV(aIx), rv);
+      const sm = by('S', 'seller', s);
+      const top15 = [...sm.entries()].map(([k, ix]) => [k, REV(ix), LATE_S(ix)]).sort((a, b) => b[1] - a[1]).slice(0, 15);
+      const lateShops = top15.filter(x => x[2] !== null && x[2] > 0.1).length;
+      return {
+        q: 'Ai là nhóm người bán / ngành hàng chủ lực theo quy luật Pareto 80/20 và shop lớn nào đang giao trễ vượt ngưỡng?',
+        f: [
+          `Nhóm A gồm <strong>${fmt(aCnt, 'n')}</strong> người bán tạo ra <strong>${fmt(aShare, 'p1')}</strong> doanh thu.`,
+          `Trong Top 15 người bán lớn nhất, có <strong>${lateShops}</strong> shop có tỷ lệ giao trễ vượt ngưỡng 10%.`
+        ],
+        w: 'Doanh thu bị phân hóa cực mạnh (đuôi dài ở nhóm C); chỉ cần một vài shop nhóm A chậm bàn giao cho hãng vận chuyển sẽ kéo giảm điểm hài lòng toàn sàn.',
+        a: 'Chăm sóc riêng người bán nhóm A, mở Drill-through kiểm tra các shop vượt ngưỡng trễ > 10% để cảnh báo SLA kịp thời.'
+      };
+    },
+    visuals: [
+      {
+        id: 'p231_pareto',
+        title: 'Pareto doanh thu theo ngành hàng (30 ngành lớn nhất) & % lũy kế',
+        sub: 'Xác định nhanh các ngành nằm trong vùng đóng góp 80% doanh thu',
+        type: 'pareto', key: 'cat', wide: true,
+        build: v => {
+          const s = ser('S', 'cat', rows('S', v), REV, 'desc');
+          const t = s.values.reduce((a, b) => a + b, 0);
+          let c = 0;
+          const cum = s.values.map(x => (c += x) / t);
+          return {
+            labels: s.labels.slice(0, 30),
+            series: [
+              { name: 'Doanh thu (BRL)', values: s.values.slice(0, 30) },
+              { name: '% lũy kế', values: cum.slice(0, 30) }
+            ]
+          };
+        }
+      },
+      {
+        id: 'p231_abc',
+        title: 'Số người bán và doanh thu theo phân cấp ABC',
+        sub: 'Hỗ trợ Drill-down Nhóm ABC → Bang người bán',
+        type: 'combo', key: 'abc', dual: true,
+        hierarchy: [
+          { field: 'abc', label: 'Nhóm ABC' },
+          { field: 'sstate', label: 'Bang người bán' }
+        ],
+        build: (v, lvlField, extra) => {
+          const ix = getRowsWithExtra('S', v, [], extra);
+          return merge([ser('S', lvlField, ix, SELL), ser('S', lvlField, ix, REV)], ['Số người bán', 'Doanh thu (BRL)']);
+        }
+      },
+      {
+        id: 'p231_weight',
+        title: 'Doanh thu (cột) và phí vận chuyển TB (đường) theo cân nặng',
+        sub: 'Hàng càng nặng phí vận chuyển TB càng tăng rõ rệt',
+        type: 'combo', key: 'weight', dual: true, fmt: ['n', 'd'],
+        build: v => merge([
+          ser('S', 'weight', rows('S', v), REV),
+          ser('S', 'weight', rows('S', v), ix => avg('S', 'freight', ix))
+        ], ['Doanh thu (BRL)', 'Phí VC TB (BRL)'])
+      },
+      {
+        id: 'p231_top',
+        title: 'Top 15 người bán hàng đầu',
+        sub: 'Bấm ↗ để mở hồ sơ Drill-through chi tiết từng người bán',
+        type: 'table', key: 'seller', wide: true, fmt: ['n', 'n', 'p1', 'd2'],
+        warn: x => x > 0.1 ? 'bad' : '', warnCol: 2, drillThrough: true,
+        build: v => {
+          const m = by('S', 'seller', rows('S', v));
+          const top = [...m.entries()].map(([k, ix]) => [k, REV(ix), ix]).sort((a, b) => b[1] - a[1]).slice(0, 15);
+          return {
+            labels: top.map(x => x[0]),
+            series: [
+              { name: 'Doanh thu (BRL)', values: top.map(x => x[1]) },
+              { name: 'Số đơn', values: top.map(x => ORD(x[2])) },
+              { name: '% Giao trễ', values: top.map(x => LATE_S(x[2])) },
+              { name: 'Điểm TB', values: top.map(x => avg('S', 'score', x[2])) }
+            ]
+          };
+        }
+      }
+    ]
+  },
+
+  {
+    code: 'BH-P530',
+    icon: 'users',
+    name: 'Đơn hàng & khách hàng',
+    shortName: 'Khách hàng',
+    who: 'Bán hàng',
+    kind: 'Phân tích · Cohort & Hành vi',
+    nextCode: 'VC-V610',
+    headline: 'Tỷ lệ khách mua lại rất thấp (~3%), phần lớn tăng trưởng đến từ khách mới một lần',
+    slicers: [['period', 'Giai đoạn', [FULL]], ['year', 'Năm'], ['region', 'Vùng'], ['ctype', 'Loại khách']],
+    kpis: () => {
+      const s = rows('S', 'k'), o = rows('O', 'k'), n = ORD(s), c = CUS(s), cc = CANCEL(o);
+      const rr = repeatRate(s);
+      return [
+        kpi('Số đơn hàng', n, 'n', null, 'Đơn hợp lệ'),
+        kpi('Số khách hàng', c, 'n', null, 'Khách duy nhất'),
+        kpi('% Khách mua lại', rr, 'p1', rr !== null && rr < 0.05, 'Mục tiêu giữ chân'),
+        kpi('Đơn / khách', div(n, c), 'd2', null, 'Trung bình mỗi khách'),
+        kpi('% Đơn hủy', cc, 'p1', cc !== null && cc > 0.015, 'Ngưỡng ≤ 1,5%')
+      ];
+    },
+    story: () => {
+      const s = rows('S', 'k'), o = rows('O', 'k'), rr = repeatRate(s);
+      const wd = ser('O', 'weekday', o, ix => ix.length, 'desc');
+      const hr = ser('O', 'hour', o, ix => ix.length, 'desc');
+      return {
+        q: 'Tỷ lệ khách quay lại mua lần 2 là bao nhiêu, khách thường đặt hàng vào khung giờ nào và cohort giữ chân có cải thiện không?',
+        f: [
+          `Chỉ <strong>${fmt(rr, 'p1')}</strong> khách hàng quay lại mua từ 2 đơn trở lên.`,
+          `Ngày đặt hàng cao điểm: <strong>${esc(wd.labels[0] || '–')}</strong>; khung giờ cao nhất: <strong>${esc(hr.labels[0] || '–')}h</strong>.`
+        ],
+        w: 'Olist đóng vai trò sàn trung gian (khách nhớ tên shop nhỏ hoặc chỉ săn giá rẻ 1 lần), thiếu chương trình tích điểm/email nhắc mua sau đơn đầu tiên.',
+        a: 'Triển khai chuỗi chăm sóc sau giao hàng (T+7 ngày) kèm voucher mua lại; ưu tiên chạy quảng cáo & flash-sale đầu tuần vào khung giờ 10h–22h.'
+      };
+    },
+    visuals: [
+      {
+        id: 'p530_cust',
+        title: 'Số khách hàng (cột) và % khách mua lại (đường) theo tháng',
+        sub: 'Số khách tăng mạnh nhưng tỷ lệ quay lại chưa cải thiện tương xứng',
+        type: 'combo', key: 'ym', dual: true, fmt: ['n', 'p1'], wide: true,
+        build: v => merge([ser('S', 'ym', rows('S', v), CUS), ser('S', 'ym', rows('S', v), repeatRate)], ['Số khách', '% Mua lại'])
+      },
+      {
+        id: 'p530_donut',
+        title: 'Tỷ trọng khách mua 1 lần vs mua lại',
+        sub: 'Gần như toàn bộ tệp khách là mua lần đầu',
+        type: 'donut', key: 'ctype',
+        build: v => ser('S', 'ctype', rows('S', v).filter(i => get('S', 'ctype', i) !== 'Không xác định'), CUS, 'desc')
+      },
+      {
+        id: 'p530_cohort',
+        title: 'Bảng Cohort 2017: % khách còn quay lại sau n tháng',
+        sub: 'Mỗi dòng là nhóm khách mua lần đầu trong tháng đó',
+        type: 'heat', key: 'cohort', fmt: 'p1', skip0: true,
+        build: v => {
+          const ix = rows('O', v).filter(i => { const c = get('O', 'cohort', i); return c >= '2017-01' && c <= '2017-12'; });
+          const g = grid('O', 'cohort', 'msf', ix, x => dist('O', 'cust', x), [0, 1, 2, 3, 4, 5, 6, 7, 8]);
+          g.series.forEach((s, j) => { if (j) s.values = s.values.map((x, k) => div(x, g.series[0].values[k])); });
+          g.series[0].values = g.series[0].values.map(x => x ? 1 : null);
+          g.series.forEach(s => s.name = 'T+' + s.name);
+          return g;
+        }
+      },
+      {
+        id: 'p530_heat_time',
+        title: 'Số đơn đặt theo Thứ × Giờ trong ngày',
+        sub: 'Khung 10h–22h các ngày đầu tuần là cao điểm mua sắm',
+        type: 'heat', key: 'weekday', wide: true,
+        build: v => grid('O', 'weekday', 'hour', rows('O', v), ix => ix.length, [...Array(24).keys()])
+      }
+    ]
+  },
+
+  {
+    code: 'VC-V610',
+    icon: 'truck',
+    name: 'Vận hành giao hàng',
+    shortName: 'Giao hàng',
+    who: 'Vận chuyển',
+    kind: 'Vận hành · Hằng ngày',
+    nextCode: 'CS-P630',
+    note: 'Lọc theo NGÀY GIAO hàng',
+    headline: 'Tuyến Đông Bắc (AL, MA, PI) có tỷ lệ giao trễ vượt xa ngưỡng cảnh báo 10%',
+    slicers: [['D_date', 'Ngày giao', ['2018-06-01', '2018-08-31'], 'range'], ['region', 'Vùng'], ['state', 'Bang']],
+    kpis: () => {
+      const o = where('O', 'deliv', rows('O', 'k')), lt = LATE_O(o), dd = avg('O', 'ddays', o);
+      return [
+        kpi('Đơn đã giao', o.length, 'n', null, 'Trong khoảng ngày giao'),
+        kpi('% Giao trễ', lt, 'p1', lt !== null && lt > 0.1, 'Ngưỡng < 10%'),
+        kpi('Số ngày giao TB', dd, 'd', dd !== null && dd > 14, 'Ngưỡng ≤ 14 ngày'),
+        kpi('Số ngày hẹn TB', avg('O', 'edays', o), 'd', null, 'SLA cam kết'),
+        kpi('Giờ duyệt TB', avg('O', 'appr', o), 'd', null, 'Thời gian duyệt đơn'),
+        kpi('Ngày xử lý TB', avg('O', 'hand', o), 'd', null, 'Khâu người bán')
+      ];
+    },
+    story: () => {
+      const o = where('O', 'deliv', rows('O', 'k'));
+      const m = by('O', 'state', o);
+      const list = [...m.entries()].map(([k, ix]) => [k, ix.length, LATE_O(ix)]).sort((a, b) => (b[2] || 0) - (a[2] || 0));
+      const over = list.filter(x => x[2] > 0.1);
+      const top3 = list.slice(0, 3).map(x => `${x[0]} (${fmt(x[2], 'p1')})`).join(', ');
+      return {
+        q: 'Giám sát theo ngày giao thực tế: tỷ lệ trễ hiện tại có vượt 10% và bang nào đang là điểm nóng nghẽn tuyến?',
+        f: [
+          `Có <strong>${over.length} / ${list.length}</strong> bang vượt ngưỡng giao trễ 10%.`,
+          `3 bang trễ cao nhất: <strong>${esc(top3 || '–')}</strong>.`
+        ],
+        w: 'Đơn đi từ người bán miền Đông Nam tới khách vùng Đông Bắc & miền Bắc bị rút ngắn ngày hẹn so với thời gian vận chuyển đường dài thực tế.',
+        a: 'Điều chỉnh SLA ngày hẹn sát thực tế cho tuyến xa, ưu tiên đối tác vận tải tại AL, MA, PI và bấm ↗ ở bảng dưới để kiểm tra đơn của từng bang.'
+      };
+    },
+    visuals: [
+      {
+        id: 'v610_daily',
+        title: 'Đơn giao xong mỗi ngày (cột) và % giao trễ (đường)',
+        sub: 'Theo dõi diễn biến hằng ngày theo chiều Ngày giao hàng',
+        type: 'combo', key: 'D_date', dual: true, fmt: ['n', 'p1'], wide: true,
+        build: v => {
+          const o = where('O', 'deliv', rows('O', v)), m = by('O', 'D_date', o), ks = keysOf(m);
+          return {
+            labels: ks.map(String),
+            display: ks.map(d => DL[d]),
+            series: [
+              { name: 'Đơn đã giao', values: ks.map(k => m.get(k).length) },
+              { name: '% Giao trễ', values: ks.map(k => LATE_O(m.get(k))) }
+            ]
+          };
+        }
+      },
+      {
+        id: 'v610_delay',
+        title: 'Số ngày trễ TB theo vùng / bang (âm = giao sớm hơn hẹn)',
+        sub: 'Hỗ trợ Drill-down Vùng → Bang',
+        type: 'hbar', key: 'region', fmt: 'd',
+        hierarchy: [
+          { field: 'region', label: 'Vùng' },
+          { field: 'state_name', label: 'Bang' }
+        ],
+        build: (v, lvlField, extra) => ser('O', lvlField, where('O', 'deliv', getRowsWithExtra('O', v, [], extra)), ix => avg('O', 'delay', ix), 'desc')
+      },
+      {
+        id: 'v610_status',
+        title: 'Cơ cấu trạng thái giao hàng theo vùng (100%)',
+        sub: 'So sánh tỷ lệ đúng hạn / trễ hạn giữa các vùng',
+        type: 'stack', key: 'region', fmt: 'p', pct: true,
+        build: v => {
+          const g = grid('O', 'region', 'dstatus', rows('O', v).filter(i => col('O', 'dday')[i] !== null), ix => ix.length);
+          g.labels.forEach((_, k) => {
+            const t = g.series.reduce((s, x) => s + (x.values[k] || 0), 0);
+            g.series.forEach(x => x.values[k] = div(x.values[k] || 0, t));
+          });
+          return g;
+        }
+      },
+      {
+        id: 'v610_tbl',
+        title: 'Bảng cảnh báo giao trễ theo bang',
+        sub: 'Bấm ↗ ở từng bang để mở hồ sơ Drill-through kiểm tra nguyên nhân và xu hướng',
+        type: 'table', key: 'state', wide: true, fmt: ['n', 'p1', 'd', 't'],
+        warn: x => x > 0.1 ? 'bad' : '', warnCol: 1, drillThrough: true,
+        build: v => {
+          const m = by('O', 'state', where('O', 'deliv', rows('O', v)));
+          const list = [...m.entries()].map(([k, ix]) => [k, ix.length, LATE_O(ix), avg('O', 'ddays', ix)])
+            .sort((a, b) => (b[2] || 0) - (a[2] || 0));
+          return {
+            labels: list.map(x => x[0]),
+            series: [
+              { name: 'Đơn đã giao', values: list.map(x => x[1]) },
+              { name: '% Giao trễ', values: list.map(x => x[2]) },
+              { name: 'Ngày giao TB', values: list.map(x => x[3]) },
+              { name: 'Cảnh báo', values: list.map(x => x[2] > 0.1 ? 'Vượt ngưỡng 10%' : x[2] > 0.07 ? 'Cần theo dõi' : 'Đạt') }
+            ]
+          };
+        }
+      }
+    ]
+  },
+
+  {
+    code: 'CS-P630',
+    icon: 'star',
+    name: 'Chất lượng & đánh giá',
+    shortName: 'Đánh giá',
+    who: 'Chăm sóc khách hàng',
+    kind: 'Phân tích · Trải nghiệm KH',
+    nextCode: 'KT-P230',
+    headline: 'Giao hàng trễ là nguyên nhân lớn nhất kéo tụt điểm đánh giá từ ~4,3 xuống ~2,6',
+    slicers: [['period', 'Giai đoạn', [FULL]], ['year', 'Năm'], ['region', 'Vùng'], ['senti', 'Cảm nhận']],
+    kpis: () => {
+      const r = rows('R', 'k'), sc = SCORE(r);
+      const rated = r.filter(i => col('R', 'score')[i] !== null);
+      const neg = div(rated.filter(i => col('R', 'score')[i] <= 2).length, rated.length);
+      return [
+        kpi('Điểm đánh giá TB', sc, 'd2', sc !== null && sc < 4, 'Ngưỡng ≥ 4,00'),
+        kpi('% Đánh giá 5 sao', div(rated.filter(i => col('R', 'score')[i] === 5).length, rated.length), 'p1', null, 'Mức hài lòng cao'),
+        kpi('% Tiêu cực (1–2 sao)', neg, 'p1', neg !== null && neg > 0.15, 'Ngưỡng ≤ 15%'),
+        kpi('% Có bình luận', avg('R', 'comment', r), 'p1', null, 'Đầu vào AI cảm xúc'),
+        kpi('Giờ phản hồi TB', avg('R', 'ans', r), 'd', null, 'Tốc độ CSKH')
+      ];
+    },
+    story: () => {
+      const r = rows('R', 'k');
+      const ds = ser('R', 'dstatus', r, SCORE, 'desc');
+      const dm = Object.fromEntries(ds.labels.map((l, i) => [l, ds.values[i]]));
+      const onTime = dm['Đúng hạn'], late = dm['Trễ hạn'];
+      const diff = (onTime !== undefined && late !== undefined) ? (onTime - late) : null;
+      return {
+        q: 'Mức độ hài lòng hiện tại ra sao và yếu tố nào kéo giảm điểm đánh giá mạnh nhất?',
+        f: [
+          `Đơn <strong>đúng hạn</strong> đạt TB <strong>${fmt(onTime, 'd2')} sao</strong>; đơn <strong>trễ hạn</strong> rơi xuống <strong>${fmt(late, 'd2')} sao</strong>.`,
+          diff !== null ? `Chênh lệch do giao trễ gây ra là <strong>-${fmt(diff, 'd2')} sao</strong>.` : 'Chưa đủ dữ liệu đối chiếu đúng/trễ hạn.'
+        ],
+        w: 'Khách hàng phản ứng rất gay gắt khi nhận hàng trễ hoặc chưa nhận được hàng dù hệ thống đã cập nhật trạng thái (như phát hiện bổ sung ở Mục 11 AI).',
+        a: 'Chủ động nhắn tin cảnh báo & xin lỗi khi đơn có nguy cơ trễ (xem điểm rủi ro từ mô hình AI Mục 11.2), giữ tỷ lệ đánh giá 1–2 sao dưới 15%.'
+      };
+    },
+    visuals: [
+      {
+        id: 'cs_stars',
+        title: 'Số lượng đánh giá theo mức điểm',
+        sub: 'Phân bố hình chữ J điển hình của thương mại điện tử',
+        type: 'bar', key: 'label',
+        build: v => ser('R', 'label', rows('R', v).filter(i => col('R', 'score')[i] !== null), ix => ix.length)
+      },
+      {
+        id: 'cs_dstatus',
+        title: 'Điểm TB theo trạng thái giao hàng',
+        sub: 'Bằng chứng rõ nhất cho mối liên hệ Giao trễ → Điểm thấp',
+        type: 'hbar', key: 'dstatus', fmt: 'd2',
+        build: v => ser('R', 'dstatus', rows('R', v), SCORE, 'desc')
+      },
+      {
+        id: 'cs_trend',
+        title: 'Điểm TB (trục trái) và % đánh giá tiêu cực (trục phải)',
+        sub: 'Theo dõi sát các tháng tỷ lệ tiêu cực vượt 15%',
+        type: 'line2', key: 'ym', fmt: ['d2', 'p1'], wide: true,
+        build: v => {
+          const ix = rows('R', v).filter(i => col('R', 'score')[i] !== null), sc = col('R', 'score');
+          return merge([
+            ser('R', 'ym', ix, SCORE),
+            ser('R', 'ym', ix, x => div(x.filter(i => sc[i] <= 2).length, x.length))
+          ], ['Điểm TB', '% Tiêu cực (1–2 sao)']);
+        }
+      },
+      {
+        id: 'cs_grp',
+        title: 'Điểm TB theo nhóm ngành / ngành hàng (điểm thấp nhất ở trên)',
+        sub: 'Hỗ trợ Drill-down Nhóm ngành → Ngành hàng (bỏ lọc Cảm nhận)',
+        type: 'hbar', key: 'grp', fmt: 'd2', wide: true,
+        hierarchy: [
+          { field: 'grp', label: 'Nhóm ngành' },
+          { field: 'cat', label: 'Ngành hàng' }
+        ],
+        build: (v, lvlField, extra) => ser('S', lvlField, getRowsWithExtra('S', v, ['senti'], extra), ix => avg('S', 'score', ix), 'asc', lvlField === 'cat' ? 12 : undefined)
+      }
+    ]
+  },
+
+  {
+    code: 'KT-P230',
+    icon: 'card',
+    name: 'Thanh toán & trả góp',
+    shortName: 'Thanh toán',
+    who: 'Kế toán / Tài chính',
+    kind: 'Phân tích · Dòng tiền',
+    nextCode: 'INDEX',
+    headline: 'Thẻ tín dụng chiếm gần 78% dòng tiền với bình quân 3,5 kỳ trả góp',
+    slicers: [['period', 'Giai đoạn', [FULL]], ['year', 'Năm'], ['pay', 'Phương thức TT'], ['region', 'Vùng']],
+    kpis: () => {
+      const p = rows('P', 'k'), total = sum('P', 'value', p), card = where('P', 'card', p);
+      return [
+        kpi('Tổng tiền thanh toán', total, 'n', null, 'Đơn vị: BRL'),
+        kpi('Số lần thanh toán', p.length, 'n', null, 'Lượt giao dịch'),
+        kpi('% Thẻ tín dụng', div(sum('P', 'value', card), total), 'p1', null, 'Kênh dòng tiền chính'),
+        kpi('Kỳ trả góp TB (thẻ)', avg('P', 'inst', card), 'd', null, 'Trung bình số kỳ'),
+        kpi('% Giao dịch trả góp', avg('P', 'isinst', p), 'p1', null, 'Từ 2 kỳ trở lên')
+      ];
+    },
+    story: () => {
+      const p = rows('P', 'k'), total = sum('P', 'value', p);
+      const pays = ser('P', 'pay', p, ix => sum('P', 'value', ix), 'desc');
+      const cardShare = div(sum('P', 'value', where('P', 'card', p)), total);
+      const boleto = pays.labels.findIndex(l => l.toLowerCase().includes('boleto'));
+      const bolShare = boleto >= 0 ? div(pays.values[boleto], total) : 0;
+      const instAvg = avg('P', 'inst', where('P', 'card', p));
+      return {
+        q: 'Cơ cấu dòng tiền khách trả theo phương thức thanh toán và thói quen chia kỳ trả góp theo vùng như thế nào?',
+        f: [
+          `<strong>Thẻ tín dụng</strong> chiếm <strong>${fmt(cardShare, 'p1')}</strong> dòng tiền; <strong>Boleto</strong> chiếm <strong>${fmt(bolShare, 'p1')}</strong>.`,
+          `Khách dùng thẻ chia trung bình <strong>${fmt(instAvg, 'd')} kỳ</strong> trả góp.`
+        ],
+        w: 'Người tiêu dùng Brazil chuộng thanh toán thẻ tín dụng trả góp theo tháng để giảm áp lực chi tiêu đối với đơn giá trị cao (r = 0,32 giữa giá trị đơn và số kỳ).',
+        a: 'Dự trù kế hoạch dòng tiền thu hồi theo chu kỳ trả góp và phối hợp ưu đãi trả góp 0% cho các ngành hàng giá cao.'
+      };
+    },
+    visuals: [
+      {
+        id: 'kt_donut',
+        title: 'Cơ cấu giá trị theo phương thức thanh toán',
+        sub: 'Thẻ tín dụng và Boleto chiếm đa số tuyệt đối',
+        type: 'donut', key: 'pay',
+        build: v => ser('P', 'pay', rows('P', v), ix => sum('P', 'value', ix), 'desc')
+      },
+      {
+        id: 'kt_reg',
+        title: 'Số kỳ trả góp TB (thẻ) theo vùng',
+        sub: 'So sánh mức độ sử dụng trả góp giữa các vùng',
+        type: 'hbar', key: 'region', fmt: 'd',
+        build: v => ser('P', 'region', where('P', 'card', rows('P', v)), ix => avg('P', 'inst', ix), 'desc')
+      },
+      {
+        id: 'kt_month',
+        title: 'Dòng tiền thanh toán theo tháng và phương thức',
+        sub: 'Theo dõi quy mô thanh toán xuyên suốt giai đoạn chọn',
+        type: 'stack', key: 'ym', wide: true,
+        build: v => grid('P', 'ym', 'pay', rows('P', v), ix => sum('P', 'value', ix))
+      },
+      {
+        id: 'kt_inst',
+        title: 'Phân bố lượt thanh toán theo số kỳ trả góp (1–24 kỳ)',
+        sub: 'Các mốc 1, 2, 3, 6, 10 kỳ là phổ biến nhất',
+        type: 'bar', key: 'inst', wide: true,
+        build: v => ser('P', 'inst', rows('P', v).filter(i => { const k = col('P', 'inst')[i]; return k >= 1 && k <= 24; }), ix => ix.length)
+      }
+    ]
+  }
+];
+
+// ======================================================================= 5. RICH TOOLTIP CACHE & DRILL-THROUGH ENGINE
+function computeEntityMetrics(field, value) {
+  const key = field + '|' + value;
+  if (ttCache[key]) return ttCache[key];
+  const extra = [{ field, value }];
+  const allS = rows('S', 'tt');
+  const totRev = REV(allS) || 1;
+  const sIx = getRowsWithExtra('S', 'tt', [], extra);
+  const oIx = has('O', field) ? getRowsWithExtra('O', 'tt', [], extra) : [];
+  const rIx = has('R', field) ? getRowsWithExtra('R', 'tt', [], extra) : [];
+  const rv = REV(sIx);
+  const ord = ORD(sIx) || oIx.length;
+  const aov = ORD(sIx) ? div(rv, ORD(sIx)) : null;
+  const late = oIx.length ? LATE_O(oIx) : LATE_S(sIx);
+  const score = rIx.length ? SCORE(rIx) : avg('S', 'score', sIx);
+  return ttCache[key] = { rv, share: div(rv, totRev), ord, aov, late, score };
+}
+
+function showTooltip(e, field, value) {
+  if (!TOOLTIP_FIELDS.has(field)) return hideTooltip();
+  const tt = document.getElementById('bi-tooltip');
+  const m = computeEntityMetrics(field, value);
+  const lateCls = m.late !== null ? (m.late > 0.1 ? 'bad' : 'good') : '';
+  const scCls = m.score !== null ? (m.score < 4 ? 'bad' : 'good') : '';
+  const displayName = (field === 'state' && UF_TO_NAME[value]) ? `${value} · ${UF_TO_NAME[value]}` : value;
+  tt.innerHTML = `
+    <div class="tt-head">${esc(displayName)}</div>
+    <div class="tt-dim">${esc(FL[field] || field)} · Báo cáo Tooltip liên bảng</div>
+    <div class="tt-row"><span>Doanh thu</span><b>${fmt(m.rv, 'n')} BRL (${fmt(m.share, 'p1')})</b></div>
+    <div class="tt-row"><span>Số đơn / AOV</span><b>${fmt(m.ord, 'n')} · ${fmt(m.aov, 'd')}</b></div>
+    <div class="tt-row"><span>% Giao trễ</span><b class="${lateCls}">${fmt(m.late, 'p1')}</b></div>
+    <div class="tt-row"><span>Điểm đánh giá TB</span><b class="${scCls}">${fmt(m.score, 'd2')} / 5</b></div>
+    <div class="tt-hint">${DRILL_THROUGH_FIELDS.has(field) ? 'Bấm để lọc chéo · Bấm đúp hoặc ↗ để Drill-through' : 'Bấm để lọc chéo toàn trang'}</div>
+  `;
+  const x = Math.min(window.innerWidth - 264, (e.clientX || 0) + 14);
+  const y = Math.min(window.innerHeight - 175, (e.clientY || 0) + 14);
+  tt.style.left = Math.max(8, x) + 'px';
+  tt.style.top = Math.max(8, y) + 'px';
+  tt.classList.add('show');
+  tt.setAttribute('aria-hidden', 'false');
+}
+function hideTooltip() {
+  const tt = document.getElementById('bi-tooltip');
+  tt.classList.remove('show');
+  tt.setAttribute('aria-hidden', 'true');
+}
+
+let dtCharts = [];
+function openDrillThrough(field, value) {
+  hideTooltip();
+  const bd = document.getElementById('drillBackdrop');
+  const titleEl = document.getElementById('drillTitle');
+  const subEl = document.getElementById('drillSub');
+  const tagEl = document.getElementById('drillTag');
+  const body = document.getElementById('drillBody');
+  dtCharts.forEach(c => c.destroy());
+  dtCharts = [];
+
+  const displayName = (field === 'state' && UF_TO_NAME[value]) ? `${UF_TO_NAME[value]} (${value})` : value;
+  tagEl.textContent = `DRILL-THROUGH · ${String(FL[field] || field).toUpperCase()}`;
+  titleEl.textContent = displayName;
+  subEl.textContent = `Từ dashboard ${activePage >= 0 ? PAGES[activePage].code + ' · ' + PAGES[activePage].name : 'Index'} · Áp dụng bộ lọc hiện hành`;
+
+  const extra = [{ field, value }];
+  const sAll = rows('S', 'dt_all'), oAll = rows('O', 'dt_all'), rAll = rows('R', 'dt_all');
+  const sIx = getRowsWithExtra('S', 'dt', [], extra);
+  const oIx = has('O', field) ? getRowsWithExtra('O', 'dt', [], extra) : [];
+  const rIx = has('R', field) ? getRowsWithExtra('R', 'dt', [], extra) : [];
+
+  const rv = REV(sIx), totRev = REV(sAll) || 1;
+  const ord = ORD(sIx), aov = div(rv, ord), aovAll = div(REV(sAll), ORD(sAll));
+  const late = oIx.length ? LATE_O(oIx) : LATE_S(sIx);
+  const lateAll = LATE_O(oAll);
+  const sc = rIx.length ? SCORE(rIx) : avg('S', 'score', sIx);
+  const scAll = SCORE(rAll);
+  const fr = div(sum('S', 'freight', sIx), rv);
+  const cus = CUS(sIx);
+
+  const cmp = (v, b, f) => (v !== null && b !== null) ? `${v >= b ? '+' : ''}${fmt(v - b, f)} vs TB` : '–';
+  body.innerHTML = '';
+
+  const strip = el('div', 'kpi-strip');
+  [
+    kpi('Doanh thu', rv, 'n', null, `${fmt(div(rv, totRev), 'p1')} tổng bộ lọc`),
+    kpi('Số đơn hàng', ord, 'n', null, `${fmt(cus, 'n')} khách duy nhất`),
+    kpi('AOV', aov, 'd', aov !== null && aov < 125, cmp(aov, aovAll, 'd')),
+    kpi('% Giao trễ', late, 'p1', late !== null && late > 0.1, cmp(late, lateAll, 'p1')),
+    kpi('Điểm đánh giá TB', sc, 'd2', sc !== null && sc < 4, cmp(sc, scAll, 'd2')),
+    kpi('% Phí VC / DT', fr, 'p1', fr !== null && fr > 0.18, 'Ngưỡng ≤ 18%')
+  ].forEach(x => {
+    strip.append(el('div', 'kpi-cell', `
+      <div class="kpi-lbl">${esc(x.label)}</div>
+      <div class="kpi-val ${x.bad === true ? 'bad' : x.bad === false ? 'good' : ''}">${fmt(x.value, x.fmt)}</div>
+      <div class="kpi-sub"><span class="kpi-dot ${x.bad === true ? 'bad' : x.bad === false ? 'good' : ''}"></span><span>${esc(x.note)}</span></div>
+    `));
+  });
+  body.append(strip);
+
+  const g = el('div', 'grid');
+
+  // Biểu đồ 1: Xu hướng doanh thu & % giao trễ theo tháng của đối tượng
+  const c1 = el('div', 'card wide');
+  const histNote = (activePage >= 0 && PAGES[activePage].slicers.some(x => x[0] === 'D_date'))
+    ? 'Lịch sử đầy đủ theo tháng đặt hàng để xem xu hướng dài hạn (KPI trên tính theo khoảng Ngày giao hiện hành)'
+    : 'Kiểm tra xem đối tượng tăng trưởng bền vững hay gặp đột biến giao trễ theo tháng';
+  c1.append(el('div', 'card-head', `<div class="card-title-wrap"><h3>Diễn biến theo tháng: Doanh thu (cột) và % giao trễ (đường)</h3><p class="card-sub">${histNote}</p></div>`));
+  const b1 = el('div', 'chart-box short'), cv1 = el('canvas');
+  b1.append(cv1); c1.append(b1); g.append(c1);
+
+  const revM = ser('S', 'ym', sIx, REV);
+  const oHist = has('O', field) ? getRowsWithExtra('O', 'dt_hist', ['D_date'], extra) : [];
+  const lateM = oHist.length ? ser('O', 'ym', oHist, LATE_O) : ser('S', 'ym', sIx, LATE_S);
+  const merged = merge([revM, lateM], ['Doanh thu (BRL)', '% Giao trễ']);
+  dtCharts.push(new Chart(cv1, {
+    type: 'bar',
+    data: {
+      labels: merged.labels,
+      datasets: [
+        { type: 'bar', label: 'Doanh thu (BRL)', data: merged.series[0].values, backgroundColor: C_BLUE, borderRadius: 2, yAxisID: 'y' },
+        { type: 'line', label: '% Giao trễ', data: merged.series[1].values, borderColor: C_RED, backgroundColor: C_RED, borderWidth: 2, pointRadius: 2.5, spanGaps: true, yAxisID: 'y1' }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { position: 'top' }, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${fmt(c.raw, c.datasetIndex === 0 ? 'n' : 'p1')}` } } },
+      scales: {
+        x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 10 } },
+        y: { grid: { color: '#E8ECEF' }, beginAtZero: true, ticks: axisFmt('n') },
+        y1: { position: 'right', grid: { display: false }, beginAtZero: true, ticks: axisFmt('p1') }
+      }
+    }
+  }));
+
+  // Biểu đồ 2: Cơ cấu phân rã (tùy loại đối tượng)
+  const breakField = (field === 'state' || field === 'state_name' || field === 'region' || field === 'ym') ? 'grp'
+    : (field === 'grp' || field === 'cat') ? 'state'
+    : 'cat';
+  const c2 = el('div', 'card');
+  c2.append(el('div', 'card-head', `<div class="card-title-wrap"><h3>Top 8 theo ${esc(FL[breakField] || breakField)}</h3><p class="card-sub">Phân rã doanh thu bên trong đối tượng đang xem</p></div>`));
+  const b2 = el('div', 'chart-box short'), cv2 = el('canvas');
+  b2.append(cv2); c2.append(b2); g.append(c2);
+  const brk = ser('S', breakField, sIx, REV, 'desc', 8);
+  dtCharts.push(new Chart(cv2, {
+    type: 'bar',
+    data: { labels: brk.labels, datasets: [{ label: 'Doanh thu', data: brk.values, backgroundColor: C_BLUE_MID, borderRadius: 2 }] },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => `${fmt(c.raw, 'n')} BRL` } } },
+      scales: { x: { grid: { color: '#E8ECEF' }, ticks: axisFmt('n') }, y: { grid: { display: false } } }
+    }
+  }));
+
+  // Biểu đồ 3: Phân bố điểm đánh giá 1-5 sao
+  const c3 = el('div', 'card');
+  c3.append(el('div', 'card-head', `<div class="card-title-wrap"><h3>Phân bố mức điểm đánh giá</h3><p class="card-sub">Nguồn phản hồi trực tiếp của khách hàng</p></div>`));
+  const b3 = el('div', 'chart-box short'), cv3 = el('canvas');
+  b3.append(cv3); c3.append(b3); g.append(c3);
+  const starSrc = rIx.length ? ser('R', 'label', rIx.filter(i => col('R', 'score')[i] !== null), ix => ix.length)
+    : ser('S', 'score', sIx.filter(i => col('S', 'score')[i] !== null), ix => ix.length);
+  dtCharts.push(new Chart(cv3, {
+    type: 'bar',
+    data: {
+      labels: starSrc.labels.map(l => String(l).length <= 2 ? `${l} sao` : String(l)),
+      datasets: [{ label: 'Lượt đánh giá', data: starSrc.values, backgroundColor: starSrc.labels.map(l => Number(String(l).match(/\d/)?.[0] || 5) <= 2 ? C_RED : C_BLUE), borderRadius: 2 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { x: { grid: { display: false } }, y: { grid: { color: '#E8ECEF' }, beginAtZero: true, ticks: axisFmt('n') } }
+    }
+  }));
+
+  body.append(g);
+
+  // Nhận định & Hành động riêng
+  const lateMsg = late !== null && late > 0.1
+    ? `<strong>Cảnh báo vận hành:</strong> % giao trễ (${fmt(late, 'p1')}) vượt ngưỡng 10%, cần rà soát ngay thời gian xử lý và hãng vận chuyển tại đối tượng này.`
+    : `<strong>Vận hành ổn định:</strong> % giao trễ (${fmt(late, 'p1')}) nằm trong ngưỡng cho phép (≤ 10%).`;
+  const scMsg = sc !== null && sc < 4
+    ? ` Điểm đánh giá (${fmt(sc, 'd2')}) dưới ngưỡng 4,00 — cần CSKH ưu tiên theo dõi các đơn 1–2 sao.`
+    : ` Điểm đánh giá đạt mức tốt (${fmt(sc, 'd2')} / 5,00).`;
+  body.append(el('div', 'drawer-insight', `${lateMsg}${scMsg} Doanh thu chiếm <strong>${fmt(div(rv, totRev), 'p1')}</strong> tổng doanh thu bộ lọc hiện hành (${fmt(rv, 'n')} BRL).`));
+
+  bd.classList.add('open');
+}
+function closeDrillThrough() {
+  document.getElementById('drillBackdrop').classList.remove('open');
+  dtCharts.forEach(c => c.destroy());
+  dtCharts = [];
+}
+
+// ======================================================================= 6. TRẠNG THÁI, SLICER & NAVIGATION
+let activePage = -1; // -1 = Index, 0..7 = PAGES
+let charts = [];
+const states = [];
+
+function defaults(p) {
+  const s = { sel: {}, range: {}, click: null };
+  p.slicers.forEach(([field, , def, kind]) => {
+    if (kind === 'range') s.range[field] = def.map(dayOf);
+    else s.sel[field] = new Set(def || []);
+  });
+  return s;
+}
+function options(field) {
+  if (field === 'year') return [2016, 2017, 2018];
+  if (field === 'month') return [...new Set(MN)].sort();
+  if (field === 'period') return [FULL, OUTP];
+  const all = new Set();
+  for (const f of ['S', 'O', 'R', 'P']) (T[f].d[field] || []).forEach(x => all.add(x));
+  return [...all].sort((a, b) => String(a).localeCompare(String(b), 'vi'));
+}
+
+function renderNav() {
+  const nav = document.getElementById('nav');
+  nav.innerHTML = '';
+  const idxBtn = el('button', activePage === -1 ? 'on' : '', `${ICONS.grid}<span>Tổng quan</span>`);
+  idxBtn.onclick = () => go(-1);
+  nav.append(idxBtn);
+  PAGES.forEach((p, i) => {
+    const b = el('button', activePage === i ? 'on' : '', `${ICONS[p.icon]}<span class="nav-code">${esc(p.code)}</span><span>${esc(p.shortName)}</span>`);
+    b.onclick = () => go(i);
+    nav.append(b);
+  });
+}
+
+function renderSide() {
+  const side = document.getElementById('side');
+  side.innerHTML = '';
+  if (activePage < 0) return;
+  const p = PAGES[activePage];
+
+  const head = el('div', 'pane-head', `<span class="pane-title">${ICONS.filter}<span>Bộ lọc (${p.slicers.length})</span></span>`);
+  const closeBtn = el('button', 'pane-close', 'Đóng');
+  closeBtn.onclick = () => side.classList.remove('mobile-open');
+  head.append(closeBtn);
+  side.append(head);
+
+  p.slicers.forEach(([field, label, , kind]) => {
+    const box = el('div', 'slicer');
+    if (kind === 'range') {
+      box.append(el('div', 'h', esc(label)));
+      const r = st.range[field], g = el('div', 'range');
+      ['Từ ngày', 'Đến ngày'].forEach((lb, j) => {
+        const w = el('div', '');
+        w.append(el('span', 'range-lbl', lb));
+        const inp = el('input');
+        inp.type = 'date'; inp.min = '2016-01-01'; inp.max = '2018-12-31'; inp.value = isoOf(r[j]);
+        inp.onchange = () => { if (inp.value) { r[j] = dayOf(inp.value); refresh(); } };
+        w.append(inp); g.append(w);
+      });
+      box.append(g);
+    } else {
+      const set = st.sel[field], opts = options(field);
+      const h = el('div', 'h', `<span>${esc(label)}</span>${set.size ? `<span class="sl-count">${set.size}</span>` : ''}`);
+      const btn = el('button', 'sl-btn');
+      const pop = el('div', 'sl-pop');
+      const updateBtn = () => {
+        btn.textContent = !set.size ? 'Tất cả' : set.size === 1 ? String([...set][0]) : `${set.size} lựa chọn`;
+        const old = h.querySelector('.sl-count');
+        if (set.size) {
+          if (old) old.textContent = set.size;
+          else h.append(el('span', 'sl-count', String(set.size)));
+        } else if (old) old.remove();
+      };
+      updateBtn();
+
+      if (opts.length > 8) {
+        const sw = el('div', 'sl-search-wrap');
+        const si = el('input', 'sl-search');
+        si.type = 'search'; si.placeholder = 'Tìm nhanh…';
+        si.oninput = () => {
+          const q = si.value.trim().toLowerCase();
+          pop.querySelectorAll('label.opt-row').forEach(lb => {
+            lb.style.display = lb.dataset.q.includes(q) ? 'flex' : 'none';
+          });
+        };
+        sw.append(si); pop.append(sw);
+      }
+
+      const all = el('label', 'all', `<input type="checkbox"> <span>Tất cả (${opts.length})</span>`);
+      const cAll = all.querySelector('input'); cAll.checked = !set.size;
+      cAll.onchange = () => {
+        set.clear();
+        pop.querySelectorAll('input.o').forEach(x => x.checked = false);
+        cAll.checked = true; updateBtn(); refresh();
+      };
+      pop.append(all);
+
+      opts.forEach(o => {
+        const lb = el('label', 'opt-row', `<input type="checkbox" class="o"> <span>${esc(o)}</span>`);
+        lb.dataset.q = String(o).toLowerCase();
+        const c = lb.querySelector('input'); c.checked = set.has(o);
+        c.onchange = () => {
+          c.checked ? set.add(o) : set.delete(o);
+          cAll.checked = !set.size; updateBtn(); refresh();
+        };
+        pop.append(lb);
+      });
+
+      btn.onclick = e => {
+        e.stopPropagation();
+        const open = box.classList.contains('open');
+        document.querySelectorAll('.slicer.open').forEach(x => x.classList.remove('open'));
+        if (!open) box.classList.add('open');
+      };
+      pop.onclick = e => e.stopPropagation();
+      box.append(h, btn, pop);
+    }
+    side.append(box);
+  });
+
+  const reset = el('button', 'reset-btn', 'Đặt lại bộ lọc mặc định');
+  reset.onclick = () => {
+    st = states[activePage] = defaults(p);
+    renderSide(); refresh();
+  };
+  side.append(reset);
+  side.append(el('div', 'pane-meta', 'Mẹo: Bấm vào cột biểu đồ hoặc dòng bảng để lọc chéo. Bấm đúp hoặc nhấn nút ↗ để mở Drill-through chi tiết.'));
+}
+
+// ======================================================================= 7. TRANG INDEX (TỔNG QUAN 8 DASHBOARD & MẠCH CÂU CHUYỆN)
+function renderIndex() {
+  const main = document.getElementById('main');
+  main.innerHTML = '';
+  cache = {}; ttCache = {};
+
+  // Tính nhanh chỉ số toàn giai đoạn đủ 01/2017-08/2018
+  const fullS = [], fullO = [], fullR = [], fullP = [];
+  for (let i = 0; i < T.S.n; i++) if (PER[T.S.c.day[i]] === FULL) fullS.push(i);
+  for (let i = 0; i < T.O.n; i++) if (PER[T.O.c.day[i]] === FULL) fullO.push(i);
+  for (let i = 0; i < T.R.n; i++) if (PER[T.R.c.day[i]] === FULL) fullR.push(i);
+  for (let i = 0; i < T.P.n; i++) if (PER[T.P.c.day[i]] === FULL) fullP.push(i);
+
+  const rv = REV(fullS), ord = ORD(fullS), cus = CUS(fullS);
+  const rr = repeatRate(fullS), late = LATE_O(fullO), sc = SCORE(fullR);
+  const ds = ser('R', 'dstatus', fullR, SCORE, 'desc');
+  const dm = Object.fromEntries(ds.labels.map((l, i) => [l, ds.values[i]]));
+  const pTot = sum('P', 'value', fullP), cardShare = div(sum('P', 'value', where('P', 'card', fullP)), pTot);
+
+  const p2018S = fullS.filter(i => Y[T.S.c.day[i]] === 2018 && T.S.c.day[i] <= dayOf('2018-08-31'));
+  const p2017S = fullS.filter(i => Y[T.S.c.day[i]] === 2017 && T.S.c.day[i] <= dayOf('2017-08-31'));
+  const yoy = div(REV(p2018S) - REV(p2017S), REV(p2017S));
+
+  const grps = ser('S', 'grp', fullS, REV, 'desc');
+  const top3Share = div(grps.values.slice(0, 3).reduce((a, b) => a + b, 0), rv);
+  const stLate = [...by('O', 'state', where('O', 'deliv', fullO)).entries()].map(([k, ix]) => [k, LATE_O(ix)]).sort((a, b) => (b[1] || 0) - (a[1] || 0));
+
+  main.append(el('div', 'page-head', `
+    <div class="page-title-group">
+      <div class="page-code-row">
+        <span class="code-tag">INDEX · NHÓM 2</span>
+        <span class="role-meta">Đủ 4 tính chất: Dòng thời gian · OLAP · Vận hành · Tổng kết</span>
+      </div>
+      <h2>Tổng quan bộ 8 dashboard &amp; mạch câu chuyện dữ liệu</h2>
+      <p class="page-finding">Toàn bộ số liệu được tính trực tiếp từ kho dữ liệu Olist (01/2017–08/2018). Bấm từng chương câu chuyện hoặc từng thẻ mã để mở dashboard tương ứng.</p>
+    </div>
+    <div class="page-head-right">
+      <button type="button" class="btn-next-story" onclick="go(0)">Bắt đầu thuyết trình: CE-C130 →</button>
+    </div>
+  `));
+
+  // 5-Chapter Executive Storyline
+  const sl = el('div', 'storyline-strip');
+  [
+    { n: 'CHƯƠNG 1 · CE-C130', t: 'Tăng trưởng bùng nổ', v: fmtSigned(yoy, 'p1'), cls: 'good', d: `DT 01–08/2018 so với cùng kỳ 2017 · Toàn kỳ đạt ${fmt(rv, 'n')} BRL.`, idx: 0 },
+    { n: 'CHƯƠNG 2 · BH-P230', t: 'Tập trung 80/20', v: fmt(top3Share, 'p1'), cls: '', d: `Top 3 nhóm ngành tạo hơn nửa doanh thu; nhóm A gánh ~80%.`, idx: 2 },
+    { n: 'CHƯƠNG 3 · BH-P530', t: 'Khách mua 1 lần', v: fmt(rr, 'p1'), cls: 'bad', d: `Tỷ lệ quay lại rất thấp trên ${fmt(cus, 'n')} khách duy nhất.`, idx: 4 },
+    { n: 'CHƯƠNG 4 · VC-V610', t: 'Nghẽn giao Đông Bắc', v: fmt(late, 'p1'), cls: late > 0.1 ? 'bad' : '', d: `% trễ toàn kỳ; nóng nhất ${stLate[0]?.[0] || 'AL'} (${fmt(stLate[0]?.[1], 'p1')}), kéo điểm từ ${fmt(dm['Đúng hạn'], 'd2')} → ${fmt(dm['Trễ hạn'], 'd2')}.`, idx: 5 },
+    { n: 'CHƯƠNG 5 · KT-P230', t: 'Phụ thuộc trả góp', v: fmt(cardShare, 'p1'), cls: '', d: `Thẻ tín dụng dẫn dắt dòng tiền (${fmt(pTot, 'n')} BRL).`, idx: 7 }
+  ].forEach(c => {
+    const b = el('button', 'sl-step', `
+      <span class="sl-step-num">${c.n}</span>
+      <span class="sl-step-title">${c.t}</span>
+      <span class="sl-step-val ${c.cls}">${c.v}</span>
+      <span class="sl-step-desc">${c.d}</span>
+    `);
+    b.onclick = () => go(c.idx);
+    sl.append(b);
+  });
+  main.append(sl);
+
+  // 8 Dashboard Preview Cards
+  const cardKpis = [
+    [fmt(rv, 'n') + ' BRL', `${fmt(ord, 'n')} đơn · 01/2017–08/2018`],
+    [fmtSigned(yoy, 'p1'), 'Tăng trưởng DT 01–08/2018 YoY'],
+    [fmt(top3Share, 'p1'), 'Tỷ trọng Top 3 nhóm ngành'],
+    [fmt(SELL(fullS), 'n') + ' shop', 'Pareto 80/20 & nhóm ABC'],
+    [fmt(rr, 'p1'), 'Khách hàng quay lại mua (≥ 2 đơn)'],
+    [fmt(late, 'p1'), '% giao trễ (ngưỡng cảnh báo 10%)'],
+    [fmt(sc, 'd2') + ' / 5', 'Điểm đánh giá trung bình'],
+    [fmt(cardShare, 'p1'), 'Tỷ trọng thanh toán thẻ tín dụng']
+  ];
+  const gridEl = el('div', 'index-grid');
+  PAGES.forEach((p, i) => {
+    const dc = el('button', 'dash-card', `
+      <div class="dc-top">
+        <span class="dc-code">${esc(p.code)}</span>
+        <span class="dc-role">${esc(p.who)}</span>
+      </div>
+      <div class="dc-title">${esc(p.name)}</div>
+      <div class="dc-kpi">${cardKpis[i][0]}<small>${cardKpis[i][1]}</small></div>
+      <div class="dc-story">${esc(p.headline)}</div>
+      <span class="dc-open">Mở dashboard →</span>
+    `);
+    dc.onclick = () => go(i);
+    gridEl.append(dc);
+  });
+  main.append(gridEl);
+
+  // Ma trận Vai trò × Loại Dashboard (khớp slide S158)
+  const mx = el('div', 'matrix-box');
+  mx.append(el('div', 'card-head', `<div class="card-title-wrap"><h3>Trang Index: Ma trận Loại Dashboard × Vai trò sử dụng</h3><p class="card-sub">Mã hóa chuẩn: [Vai trò]-[Loại][Chủ đề][Chu kỳ] — bấm vào mã để mở ngay dashboard</p></div>`));
+  const tb = el('table', '');
+  tb.innerHTML = `
+    <thead><tr>
+      <th>Loại \\ Vai trò</th>
+      <th class="center">CE (Giám đốc)</th>
+      <th class="center">BH (Bán hàng)</th>
+      <th class="center">KT (Kế toán)</th>
+      <th class="center">VC (Vận chuyển)</th>
+      <th class="center">CS (CSKH)</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td>Chiến lược</td>
+        <td class="center"><button type="button" class="matrix-btn" data-go="0">CE-C130</button></td>
+        <td class="center">–</td><td class="center">–</td><td class="center">–</td><td class="center">–</td>
+      </tr>
+      <tr>
+        <td>Phân tích</td>
+        <td class="center">–</td>
+        <td class="center">
+          <button type="button" class="matrix-btn" data-go="2">BH-P230</button>
+          <button type="button" class="matrix-btn" data-go="3">BH-P231</button>
+          <button type="button" class="matrix-btn" data-go="4">BH-P530</button>
+        </td>
+        <td class="center"><button type="button" class="matrix-btn" data-go="7">KT-P230</button></td>
+        <td class="center">–</td>
+        <td class="center"><button type="button" class="matrix-btn" data-go="6">CS-P630</button></td>
+      </tr>
+      <tr>
+        <td>Vận hành</td>
+        <td class="center">–</td><td class="center">–</td><td class="center">–</td>
+        <td class="center"><button type="button" class="matrix-btn" data-go="5">VC-V610</button></td>
+        <td class="center">–</td>
+      </tr>
+      <tr>
+        <td>Tổng kết</td>
+        <td class="center"><button type="button" class="matrix-btn" data-go="1">CE-T150</button></td>
+        <td class="center">–</td><td class="center">–</td><td class="center">–</td><td class="center">–</td>
+      </tr>
+    </tbody>
+  `;
+  tb.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));
+  const tw = el('div', 'tbl-wrap'); tw.append(tb); mx.append(tw);
+  main.append(mx);
+
+  main.append(el('div', 'foot-note', `
+    <span>Nguồn dữ liệu: Olist Brazilian E-commerce (112.101 item · 99.441 đơn · 99.224 đánh giá · 103.877 thanh toán).</span>
+    <span>Hoàn thiện đủ 6/6 góp ý: Màu sắc Power BI · Storytelling động · Menu &amp; Icon · OLAP Drill-down &amp; Pivot · Dự báo dòng thời gian · Drill-through &amp; Tooltip.</span>
+  `));
+}
+
+// ======================================================================= 8. VẼ TỪNG DASHBOARD & VISUAL
+function refresh() {
+  if (activePage < 0) { renderIndex(); return; }
+  cache = {}; ttCache = {};
+  charts.forEach(c => c.destroy());
+  charts = [];
+
+  const p = PAGES[activePage];
+  const main = document.getElementById('main');
+  main.innerHTML = '';
+
+  // Header
+  const nextIdx = p.nextCode === 'INDEX' ? -1 : PAGES.findIndex(x => x.code === p.nextCode);
+  const nextLabel = p.nextCode === 'INDEX' ? 'Về trang Index' : `Tiếp mạch: ${p.nextCode} →`;
+  const head = el('div', 'page-head', `
+    <div class="page-title-group">
+      <div class="page-code-row">
+        <span class="code-tag">${esc(p.code)}</span>
+        <span class="role-meta">Dành cho: ${esc(p.who)} · ${esc(p.kind)}${p.note ? ' · ' + esc(p.note) : ''}</span>
+      </div>
+      <h2>${esc(p.name)}</h2>
+      <p class="page-finding">${esc(p.headline)}</p>
+    </div>
+    <div class="page-head-right">
+      <button type="button" class="btn-next-story" id="btnNextStory">${esc(nextLabel)}</button>
+    </div>
+  `);
+  head.querySelector('#btnNextStory').onclick = () => go(nextIdx);
+  main.append(head);
+
+  // Active Cross-Filter Bar
+  if (st.click) {
+    const bar = el('div', 'cross-bar', `<span>Đang lọc chéo theo <strong>${esc(FL[st.click.field] || st.click.field)}</strong> = <strong>${esc(st.click.disp || st.click.value)}</strong></span>`);
+    const acts = el('div', 'cross-actions');
+    if (DRILL_THROUGH_FIELDS.has(st.click.field)) {
+      const dtBtn = el('button', 'btn-chip-action solid', 'Xem chi tiết (Drill-through) ↗');
+      dtBtn.onclick = () => openDrillThrough(st.click.field, st.click.value);
+      acts.append(dtBtn);
+    }
+    const clrBtn = el('button', 'btn-chip-action', 'Bỏ lọc chéo');
+    clrBtn.onclick = () => { st.click = null; refresh(); };
+    acts.append(clrBtn);
+    bar.append(acts);
+    main.append(bar);
+  }
+
+  // KPI Strip (Clean divided strip)
+  const kStrip = el('div', 'kpi-strip');
+  p.kpis().forEach(x => {
+    const cls = x.bad === true ? 'bad' : x.bad === false ? 'good' : '';
+    kStrip.append(el('div', 'kpi-cell', `
+      <div class="kpi-lbl">${esc(x.label)}</div>
+      <div class="kpi-val ${cls}">${fmt(x.value, x.fmt)}</div>
+      <div class="kpi-sub"><span class="kpi-dot ${cls}"></span><span>${esc(x.note)}</span></div>
+    `));
+  });
+  main.append(kStrip);
+
+  // Data Storytelling 4-Step Dynamic Panel
+  if (p.story) {
+    const stData = p.story();
+    const box = el('section', 'story-box' + (showStory ? '' : ' collapsed'), `
+      <div class="story-head">
+        <div class="story-head-title">
+          <span>Câu chuyện dữ liệu (Storytelling)</span>
+          <span class="story-badge">Tự động cập nhật theo bộ lọc</span>
+        </div>
+        <button type="button" class="story-toggle" id="storyFoldBtn">${showStory ? 'Thu gọn' : 'Mở rộng'}</button>
+      </div>
+      <div class="story-grid">
+        <div class="story-col">
+          <div class="story-k">1. Câu hỏi kinh doanh</div>
+          <p class="story-text">${esc(stData.q)}</p>
+        </div>
+        <div class="story-col">
+          <div class="story-k why">2. Phát hiện chính</div>
+          <ul class="story-list">${stData.f.map(item => `<li>${item}</li>`).join('')}</ul>
+        </div>
+        <div class="story-col">
+          <div class="story-k warn">3. Nguyên nhân cốt lõi</div>
+          <p class="story-text">${esc(stData.w)}</p>
+        </div>
+        <div class="story-col">
+          <div class="story-k act">4. Hành động đề xuất</div>
+          <p class="story-text">${esc(stData.a)}</p>
+        </div>
+      </div>
+    `);
+    box.querySelector('#storyFoldBtn').onclick = () => {
+      showStory = !showStory;
+      const topBtn = document.getElementById('btnToggleStory');
+      topBtn.classList.toggle('on', showStory);
+      topBtn.setAttribute('aria-pressed', String(showStory));
+      refresh();
+    };
+    main.append(box);
+  }
+
+  // Visual Grid
+  const g = el('div', 'grid');
+  p.visuals.forEach((vis, j) => {
+    const card = el('div', 'card' + (vis.wide ? ' wide' : ''));
+    const headRow = el('div', 'card-head');
+    headRow.append(el('div', 'card-title-wrap', `<h3>${esc(vis.title)}</h3>${vis.sub ? `<p class="card-sub">${esc(vis.sub)}</p>` : ''}`));
+
+    // Toggle Forecast / Usual on CE-C130 main chart
+    if (vis.forecastToggle) {
+      const seg = el('div', 'seg');
+      const b1 = el('button', activeForecastMode === 'usual' ? 'on' : '', 'Thực tế & Thường đạt');
+      const b2 = el('button', activeForecastMode === 'forecast' ? 'on' : '', 'Xu thế & Dự báo 4T');
+      b1.onclick = () => { activeForecastMode = 'usual'; refresh(); };
+      b2.onclick = () => { activeForecastMode = 'forecast'; refresh(); };
+      seg.append(b1, b2);
+      const cw = el('div', 'card-controls'); cw.append(seg); headRow.append(cw);
+    }
+
+    // Pivot Controls on BH-P230 OLAP Matrix
+    if (vis.type === 'pivot') {
+      const cw = el('div', 'card-controls pivot-selects');
+      const mkSel = (lbl, opts, val, cb) => {
+        const sp = el('span', '', esc(lbl));
+        const s = el('select', '');
+        opts.forEach(([v, t]) => { const o = el('option', '', esc(t)); o.value = v; o.selected = v === val; s.append(o); });
+        s.onchange = () => { cb(s.value); refresh(); };
+        cw.append(sp, s);
+      };
+      mkSel('Hàng:', [['grp', 'Nhóm ngành'], ['region', 'Vùng'], ['state', 'Bang'], ['pay', 'Phương thức TT']], pivotCfg.r, v => pivotCfg.r = v);
+      mkSel('Cột:', [['yq', 'Quý'], ['year', 'Năm'], ['ym', 'Tháng'], ['region', 'Vùng']], pivotCfg.c, v => pivotCfg.c = v);
+      mkSel('Chỉ số:', [['rev', 'Doanh thu'], ['ord', 'Số đơn'], ['aov', 'AOV'], ['frp', '% Phí VC'], ['late', '% Giao trễ']], pivotCfg.m, v => pivotCfg.m = v);
+      headRow.append(cw);
+    }
+
+    card.append(headRow);
+
+    // Hierarchy Drill-down / Roll-up Bar
+    let activeField = vis.key;
+    let ds = null;
+    if (vis.hierarchy) {
+      ds = drillStates[vis.id] || (drillStates[vis.id] = { level: 0, filters: [], mode: 'cross' });
+      activeField = vis.hierarchy[ds.level].field;
+      const dBar = el('div', 'drill-bar');
+      const upBtn = el('button', 'mini-btn', '↑ Lên cấp');
+      upBtn.disabled = ds.level === 0;
+      upBtn.onclick = () => {
+        if (ds.level > 0) { ds.level--; ds.filters.pop(); refresh(); }
+      };
+      const drillToggle = el('button', 'mini-btn' + (ds.mode === 'drill' ? ' on' : ''), ds.mode === 'drill' ? '↓ Đang bật Drill-down' : '↓ Bật Drill-down');
+      drillToggle.disabled = ds.level >= vis.hierarchy.length - 1;
+      drillToggle.onclick = () => {
+        ds.mode = ds.mode === 'drill' ? 'cross' : 'drill';
+        refresh();
+      };
+      const crumbHtml = ds.filters.length
+        ? `${esc(vis.hierarchy[0].label)} › ${ds.filters.map(f => `<b>${esc(f.label)}</b>`).join(' › ')} › <b>${esc(vis.hierarchy[ds.level].label)}</b>`
+        : `Cấp: <b>${esc(vis.hierarchy[ds.level].label)}</b>`;
+      dBar.append(upBtn, drillToggle, el('span', 'crumb', crumbHtml));
+      card.append(dBar);
+    }
+
+    if (vis.type === 'pivot') {
+      const mFn = pivotCfg.m === 'rev' ? REV : pivotCfg.m === 'ord' ? ORD : pivotCfg.m === 'aov' ? ix => div(REV(ix), ORD(ix))
+        : pivotCfg.m === 'frp' ? ix => div(sum('S', 'freight', ix), REV(ix)) : LATE_S;
+      const mFmt = pivotCfg.m === 'rev' || pivotCfg.m === 'ord' ? 'n' : pivotCfg.m === 'aov' ? 'd' : 'p1';
+      const d = grid('S', pivotCfg.r, pivotCfg.c, rows('S', j), mFn);
+      if (!d.labels.length) card.append(el('div', 'empty', 'Không có dữ liệu với bộ lọc đang chọn'));
+      else card.append(tableOf({ type: 'heat', key: pivotCfg.r, fmt: mFmt, drillThrough: DRILL_THROUGH_FIELDS.has(pivotCfg.r) }, d, j));
+    } else if (vis.forecastToggle && activeForecastMode === 'forecast') {
+      const fc = computeForecast(j);
+      if (fc.n < 3) card.append(el('div', 'empty', 'Cần ít nhất 3 tháng dữ liệu để tính xu thế và dự báo'));
+      else {
+        const box = el('div', 'chart-box tall'), cv = el('canvas');
+        box.append(cv); card.append(box);
+        charts.push(new Chart(cv, buildForecastChart(fc)));
+      }
+    } else {
+      const d = vis.hierarchy ? vis.build(j, activeField, ds.filters) : vis.build(j);
+      if (!d.labels.length) card.append(el('div', 'empty', 'Không có dữ liệu với bộ lọc đang chọn'));
+      else if (vis.type === 'table' || vis.type === 'heat') card.append(tableOf(vis, d, j));
+      else {
+        const box = el('div', 'chart-box' + (vis.wide ? ' tall' : '')), cv = el('canvas');
+        box.append(cv); card.append(box);
+        charts.push(new Chart(cv, chartOf(vis, d, j, activeField, ds)));
+      }
+    }
+    g.append(card);
+  });
+  main.append(g);
+
+  // Khối Phân tích dòng thời gian chuyên sâu (Mùa vụ & Dự báo 4 tháng) trên CE-C130
+  if (p.extraSection === 'timeseries') {
+    const fc = computeForecast('ts_fc');
+    const sea = computeSeasonality('ts_sea');
+
+    main.append(el('div', 'section-divider', `
+      <h3>Phân tích dòng thời gian: Mùa vụ theo thứ &amp; Dự báo 4 tháng tới</h3>
+      <span>Tính trực tiếp theo bộ lọc hiện hành · Đáp ứng mục Dự báo, Xu thế &amp; Tính mùa vụ</span>
+    `));
+
+    const tsGrid = el('div', 'grid');
+
+    // Card 1: Seasonality Index
+    const sCard = el('div', 'card');
+    sCard.append(el('div', 'card-head', `<div class="card-title-wrap"><h3>Chỉ số mùa vụ theo Thứ trong tuần (chuẩn = 1,00)</h3><p class="card-sub">Tỷ lệ đơn TB từng thứ / đơn TB cả tuần (lọc đơn hợp lệ)</p></div>`));
+    const sBox = el('div', 'chart-box short'), sCv = el('canvas');
+    sBox.append(sCv); sCard.append(sBox);
+    if (sea.anomalies.length) {
+      sCard.append(el('div', 'anomaly-strip', `<strong>Bất thường |z| &gt; 3 (so với TB trượt 7 ngày):</strong> ${sea.anomalies.map(a => `${a.date} (${fmt(a.val, 'n')} đơn, z=${a.z.toFixed(1)})`).join(' · ')}`));
+    }
+    tsGrid.append(sCard);
+    charts.push(new Chart(sCv, {
+      type: 'bar',
+      data: {
+        labels: sea.labels,
+        datasets: [
+          { type: 'bar', label: 'Chỉ số mùa vụ', data: sea.values, backgroundColor: sea.values.map(v => v >= 1 ? C_BLUE : '#93BFE5'), borderRadius: 2, order: 2 },
+          { type: 'line', label: 'Mức chuẩn (1,00)', data: sea.labels.map(() => 1), borderColor: C_AMBER, borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, order: 1 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'top' }, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${fmt(c.raw, 'd2')}` } } },
+        scales: { x: { grid: { display: false } }, y: { grid: { color: '#E8ECEF' }, beginAtZero: true, max: Math.max(1.3, ...sea.values) * 1.1 } }
+      }
+    }));
+
+    // Card 2: Forecast Table (4 months)
+    const fCard = el('div', 'card');
+    fCard.append(el('div', 'card-head', `<div class="card-title-wrap"><h3>Bảng dự báo doanh thu 4 tháng tới (khoảng tin cậy 95%)</h3><p class="card-sub">Xu thế giảm chấn kết hợp OLS + 3 tháng cuối · RMSE = ${fmt(fc.rmse || 0, 'n')} BRL</p></div>`));
+    if (fc.table.length) {
+      const tw = el('div', 'tbl-wrap'), tb = el('table');
+      tb.innerHTML = `<thead><tr><th>Tháng dự báo</th><th>Dự báo (BRL)</th><th>Thấp (95%)</th><th>Cao (95%)</th></tr></thead>
+        <tbody>${fc.table.map(r => `<tr><td class="mono">${r.ym}</td><td><b>${fmt(r.pred, 'n')}</b></td><td>${fmt(r.low, 'n')}</td><td>${fmt(r.high, 'n')}</td></tr>`).join('')}</tbody>`;
+      tw.append(tb); fCard.append(tw);
+      fCard.append(el('div', 'anomaly-strip', `<strong>Lưu ý đọc dự báo:</strong> Khoảng tin cậy rộng do chuỗi sạch chỉ gồm ${fc.n} tháng (01/2017–08/2018); dùng tương đương tính năng <em>Analytics → Forecast</em> trên Power BI.`));
+    } else {
+      fCard.append(el('div', 'empty', 'Cần ít nhất 3 tháng dữ liệu để lập bảng dự báo'));
+    }
+    tsGrid.append(fCard);
+    main.append(tsGrid);
+  }
+
+  main.append(el('div', 'foot-note', `
+    <span>Bấm vào cột/lát/dòng để lọc chéo · Bấm đúp hoặc nhấn ↗ để Drill-through · Rê chuột xem Tooltip liên bảng.</span>
+    <span>Ngưỡng cảnh báo: % giao trễ &gt; 10% · điểm TB &lt; 4,00 · AOV &lt; 125 BRL · % phí VC &gt; 18% · % đơn hủy &gt; 1,5%.</span>
+  `));
+}
+
+function buildForecastChart(fc) {
+  return {
+    type: 'line',
+    data: {
+      labels: fc.labels,
+      datasets: [
+        { label: 'Doanh thu thực tế', data: fc.actual, borderColor: C_BLUE, backgroundColor: C_BLUE, borderWidth: 2, pointRadius: 2.5, spanGaps: false },
+        { label: 'Xu thế (MA3)', data: fc.trend, borderColor: '#64748B', borderDash: [4, 3], borderWidth: 1.5, pointRadius: 0, spanGaps: true },
+        { label: 'Dự báo 4 tháng', data: fc.forecast, borderColor: C_AMBER, backgroundColor: C_AMBER, borderDash: [6, 4], borderWidth: 2.2, pointRadius: 3, spanGaps: true },
+        { label: 'Biên trên 95%', data: fc.high, borderColor: '#E8C589', borderWidth: 1, pointRadius: 0, fill: '+1', backgroundColor: 'rgba(168, 111, 12, 0.12)', spanGaps: true },
+        { label: 'Biên dưới 95%', data: fc.low, borderColor: '#E8C589', borderWidth: 1, pointRadius: 0, fill: false, spanGaps: true }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'top', labels: { filter: item => item.datasetIndex < 3 } },
+        tooltip: { callbacks: { label: c => c.raw === null ? null : `${c.dataset.label}: ${fmt(c.raw, 'n')} BRL` } }
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 12 } },
+        y: { grid: { color: '#E8ECEF' }, beginAtZero: true, ticks: axisFmt('n') }
+      }
+    }
+  };
+}
+
+function clickOn(j, vis, key, disp, activeField, ds) {
+  if (key === undefined) {
+    if (st.click && st.click.src === j) { st.click = null; setTimeout(refresh); }
+    return;
+  }
+  if (ds && ds.mode === 'drill' && ds.level < vis.hierarchy.length - 1) {
+    ds.filters.push({ field: activeField, value: key, label: disp || key });
+    ds.level++;
+    if (ds.level >= vis.hierarchy.length - 1) ds.mode = 'cross';
+    setTimeout(refresh);
+    return;
+  }
+  st.click = st.click && st.click.src === j && st.click.value === key && st.click.field === activeField
+    ? null : { field: activeField, value: key, disp, src: j };
+  setTimeout(refresh);
+}
+const selOf = (j, label) => !st.click || st.click.src !== j || st.click.value === label;
+
+function tableOf(vis, d, j) {
+  const wrap = el('div', 'tbl-wrap'), tb = el('table'), fs = vis.fmt || 'n';
+  const showDT = !!(vis.drillThrough && DRILL_THROUGH_FIELDS.has(vis.key));
+  const thead = el('thead'), head = el('tr');
+  head.append(el('th', '', esc(FL[vis.key] || 'Đối tượng')));
+  d.series.forEach(s => head.append(el('th', '', esc(s.name))));
+  if (showDT) head.append(el('th', 'center', 'Chi tiết'));
+  thead.append(head); tb.append(thead);
+
+  const tbody = el('tbody');
+  const nums = vis.type === 'heat' ? d.series.slice(vis.skip0 ? 1 : 0).flatMap(s => s.values).filter(v => typeof v === 'number') : [];
+  const max = nums.length ? Math.max(...nums) : 1;
+
+  d.labels.forEach((lab, r) => {
+    const isSel = st.click && st.click.src === j && st.click.value === lab;
+    const isDim = st.click && st.click.src === j && !isSel;
+    const tr = el('tr', 'click' + (isSel ? ' sel' : isDim ? ' dim' : ''));
+    const dispLab = (vis.key === 'state' && UF_TO_NAME[lab]) ? `${lab} · ${UF_TO_NAME[lab]}` : lab;
+    const td0 = el('td', '', esc(dispLab));
+    td0.title = dispLab;
+    tr.append(td0);
+
+    d.series.forEach((s, c) => {
+      const v = s.values[r], f = Array.isArray(fs) ? fs[c] : fs;
+      const td = el('td', '', f === 't'
+        ? `<span class="pill ${String(v).startsWith('Vượt') ? 'neg' : v === 'Đạt' ? 'pos' : 'warn'}">${esc(v)}</span>`
+        : fmt(v, f));
+      if (vis.type === 'heat' && typeof v === 'number' && !(vis.skip0 && c === 0)) {
+        const a = Math.min(Math.max(v, 0) / (max || 1), 1);
+        td.style.background = `rgba(29, 95, 168, ${(a * 0.78).toFixed(2)})`;
+        if (a > 0.52) td.style.color = '#FFFFFF';
+      }
+      if (vis.warn && typeof v === 'number' && f.startsWith && f.startsWith('p') && (vis.warnCol === undefined || c === vis.warnCol)) {
+        td.className = vis.warn(v);
+      }
+      tr.append(td);
+    });
+
+    if (showDT) {
+      const tdDt = el('td', 'center');
+      const b = el('button', 'dt-btn', '↗');
+      b.title = `Drill-through: ${dispLab}`;
+      b.setAttribute('aria-label', `Mở chi tiết ${dispLab}`);
+      b.onclick = e => { e.stopPropagation(); openDrillThrough(vis.key, lab); };
+      tdDt.append(b);
+      tr.append(tdDt);
+    }
+
+    tr.onmousemove = e => showTooltip(e, vis.key, lab);
+    tr.onmouseleave = hideTooltip;
+    tr.onclick = () => clickOn(j, vis, lab, dispLab, vis.key, null);
+    tr.ondblclick = () => { if (DRILL_THROUGH_FIELDS.has(vis.key)) openDrillThrough(vis.key, lab); };
+    tbody.append(tr);
+  });
+  tb.append(tbody); wrap.append(tb);
+  return wrap;
+}
+
+function chartOf(vis, d, j, activeField, ds) {
+  const f = vis.fmt || 'n';
+  const fs = Array.isArray(f) ? f : [f, vis.type === 'pareto' ? 'p' : f];
+  const labels = d.display || d.labels;
+  const fieldKey = activeField || vis.key;
+
+  const useRichTT = TOOLTIP_FIELDS.has(fieldKey) && vis.type !== 'line2';
+  let lastClick = { idx: -1, time: 0 };
+
+  const onClick = (e, els) => {
+    const k = els.length ? els[0].index : -1;
+    if (k < 0) return clickOn(j, vis, undefined, '', fieldKey, ds);
+    const now = Date.now();
+    if (lastClick.idx === k && now - lastClick.time < 340 && DRILL_THROUGH_FIELDS.has(fieldKey)) {
+      lastClick = { idx: -1, time: 0 };
+      return openDrillThrough(fieldKey, d.labels[k]);
+    }
+    lastClick = { idx: k, time: now };
+    clickOn(j, vis, d.labels[k], labels[k], fieldKey, ds);
+  };
+
+  const tipCfg = useRichTT ? {
+    enabled: false,
+    external: ctx => {
+      const m = ctx.tooltip;
+      if (m.opacity === 0 || !m.dataPoints || !m.dataPoints.length) return hideTooltip();
+      const idx = m.dataPoints[0].dataIndex;
+      const rect = ctx.chart.canvas.getBoundingClientRect();
+      showTooltip({ clientX: rect.left + m.caretX, clientY: rect.top + m.caretY }, fieldKey, d.labels[idx]);
+    }
+  } : {
+    callbacks: {
+      label: c => `${c.dataset.label || c.label}: ${fmt(c.raw, Array.isArray(f) ? fs[c.datasetIndex] : f)}`
+    }
+  };
+
+  const base = {
+    responsive: true,
+    maintainAspectRatio: false,
+    onClick,
+    interaction: { mode: vis.type === 'donut' ? 'nearest' : 'index', intersect: vis.type === 'donut' },
+    plugins: { legend: { position: 'top' }, tooltip: tipCfg }
+  };
+  const gridCfg = { color: '#E8ECEF' };
+  const shade = c => d.labels.map(l => fadeHex(c, selOf(j, l)));
+
+  if (vis.type === 'donut') {
+    return {
+      type: 'doughnut',
+      data: {
+        labels,
+        datasets: [{
+          data: d.values,
+          backgroundColor: d.labels.map((l, k) => fadeHex(PALETTE[k % PALETTE.length], selOf(j, l))),
+          borderColor: '#FFFFFF',
+          borderWidth: 2
+        }]
+      },
+      options: {
+        ...base, cutout: '64%',
+        plugins: {
+          legend: { position: 'right', labels: { boxWidth: 9, boxHeight: 9, font: { size: 11.5 } } },
+          tooltip: useRichTT ? tipCfg : {
+            callbacks: {
+              label: x => {
+                const s = x.dataset.data.reduce((a, b) => a + b, 0);
+                return `${x.label}: ${fmt(x.raw, f)} (${fmt(x.raw / s, 'p1')})`;
+              }
+            }
+          }
+        }
+      }
+    };
+  }
+
+  if (vis.type === 'bar' || vis.type === 'hbar' || vis.type === 'line') {
+    const horiz = vis.type === 'hbar', line = vis.type === 'line';
+    const dsList = d.series
+      ? d.series.map((s, k) => ({ label: s.name, data: s.values, backgroundColor: k === 0 ? C_BLUE_LIGHT : C_BLUE, borderRadius: 2 }))
+      : [{
+          label: '',
+          data: d.values,
+          backgroundColor: line ? C_BLUE : d.labels.map((l, k) => fadeHex(d.values[k] < 0 ? C_GREEN : C_BLUE, selOf(j, l))),
+          borderColor: C_BLUE,
+          borderWidth: line ? 2 : 0,
+          pointRadius: line ? 2 : 0,
+          borderRadius: line ? 0 : 2
+        }];
+    return {
+      type: line ? 'line' : 'bar',
+      data: { labels, datasets: dsList },
+      options: {
+        ...base,
+        indexAxis: horiz ? 'y' : 'x',
+        plugins: { ...base.plugins, legend: { display: !!d.series, position: 'top' } },
+        scales: {
+          [horiz ? 'x' : 'y']: { grid: gridCfg, ticks: axisFmt(f) },
+          [horiz ? 'y' : 'x']: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: horiz ? 20 : 12 } }
+        }
+      }
+    };
+  }
+
+  if (vis.type === 'stack') {
+    return {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: d.series.map((s, k) => ({
+          label: s.name,
+          data: s.values,
+          backgroundColor: NAMED[s.name] || PALETTE[k % PALETTE.length]
+        }))
+      },
+      options: {
+        ...base,
+        scales: {
+          x: { stacked: true, grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 12 } },
+          y: { stacked: true, grid: gridCfg, ticks: axisFmt(f), max: vis.pct ? 1 : undefined }
+        }
+      }
+    };
+  }
+
+  // combo / pareto / line2
+  const right = vis.dual || vis.type === 'pareto' || vis.type === 'line2';
+  const s0 = d.series[0], s1 = d.series[1];
+  const line2Color = vis.type === 'line2' && fs[0] === 'p1' ? C_GREEN : C_AMBER;
+  return {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [
+        {
+          type: vis.type === 'line2' ? 'line' : 'bar',
+          label: s0.name, data: s0.values,
+          backgroundColor: vis.type === 'line2' ? C_BLUE : shade(C_BLUE),
+          borderColor: C_BLUE,
+          borderWidth: vis.type === 'line2' ? 2 : 0,
+          pointRadius: vis.type === 'line2' ? 2 : 0,
+          borderRadius: vis.type === 'line2' ? 0 : 2,
+          order: 2, yAxisID: 'y'
+        },
+        {
+          type: 'line',
+          label: s1.name, data: s1.values,
+          borderColor: line2Color,
+          backgroundColor: line2Color,
+          borderWidth: 2, pointRadius: 2,
+          order: 1, yAxisID: right ? 'y1' : 'y', spanGaps: true
+        }
+      ]
+    },
+    options: {
+      ...base,
+      plugins: {
+        ...base.plugins,
+        tooltip: useRichTT ? tipCfg : { callbacks: { label: c => `${c.dataset.label}: ${fmt(c.raw, fs[c.datasetIndex])}` } }
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 12 } },
+        y: { grid: gridCfg, ticks: axisFmt(fs[0]), beginAtZero: vis.type !== 'line2' },
+        ...(right ? { y1: { position: 'right', grid: { display: false }, ticks: axisFmt(fs[1]), max: vis.type === 'pareto' ? 1 : undefined } } : {})
+      }
+    }
+  };
+}
+
+function go(i) {
+  hideTooltip();
+  activePage = i;
+  const wrap = document.getElementById('wrap');
+  const side = document.getElementById('side');
+  side.classList.remove('mobile-open');
+
+  if (i < 0) {
+    wrap.classList.add('no-side');
+    document.body.classList.add('on-index');
+    st = null;
+  } else {
+    wrap.classList.remove('no-side');
+    document.body.classList.remove('on-index');
+    st = states[i] || (states[i] = defaults(PAGES[i]));
+  }
+  renderNav();
+  renderSide();
+  refresh();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  try { localStorage.setItem('olist_bi_page_v2', String(i)); } catch (e) {}
+}
+
+// ======================================================================= 9. KHỞI ĐỘNG SỰ KIỆN
+document.addEventListener('click', () => {
+  document.querySelectorAll('.slicer.open').forEach(x => x.classList.remove('open'));
+});
+document.getElementById('btnToggleStory').onclick = () => {
+  showStory = !showStory;
+  const b = document.getElementById('btnToggleStory');
+  b.classList.toggle('on', showStory);
+  b.setAttribute('aria-pressed', String(showStory));
+  if (activePage >= 0) refresh();
+};
+document.getElementById('btnFilterMobile').onclick = () => {
+  if (activePage < 0) return go(0);
+  document.getElementById('side').classList.toggle('mobile-open');
+};
+document.getElementById('btnCloseDrill').onclick = closeDrillThrough;
+document.getElementById('drillBackdrop').onclick = e => {
+  if (e.target.id === 'drillBackdrop') closeDrillThrough();
+};
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeDrillThrough();
+    document.getElementById('side').classList.remove('mobile-open');
+    document.querySelectorAll('.slicer.open').forEach(x => x.classList.remove('open'));
+  }
+});
+
+document.getElementById('loading').remove();
+document.getElementById('wrap').hidden = false;
+
+let start = -1;
+try {
+  const saved = localStorage.getItem('olist_bi_page_v2');
+  if (saved !== null) {
+    const num = Number(saved);
+    if (!Number.isNaN(num) && num >= -1 && num < PAGES.length) start = num;
+  }
+} catch (e) {}
+go(start);
+</script>
+</body>
+</html>
